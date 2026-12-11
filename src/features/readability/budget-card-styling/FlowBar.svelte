@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { fmtMoney } from "@lib/format/currency";
 
 	const {
@@ -48,7 +49,8 @@
 <div class="flow__container">
 	<div class="flow__body">
 		<div class="flow__available">
-			<span class="flow__available-val abt-privacy-number">{fmt(available)}</span> available
+			<span class="flow__available-val abt-privacy-number">{fmt(available)}</span>
+			{t("available")}
 		</div>
 
 		<div class="flow__legend">
@@ -59,7 +61,7 @@
 					class:flow__item--zero={item.value === 0}
 				>
 					<span class="flow__dot" style="background: {item.color}"></span>
-					<span>{item.label}</span>
+					<span>{t(item.label)}</span>
 					<span class="flow__item-val abt-privacy-number"
 						>{item.negative ? "-" : ""}{fmt(item.value)}</span
 					>

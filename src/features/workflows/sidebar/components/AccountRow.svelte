@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { balanceColors, followBalanceColors } from "../lib/balance-colors.svelte";
 
 	followBalanceColors();
@@ -185,7 +186,7 @@
 				class:has-icon={!!effectiveIcon}
 				role="button"
 				tabindex="-1"
-				aria-label="Change icon"
+				aria-label={t("Change icon")}
 				use:tooltip={{ text: "Change icon", placement: "right" }}
 				onclick={(e) => {
 					e.stopPropagation();

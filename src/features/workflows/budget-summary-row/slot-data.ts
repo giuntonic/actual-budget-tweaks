@@ -1,3 +1,4 @@
+import { dateLocale } from "@lib/i18n";
 import { heldForNextMonth, nextMonthGoalNeed } from "@features/workflows/template-plan/overview";
 import type { OverviewData } from "@features/workflows/template-plan/state.svelte";
 import { calculate } from "@lib/actual/actual-api";
@@ -97,7 +98,7 @@ export const compareCache = cached<SpentCompare | null>();
 
 const shortMonth = (key: string) => {
 	const [y, m] = key.split("-").map(Number);
-	return new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: "short" });
+	return new Date(y, m - 1, 1).toLocaleDateString(dateLocale(), { month: "short" });
 };
 
 /**

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import type { SelectSetting } from "@features/types";
 	import { applySettingChange } from "@features/runtime";
 	import { storedValue } from "@lib/stored.svelte";
@@ -56,7 +57,7 @@
 			{/if}
 			{#if setting.liveSidebarOnly && !liveSidebar}
 				<span class="abt-setting__desc"
-					>Live sidebar only: off while Actual's sidebar is in use.</span
+					>{t("Live sidebar only: off while Actual's sidebar is in use.")}</span
 				>
 			{/if}
 		</span>
@@ -72,7 +73,7 @@
 				<button
 					type="button"
 					aria-pressed={value === option.value}
-					onclick={() => pick(option.value)}>{option.label}</button
+					onclick={() => pick(option.value)}>{t(option.label)}</button
 				>
 			{/each}
 		</div>
@@ -83,7 +84,7 @@
 			onchange={(e) => pick(e.currentTarget.value)}
 		>
 			{#each options as option (option.value)}
-				<option value={option.value}>{option.label}</option>
+				<option value={option.value}>{t(option.label)}</option>
 			{/each}
 		</select>
 	{/if}

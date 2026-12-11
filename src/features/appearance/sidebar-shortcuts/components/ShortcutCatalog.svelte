@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import type { IconName } from "@lib/icons";
 	import { Check, ChevronLeft, Globe, Plus } from "@lucide/svelte";
@@ -282,11 +283,11 @@
 	<button
 		type="button"
 		class="back"
-		aria-label={form ? "Back to all shortcuts" : "Back"}
+		aria-label={form ? tr("Back to all shortcuts") : tr("Back")}
 		onclick={back}
 	>
 		<ChevronLeft size={16} />
-		<span class="back__title">{form ? FORM_TITLES[form] : "Add a shortcut"}</span>
+		<span class="back__title">{form ? FORM_TITLES[form] : tr("Add a shortcut")}</span>
 	</button>
 	{#if form}
 		<form
@@ -298,7 +299,7 @@
 		>
 			{#if form === "website"}
 				<label class="field">
-					<span class="field__label">Address</span>
+					<span class="field__label">{tr("Address")}</span>
 					<input
 						class="abt-input"
 						type="text"
@@ -308,17 +309,18 @@
 					/>
 				</label>
 				<label class="field">
-					<span class="field__label">Name</span>
+					<span class="field__label">{tr("Name")}</span>
 					<input
 						class="abt-input"
 						type="text"
-						placeholder={websiteLabel(websiteUrl(addUrl.trim())) || "Defaults to the site's name"}
+						placeholder={websiteLabel(websiteUrl(addUrl.trim())) ||
+							tr("Defaults to the site's name")}
 						bind:value={addLabel}
 					/>
 				</label>
 			{:else}
 				<label class="field">
-					<span class="field__label">Symbol</span>
+					<span class="field__label">{tr("Symbol")}</span>
 					<input
 						class="abt-input symbol"
 						type="text"
@@ -330,11 +332,11 @@
 				{#if form === "rsu-tracker"}
 					<div class="field-pair">
 						<label class="field">
-							<span class="field__label">Grant date</span>
+							<span class="field__label">{tr("Grant date")}</span>
 							<input class="abt-input date" type="date" bind:value={grantDate} />
 						</label>
 						<label class="field">
-							<span class="field__label">Shares</span>
+							<span class="field__label">{tr("Shares")}</span>
 							<input
 								class="abt-input"
 								type="text"
@@ -347,10 +349,11 @@
 				{/if}
 			{/if}
 
-			<p class="side__note">The preview updates as you type.</p>
+			<p class="side__note">{tr("The preview updates as you type.")}</p>
 
 			<button type="submit" class="abt-btn add-btn" disabled={!formValid}>
-				<Plus size={14} strokeWidth={2} /> Add to sidebar
+				<Plus size={14} strokeWidth={2} />
+				{tr("Add to sidebar")}
 			</button>
 		</form>
 	{:else}
@@ -369,7 +372,7 @@
 					>
 						<span class="entry__icon">{@render entryIcon(entry.icon)}</span>
 						<span class="entry__text">
-							<span class="entry__title">{entry.label}</span>
+							<span class="entry__title">{tr(entry.label)}</span>
 							<span class="entry__meta">{DESCRIPTIONS[entry.id]}</span>
 						</span>
 						<span class="entry__action">

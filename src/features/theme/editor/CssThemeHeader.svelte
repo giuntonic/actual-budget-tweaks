@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	let {
 		themeName,
 		mode,
@@ -22,7 +23,7 @@
 			class="creator-header__name"
 			type="text"
 			value={themeName}
-			placeholder="Theme name"
+			placeholder={t("Theme name")}
 			oninput={(e) => onNameChange((e.target as HTMLInputElement).value)}
 		/>
 		<select
@@ -30,13 +31,13 @@
 			value={mode}
 			onchange={(e) => onModeChange((e.target as HTMLSelectElement).value as "dark" | "light")}
 		>
-			<option value="dark">Dark</option>
-			<option value="light">Light</option>
+			<option value="dark">{t("Dark")}</option>
+			<option value="light">{t("Light")}</option>
 		</select>
 	</div>
 	<div class="creator-header__actions">
-		<button class="creator-header__delete" onclick={onDelete}>Delete</button>
-		<button class="creator-header__save" onclick={onSave}>Save</button>
+		<button class="creator-header__delete" onclick={onDelete}>{t("Delete")}</button>
+		<button class="creator-header__save" onclick={onSave}>{t("Save")}</button>
 	</div>
 </div>
 

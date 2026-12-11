@@ -11,6 +11,20 @@ export interface MonthTrend {
 	income: number;
 }
 
+/** All accounts together at the end of a month. */
+export interface NetWorthPoint {
+	monthKey: string;
+	value: number;
+}
+
+/** One expense category's month: what was budgeted and what went out. */
+export interface CategorySpendRow {
+	id: string;
+	name: string;
+	budgeted: number;
+	spent: number;
+}
+
 export interface OverviewIncome {
 	received: number;
 	/** The average of the last three earlier months with income; null without any. */
@@ -92,6 +106,8 @@ export interface OverviewData {
 	/** Template needs for the months after next, as far as the spare money could reach; null while loading. */
 	aheadTemplateNeeds: number[] | null;
 	income: OverviewIncome;
+	categorySpend: CategorySpendRow[];
+	netWorth: NetWorthPoint[];
 	/** Moves made with Actual's transfer and cover menus, oldest first. */
 	moves: BudgetMove[];
 }

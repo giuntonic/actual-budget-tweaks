@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { hasCategoryIcons, useCategoryIcons } from "@lib/category-icons.svelte";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import Tabs from "@lib/components/Tabs.svelte";
@@ -101,8 +102,8 @@
 	class="fp-btn abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 	class:is-active={open}
 	class:is-filtering={filtering}
-	title={filtering ? "Filters (some transactions hidden)" : "Filters"}
-	aria-label="Filters"
+	title={filtering ? t("Filters (some transactions hidden)") : t("Filters")}
+	aria-label={t("Filters")}
 	aria-expanded={open}
 	bind:this={button}
 	onclick={() => (open = !open)}
@@ -113,20 +114,20 @@
 {#if open}
 	<div class="fp abt-popover" bind:this={menu}>
 		<div class="fp__top">
-			<span class="fp__title">Filters</span>
+			<span class="fp__title">{t("Filters")}</span>
 			<button
 				type="button"
 				class="abt-btn abt-btn--sm abt-btn--ghost"
 				disabled={!filtering}
-				onclick={onClear}>Clear all</button
+				onclick={onClear}>{t("Clear all")}</button
 			>
 		</div>
-		<div class="abt-seg fp__flow" role="group" aria-label="Show">
+		<div class="abt-seg fp__flow" role="group" aria-label={t("Show")}>
 			{#each FLOWS as f (f.value)}
 				<button
 					type="button"
 					aria-pressed={filters.flow === f.value}
-					onclick={() => onChange({ flow: f.value })}>{f.label}</button
+					onclick={() => onChange({ flow: f.value })}>{t(f.label)}</button
 				>
 			{/each}
 		</div>

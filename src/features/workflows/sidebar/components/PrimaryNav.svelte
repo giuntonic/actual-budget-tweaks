@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { isOverlayOpen, leaveOverlay } from "@features/core/overlay-page";
 	import { graphView, openGraphView } from "@features/workflows/graph-view";
 	import { openCalendar, spendingCalendar } from "@features/workflows/spending-calendar";
@@ -74,7 +75,7 @@
 			onclick={() => go(item.page)}
 		>
 			<span class="nav-icon"><item.icon strokeWidth={1.5} /></span>
-			<span class="nav-label">{item.label}</span>
+			<span class="nav-label">{t(item.label)}</span>
 		</button>
 	{/each}
 
@@ -86,7 +87,7 @@
 			onclick={openSpendingCalendar}
 		>
 			<span class="nav-icon"><CalendarDays strokeWidth={1.5} /></span>
-			<span class="nav-label">Calendar</span>
+			<span class="nav-label">{t("Calendar")}</span>
 		</button>
 	{/if}
 
@@ -98,7 +99,7 @@
 			onclick={openGraphView}
 		>
 			<span class="nav-icon"><Network strokeWidth={1.5} /></span>
-			<span class="nav-label">Graph</span>
+			<span class="nav-label">{t("Graph")}</span>
 		</button>
 	{/if}
 
@@ -110,7 +111,7 @@
 		onclick={toggleMore}
 	>
 		<span class="nav-icon"><settingsItem.icon strokeWidth={1.5} /></span>
-		<span class="nav-label">{settingsItem.label}</span>
+		<span class="nav-label">{t(settingsItem.label)}</span>
 		<span class="nav-caret">
 			<ChevronDown
 				class={moreExpanded ? "caret" : "caret collapsed"}
@@ -130,7 +131,7 @@
 					onclick={() => go(sub.page)}
 				>
 					<span class="nav-icon"><sub.icon strokeWidth={1.5} /></span>
-					<span class="nav-label">{sub.label}</span>
+					<span class="nav-label">{t(sub.label)}</span>
 				</button>
 			{/each}
 			<button
@@ -143,7 +144,7 @@
 				}}
 			>
 				<span class="nav-icon"><tweaksItem.icon strokeWidth={1.5} /></span>
-				<span class="nav-label">{tweaksItem.label}</span>
+				<span class="nav-label">{t(tweaksItem.label)}</span>
 			</button>
 		</div>
 	{/if}

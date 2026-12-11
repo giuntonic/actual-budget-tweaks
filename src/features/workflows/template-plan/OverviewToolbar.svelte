@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { fmtMoney } from "@lib/format/currency";
 	import { templatePlanState } from "./state.svelte";
@@ -16,13 +17,14 @@
 			data-tone={remaining === null ? null : toApply ? "warn" : "ok"}
 		>
 			{#if !data.hasTemplates}
-				No automations
+				{t("No automations")}
 			{:else if remaining === null}
-				Templates
+				{t("Templates")}
 			{:else if toApply}
-				Automations · <span class="abt-privacy-number abt-num">{fmtMoney(remaining)}</span> to apply
+				{t("Automations ·")} <span class="abt-privacy-number abt-num">{fmtMoney(remaining)}</span>
+				{t("to apply")}
 			{:else}
-				Templates · all applied
+				{t("Templates · all applied")}
 			{/if}
 		</span>
 	{:else}
@@ -37,7 +39,7 @@
 			onclick={() => templatePlanState.applyTemplates?.()}
 		>
 			<Icon name="target" size={13} />
-			Apply
+			{t("Apply")}
 		</button>
 	</div>
 </div>

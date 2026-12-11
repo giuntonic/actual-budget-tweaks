@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { Plus, X } from "@lucide/svelte";
 	import { onMount } from "svelte";
 	import { arrowStep, dragArea } from "./drag";
@@ -157,7 +158,7 @@
 	style:aspect-ratio={layout.aspect}
 	style:--m-line={g.colors.overlay0}
 	style:--m-card={g.colors.mantle}
-	style:--m-side-line={g.sidebar.sub}
+	style:--m-side-line={t(g.sidebar.sub)}
 	bind:clientWidth={mapWidth}
 	use:dragArea={{ move, start }}
 >
@@ -256,14 +257,14 @@
 					class="knob"
 					data-light={i}
 					data-part="size"
-					title="Drag to resize"
+					title={t("Drag to resize")}
 					style:left="{knob[0]}px"
 					style:top="{knob[1]}px"
 				></span>
 				<button
 					type="button"
 					class="remove"
-					aria-label="Remove light {i + 1}"
+					aria-label={t("Remove light {n1}", { n1: i + 1 })}
 					style:left="{remove[0]}px"
 					style:top="{remove[1]}px"
 					onclick={() => removeLight(i)}
@@ -278,9 +279,9 @@
 				data-part="move"
 				role="slider"
 				tabindex="0"
-				aria-label="Glow light {i + 1}"
+				aria-label={t("Glow light {n1}", { n1: i + 1 })}
 				aria-valuenow={Math.round(light.x * 100)}
-				title="Drag to move"
+				title={t("Drag to move")}
 				style:left="{inside(cx, mapWidth)}px"
 				style:top="{inside(cy, mapHeight)}px"
 				style:--light={lightColor(light, g.colors)}
@@ -291,7 +292,7 @@
 </div>
 
 <div class="controls" class:dim={!r.glow.on}>
-	<div class="lights" role="group" aria-label="Lights">
+	<div class="lights" role="group" aria-label={t("Lights")}>
 		{#each r.glow.lights as light, i (i)}
 			<button
 				type="button"
@@ -300,45 +301,50 @@
 				onclick={() => (studio.light = i)}
 			>
 				<span class="dot" style:background={lightColor(light, g.colors)}></span>
-				Light {i + 1}
+				{t("Light {n1}", { n1: i + 1 })}
 			</button>
 		{/each}
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm"
 			disabled={r.glow.lights.length >= MAX_LIGHTS}
-			title={r.glow.lights.length >= MAX_LIGHTS ? `Up to ${MAX_LIGHTS} lights` : "Add a light"}
+			title={r.glow.lights.length >= MAX_LIGHTS
+				? t("Up to {MAX_LIGHTS} lights", { MAX_LIGHTS })
+				: t("Add a light")}
 			onclick={addLight}
 		>
-			<Plus size={13} strokeWidth={2.2} /> Add
+			<Plus size={13} strokeWidth={2.2} />
+			{t("Add")}
 		</button>
 	</div>
 
 	<div class="row" class:dim={!selected}>
-		<span class="row-label">Color</span>
-		<div class="abt-seg abt-seg--sm options" role="group" aria-label="Light color">
+		<span class="row-label">{t("Color")}</span>
+		<div class="abt-seg abt-seg--sm options" role="group" aria-label={t("Light color")}>
 			<button
 				type="button"
 				aria-pressed={selected?.color === "accent"}
 				onclick={() => setColor("accent")}
 			>
-				<span class="dot" style:background={g.colors.mauve}></span> Accent
+				<span class="dot" style:background={g.colors.mauve}></span>
+				{t("Accent")}
 			</button>
 			<button
 				type="button"
 				aria-pressed={selected?.color === "second"}
 				onclick={() => setColor("second")}
 			>
-				<span class="dot" style:background={g.colors.sapphire}></span> Second
+				<span class="dot" style:background={g.colors.sapphire}></span>
+				{t("Second")}
 			</button>
 			<!-- The color input itself, invisible over the option, so the click opens it directly. -->
-			<label class="seg-option" data-pressed={custom} title="Pick any color">
+			<label class="seg-option" data-pressed={custom} title={t("Pick any color")}>
 				<span class="dot hues" style:background={custom ? selected?.color : undefined}></span>
-				Custom
+				{t("Custom")}
 				<input
 					class="picker"
 					type="color"
-					aria-label="Custom light color"
+					aria-label={t("Custom light color")}
 					value={custom ? selected?.color : "#ff8a5c"}
 					oninput={(e) => setColor(e.currentTarget.value)}
 				/>
@@ -347,7 +353,7 @@
 	</div>
 
 	<label class="row" class:dim={!selected}>
-		<span class="row-label">Brightness</span>
+		<span class="row-label">{t("Brightness")}</span>
 		<input
 			type="range"
 			min="5"

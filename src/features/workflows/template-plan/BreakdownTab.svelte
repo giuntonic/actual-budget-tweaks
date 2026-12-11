@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Badge from "@lib/components/panel/Badge.svelte";
 	import Callout from "@lib/components/panel/Callout.svelte";
 	import Row from "@lib/components/panel/Row.svelte";
@@ -42,19 +43,19 @@
 	<TabSkeleton tab="breakdown" />
 {:else if !breakdownState}
 	<div class="abt-tab-empty">
-		Apply templates, fund goals, or cover overspending to see a breakdown here.
+		{t("Apply templates, fund goals, or cover overspending to see a breakdown here.")}
 	</div>
 {:else}
 	{@const note = breakdownState.ctx.notification}
 	{#if note?.message && (note.type === "error" || note.type === "warning")}
 		<div class="abt-tab-pad">
-			<Callout tone={note.type === "error" ? "negative" : "warning"}>{note.message}</Callout>
+			<Callout tone={note.type === "error" ? "negative" : "warning"}>{t(note.message)}</Callout>
 		</div>
 	{/if}
 
 	{#if summaryHasTiers(breakdownState.ctx.priorityBreakdown)}
 		{@const summary = breakdownState.ctx.priorityBreakdown}
-		<Section title="Priority movement">
+		<Section title={t("Priority movement")}>
 			{#snippet trailing()}{fmtMoney(summary.totalAllocatedCents, { sign: true })}{/snippet}
 			{#each summary.tiers as tier (priorityKey(tier.priority))}
 				{@const badge = statusBadge(tier.status)}
@@ -67,7 +68,7 @@
 					)}
 					tone={statusTone(tier.status)}
 				>
-					{#snippet leading()}<Badge tone={badge.tone}>{badge.label}</Badge>{/snippet}
+					{#snippet leading()}<Badge tone={badge.tone}>{t(badge.label)}</Badge>{/snippet}
 				</Row>
 				{#each tier.rows as row (row.catId)}
 					<Row
@@ -84,7 +85,7 @@
 
 	{#if groupsToShow.length === 0}
 		<div class="abt-tab-empty">
-			{allEmpty ? "No category budgets changed." : "No categories to show."}
+			{allEmpty ? t("No category budgets changed.") : t("No categories to show.")}
 		</div>
 	{:else}
 		{#each groupsToShow as g (g.id)}

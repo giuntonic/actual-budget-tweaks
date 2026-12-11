@@ -1,3 +1,4 @@
+import { t } from "@lib/i18n";
 import { defineSetting } from "@features/types";
 import { createElement, createToolbarButton } from "@lib/dom/dom";
 import { watchDom } from "@lib/dom/dom-watcher";
@@ -309,7 +310,7 @@ function addHandle(cell: HTMLElement, column: ResizableColumn): void {
 
 	const handle = createElement("div", {
 		className: RESIZE_HANDLE_CLASS,
-		title: `Resize ${column} column`,
+		title: t("Resize {column} column", { column }),
 	}) as HTMLDivElement;
 
 	handle.addEventListener("pointerdown", (event: PointerEvent) => {

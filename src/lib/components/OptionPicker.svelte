@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends string">
+	import { t } from "@lib/i18n";
 	import type { Snippet } from "svelte";
 
 	let {
@@ -25,7 +26,7 @@
 			<div class="op-preview">
 				{@render preview({ value: opt.value, label: opt.label, active: selected === opt.value })}
 			</div>
-			<span class="op-label">{opt.label}</span>
+			<span class="op-label">{t(opt.label)}</span>
 		</button>
 	{/each}
 </div>

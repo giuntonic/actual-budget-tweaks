@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import Badge from "@lib/components/panel/Badge.svelte";
 	import Callout from "@lib/components/panel/Callout.svelte";
@@ -165,31 +166,31 @@
 				<span class="rule__schedule"><Icon name="calendar" size={12} />{rule.schedule.name}</span>
 			{/if}
 			<p class="rule__line">
-				<span class="rule__kw">When</span>
+				<span class="rule__kw">{t("When")}</span>
 				<span
 					>{#if rule.when.length}{@render sentence(
 							rule.when,
 							rule.matchAll ? "and" : "or",
-						)}{:else}any transaction from this payee{/if}</span
+						)}{:else}{t("any transaction from this payee")}{/if}</span
 				>
 			</p>
 			{#if rule.actions.length}
 				<p class="rule__line">
-					<span class="rule__kw">Then</span>
+					<span class="rule__kw">{t("Then")}</span>
 					<span>{@render sentence(rule.actions, "and")}</span>
 				</p>
 			{/if}
 			{#if rule.stage}
 				<span class="rule__stage"
-					>{rule.stage === "pre" ? "Runs before other rules" : "Runs after other rules"}</span
+					>{rule.stage === "pre" ? t("Runs before other rules") : t("Runs after other rules")}</span
 				>
 			{/if}
 		</div>
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--ghost edit"
-			title={rule.schedule ? "Edit schedule" : "Edit rule"}
-			aria-label={rule.schedule ? "Edit schedule" : "Edit rule"}
+			title={rule.schedule ? t("Edit schedule") : t("Edit rule")}
+			aria-label={rule.schedule ? t("Edit schedule") : t("Edit rule")}
 			onclick={() => (rule.schedule ? openSchedule(rule.schedule.id) : editRule(rule.raw))}
 		>
 			<Icon name="pencil" size={13} />
@@ -200,11 +201,13 @@
 <div class="shell">
 	<div class="body">
 		{#if !currentId}
-			<p class="empty">Select a transaction to inspect it.</p>
+			<p class="empty">{t("Select a transaction to inspect it.")}</p>
 		{:else if failed}
-			<div class="message"><Callout tone="negative">Couldn't load this transaction.</Callout></div>
+			<div class="message">
+				<Callout tone="negative">{t("Couldn't load this transaction.")}</Callout>
+			</div>
 		{:else if !tx}
-			{#if !loading}<p class="empty">This transaction is no longer here.</p>{/if}
+			{#if !loading}<p class="empty">{t("This transaction is no longer here.")}</p>{/if}
 		{:else}
 			<div class="summary" class:loading>
 				<span
@@ -221,45 +224,47 @@
 				{#if tx.notes}<div class="notes abt-privacy-number">{tx.notes}</div>{/if}
 				{#if tx.isParent || tx.isChild || tx.transfer || unusual != null}
 					<div class="badges">
-						{#if tx.isParent}<Badge tone="positive">Split</Badge>{/if}
-						{#if tx.isChild}<Badge tone="positive">Part of a split</Badge>{/if}
-						{#if tx.transfer}<Badge tone="positive">Transfer</Badge>{/if}
+						{#if tx.isParent}<Badge tone="positive">{t("Split")}</Badge>{/if}
+						{#if tx.isChild}<Badge tone="positive">{t("Part of a split")}</Badge>{/if}
+						{#if tx.transfer}<Badge tone="positive">{t("Transfer")}</Badge>{/if}
 						{#if unusual != null}
-							<Badge tone="warning">{unusual > 0 ? "+" : ""}{unusual}% vs usual</Badge>
+							<Badge tone="warning"
+								>{t("{n1}{unusual}% vs usual", { n1: unusual > 0 ? "+" : "", unusual })}</Badge
+							>
 						{/if}
 					</div>
 				{/if}
 			</div>
 
 			{#if data?.changes.length}
-				<Section title="Your rules would change" collapsible={false}>
+				<Section title={t("Your rules would change")} collapsible={false}>
 					{#each data.changes as change (change.field)}
-						<Row name={`${change.field} now`} value={change.from} />
-						<Row name="Your rules say" value={change.to} tone="warning" />
+						<Row name={t("{field} now", { field: change.field })} value={change.from} />
+						<Row name={t("Your rules say")} value={change.to} tone="warning" />
 					{/each}
 					<div class="apply">
 						<span class="apply__note"
 							>{applyFailed
-								? "Couldn't apply it. Try again, or edit the transaction."
-								: "Likely set by hand, or before the rule."}</span
+								? t("Couldn't apply it. Try again, or edit the transaction.")
+								: t("Likely set by hand, or before the rule.")}</span
 						>
 						<button
 							type="button"
 							class="abt-btn abt-btn--sm abt-tone-accent"
 							disabled={applying}
-							onclick={apply}>{applying ? "Applying…" : "Apply"}</button
+							onclick={apply}>{applying ? t("Applying…") : t("Apply")}</button
 						>
 					</div>
 				</Section>
 			{/if}
 
 			{#if history && history.count > 0}
-				<Section title="Payee history" count={history.count}>
+				<Section title={t("Payee history")} count={history.count}>
 					{#if history.count > 1}
-						<Row name="Usual amount" value={fmtMoney(history.usual)} />
+						<Row name={t("Usual amount")} value={fmtMoney(history.usual)} />
 					{/if}
 					{#if history.interval != null}
-						<Row name="How often" value={every(history.interval)} />
+						<Row name={t("How often")} value={every(history.interval)} />
 					{/if}
 					<div class="recent">
 						{#each history.recent as item (item.id)}
@@ -281,18 +286,20 @@
 			{/if}
 
 			{#if data?.schedule}
-				<Section title="Schedule" collapsible={false}>
+				<Section title={t("Schedule")} collapsible={false}>
 					<div class="schedule">
 						<Icon name="calendar" size={12} />
-						<span class="schedule__name">{data.schedule.name || "Unnamed schedule"}</span>
+						<span class="schedule__name">{data.schedule.name || t("Unnamed schedule")}</span>
 						{#if data.schedule.nextDate}
-							<span class="schedule__next">next {formatDayMonth(data.schedule.nextDate)}</span>
+							<span class="schedule__next"
+								>{t("next {n1}", { n1: formatDayMonth(data.schedule.nextDate) })}</span
+							>
 						{/if}
 						<button
 							type="button"
 							class="abt-btn abt-btn--sm abt-btn--ghost edit"
-							title="Edit schedule"
-							aria-label="Edit schedule"
+							title={t("Edit schedule")}
+							aria-label={t("Edit schedule")}
 							onclick={() => openSchedule(data!.schedule!.id)}
 						>
 							<Icon name="pencil" size={13} />
@@ -302,7 +309,7 @@
 			{/if}
 
 			<Section
-				title="Rules for this payee"
+				title={t("Rules for this payee")}
 				count={ownRules.length + scheduleRules.length || undefined}
 			>
 				{#if ownRules.length || scheduleRules.length}
@@ -312,13 +319,14 @@
 						</ul>
 					{/if}
 					{#if scheduleRules.length}
-						<span class="abt-label group" class:first={!ownRules.length}>From schedules</span>
+						<span class="abt-label group" class:first={!ownRules.length}>{t("From schedules")}</span
+						>
 						<ul class="rules">
 							{#each scheduleRules as rule (rule.id)}{@render ruleItem(rule)}{/each}
 						</ul>
 					{/if}
 				{:else}
-					<p class="none">No rules mention this payee.</p>
+					<p class="none">{t("No rules mention this payee.")}</p>
 				{/if}
 			</Section>
 		{/if}
@@ -326,7 +334,7 @@
 	{#if tx}
 		<div class="footer">
 			<button type="button" class="abt-btn abt-tone-accent create" onclick={createRule}
-				>Create rule from this…</button
+				>{t("Create rule from this…")}</button
 			>
 		</div>
 	{/if}

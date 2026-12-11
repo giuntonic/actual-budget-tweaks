@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { categoryIconUrl, useCategoryIcons } from "@lib/category-icons.svelte";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import { ArrowLeftRight } from "@lucide/svelte";
@@ -75,11 +76,13 @@
 				<span>{tx.accountName}</span>
 			{/if}
 			{#if tx.outsideBalance}
-				<span title="Pick a single account to count it">No account, not in balance</span>
+				<span title={tr("Pick a single account to count it")}
+					>{tr("No account, not in balance")}</span
+				>
 			{/if}
 			{#if tx.scheduleId}
 				<button type="button" class="dd__edit" onclick={() => editSchedule(tx.scheduleId!)}
-					>Edit schedule</button
+					>{tr("Edit schedule")}</button
 				>
 			{/if}
 		</div>
@@ -91,7 +94,7 @@
 
 <div>
 	{#if balances?.[dayIndex]}
-		<Section title="Balance">
+		<Section title={tr("Balance")}>
 			{#snippet trailing()}<span class="abt-privacy-number"
 					>{fmtMoney(balances[dayIndex].balance)}</span
 				>{/snippet}
@@ -100,7 +103,7 @@
 	{/if}
 
 	{#if categoryBreakdown.length > 0}
-		<Section title="Spending">
+		<Section title={tr("Spending")}>
 			{#snippet trailing()}{fmtMoney(-totalSpent)}{/snippet}
 			{#if categoryBreakdown.length > 1}
 				<div class="dd__split" aria-hidden="true">
@@ -125,7 +128,7 @@
 	{/if}
 
 	{#if actualTxs.length > 0}
-		<Section title="Transactions" count={actualTxs.length}>
+		<Section title={tr("Transactions")} count={actualTxs.length}>
 			{#each actualTxs as tx, i (i)}
 				<Row
 					name={payeeOf(tx)}
@@ -136,7 +139,7 @@
 					{#snippet leading()}
 						<span class="dd__tx-lead">
 							{#if tx.transfer}
-								<ArrowLeftRight size={12} aria-label="Transfer" />
+								<ArrowLeftRight size={12} aria-label={tr("Transfer")} />
 							{:else if tx.categoryId}
 								<span class="dd__tx-dot" style="background: {catColor(tx.categoryId)}"></span>
 							{/if}
@@ -149,7 +152,7 @@
 	{/if}
 
 	{#if missedTxs.length > 0}
-		<Section title="Missed" tone="error" count={missedTxs.length}>
+		<Section title={tr("Missed")} tone="error" count={missedTxs.length}>
 			{#each missedTxs as tx, i (i)}
 				<Row name={payeeOf(tx)} sensitive value={fmtMoney(tx.amount)} tone="negative">
 					{@render txDetails(tx, false)}
@@ -159,7 +162,7 @@
 	{/if}
 
 	{#if upcomingTxs.length > 0}
-		<Section title="Upcoming" count={upcomingTxs.length}>
+		<Section title={tr("Upcoming")} count={upcomingTxs.length}>
 			{#each upcomingTxs as tx, i (i)}
 				<Row name={payeeOf(tx)} sensitive dim value={fmtMoney(tx.amount)}>
 					{@render txDetails(tx, false)}

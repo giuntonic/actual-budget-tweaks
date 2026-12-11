@@ -25,6 +25,7 @@
 </script>
 
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Dialog from "@lib/components/Dialog.svelte";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import { fmtMoney } from "@lib/format/currency";
@@ -38,12 +39,12 @@
 	const ready = $derived(!!preview.rows?.length);
 </script>
 
-<Dialog title={preview.title} label={preview.verb} alert {onClose}>
+<Dialog title={t(preview.title)} label={t(preview.verb)} alert {onClose}>
 	<div class="abt-dialog__body abt-stack abt-gap-4">
 		{#if !preview.rows}
-			<p class="sp__text sp__hint">Working out the amounts…</p>
+			<p class="sp__text sp__hint">{t("Working out the amounts…")}</p>
 		{:else if !preview.rows.length}
-			<p class="sp__text">Nothing to change right now.</p>
+			<p class="sp__text">{t("Nothing to change right now.")}</p>
 		{:else}
 			<p class="sp__text">
 				{preview.lead} <span class="abt-privacy-number">{fmtMoney(preview.total)}</span>
@@ -53,12 +54,12 @@
 				{#each preview.rows as row (row.id)}
 					<li class="sp__row" class:is-skipped={row.amount <= 0}>
 						<CategoryIcon id={row.id} size={14} />
-						<span class="sp__name">{names.get(row.id) ?? "Category"}</span>
+						<span class="sp__name">{names.get(row.id) ?? t("Category")}</span>
 						<span class="sp__amount abt-num abt-privacy-number">
 							{#if row.amount <= 0}
 								{preview.skipped}
 							{:else if row.of != null && row.amount < row.of}
-								{fmtMoney(row.amount)} of {fmtMoney(row.of)}
+								{t("{n1} of {n2}", { n1: fmtMoney(row.amount), n2: fmtMoney(row.of) })}
 							{:else}
 								{fmtMoney(row.amount)}
 							{/if}
@@ -72,9 +73,9 @@
 		{/if}
 	</div>
 	{#snippet footer()}
-		<button type="button" class="abt-btn" onclick={onClose}>Cancel</button>
+		<button type="button" class="abt-btn" onclick={onClose}>{t("Cancel")}</button>
 		<button type="button" class="abt-btn abt-tone-accent" disabled={!ready} onclick={preview.run}>
-			{preview.verb}
+			{t(preview.verb)}
 			{#if ready}<span class="abt-privacy-number">{fmtMoney(preview.total)}</span>{/if}
 		</button>
 	{/snippet}

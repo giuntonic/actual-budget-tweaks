@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import Row from "@lib/components/panel/Row.svelte";
 	import Section from "@lib/components/panel/Section.svelte";
@@ -75,24 +76,24 @@
 </script>
 
 <div>
-	<Section title="Summary" collapsible={false}>
-		<Row name="Transactions" value={String(rows.length)} />
+	<Section title={tr("Summary")} collapsible={false}>
+		<Row name={tr("Transactions")} value={String(rows.length)} />
 		{#if out}
-			<Row name="Money out" value={fmtMoney(out)} tone="negative" />
+			<Row name={tr("Money out")} value={fmtMoney(out)} tone="negative" />
 		{/if}
 		{#if into}
-			<Row name="Money in" value={fmtMoney(into)} tone="positive" />
+			<Row name={tr("Money in")} value={fmtMoney(into)} tone="positive" />
 		{/if}
 		{#if movedOut}
-			<Row name="Moved out" value={fmtMoney(movedOut)} tone="negative" />
+			<Row name={tr("Moved out")} value={fmtMoney(movedOut)} tone="negative" />
 		{/if}
 		{#if movedIn}
-			<Row name="Moved in" value={fmtMoney(movedIn)} tone="positive" />
+			<Row name={tr("Moved in")} value={fmtMoney(movedIn)} tone="positive" />
 		{/if}
 	</Section>
 
 	{#if transfers.length}
-		<Section title="Transfers" count={transfers.length}>
+		<Section title={tr("Transfers")} count={transfers.length}>
 			{#each transfers as t (t.id)}
 				{@render entry(
 					t.id,
@@ -106,7 +107,7 @@
 	{/if}
 
 	{#if rows.length || !transfers.length}
-		<Section title="Transactions" count={rows.length}>
+		<Section title={tr("Transactions")} count={rows.length}>
 			{#each days as day (day.date)}
 				<p class="nd__day">{formatDayMonth(day.date)}</p>
 				{#each day.rows as f (f.id)}
@@ -114,7 +115,7 @@
 				{/each}
 			{/each}
 			{#if rows.length > SHOWN}
-				<p class="nd__more">{rows.length - SHOWN} older ones aren't listed.</p>
+				<p class="nd__more">{tr("{n1} older ones aren't listed.", { n1: rows.length - SHOWN })}</p>
 			{/if}
 		</Section>
 	{/if}
@@ -144,7 +145,7 @@
 		<button
 			type="button"
 			class="nd__row"
-			title={count > 1 ? "Inspect the newest of these" : "Inspect this transaction"}
+			title={count > 1 ? tr("Inspect the newest of these") : tr("Inspect this transaction")}
 			onclick={() => onInspect(id)}
 		>
 			{@render row()}

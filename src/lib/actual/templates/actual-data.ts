@@ -1,3 +1,4 @@
+import { dateLocale } from "@lib/i18n";
 import { query, send } from "@lib/actual/actual-api";
 import type { BudgetSheetName } from "@lib/types/actual-schema";
 import { monthToSheet, sheetToMonth } from "@lib/format/months";
@@ -159,7 +160,7 @@ function formatMonthLabel(value: string | null): string | null {
 		return key;
 	}
 	const date = new Date(Number(m[1]), month - 1, 1);
-	return new Intl.DateTimeFormat(undefined, {
+	return new Intl.DateTimeFormat(dateLocale(), {
 		month: "long",
 		year: "numeric",
 	}).format(date);

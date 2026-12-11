@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import RollingNumber from "@lib/components/RollingNumber.svelte";
 	import { currentMonth, monthToSheet } from "@lib/format/months";
 	import { summaryState } from "./state.svelte";
@@ -60,7 +61,7 @@
 {#if tag}<span class="tm__tag" class:is-plan={tag === "Plan"}>{tag}</span>{/if}
 <span class="tm__saved">
 	<span class="tm__label"
-		>{projected ? "Projected savings" : value < 0 ? "Overspent" : "Saved"}</span
+		>{projected ? tr("Projected savings") : value < 0 ? tr("Overspent") : tr("Saved")}</span
 	>
 	{#if totals}
 		<RollingNumber
@@ -73,20 +74,20 @@
 </span>
 {#if totals}
 	<span class="tm__stats">
-		<span class="tm__stat" title="Income received compared with income budgeted"
+		<span class="tm__stat" title={tr("Income received compared with income budgeted")}
 			><span class="tm__pie is-income" style:--fill={fill(totals.income, totals.incomeBudgeted)}
-			></span><span class="tm__label">Income</span><RollingNumber
+			></span><span class="tm__label">{tr("Income")}</span><RollingNumber
 				value={totals.income}
 				resetKey={sheet}
 				class="tm__figure abt-privacy-number"
 			/></span
 		>
-		<span class="tm__stat" title="Spending compared with spending budget"
+		<span class="tm__stat" title={tr("Spending compared with spending budget")}
 			><span
 				class="tm__pie is-spent"
 				class:is-over={totals.spentBudgeted > 0 && totals.spent > totals.spentBudgeted}
 				style:--fill={fill(totals.spent, totals.spentBudgeted)}
-			></span><span class="tm__label">Spent</span><RollingNumber
+			></span><span class="tm__label">{tr("Spent")}</span><RollingNumber
 				value={totals.spent}
 				resetKey={sheet}
 				class="tm__figure abt-privacy-number"

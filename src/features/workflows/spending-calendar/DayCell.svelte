@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { getCategoryColor } from "@lib/category-colors.svelte";
 	import { fmtMoney } from "@lib/format/currency";
 	import { hasTransactions } from "./month-data";
@@ -71,7 +72,7 @@
 		<span class="cal-cell__datewrap">
 			<span class="cal-cell__date" class:is-today={day.isToday}>{day.date}</span>
 			{#if day.hasMissed}
-				<span class="cal-cell__missed" title="Missed schedule"></span>
+				<span class="cal-cell__missed" title={tr("Missed schedule")}></span>
 			{/if}
 		</span>
 		{#if day.total !== 0 && day.isCurrentMonth}
@@ -106,7 +107,7 @@
 			{#if grouped.length > 3}
 				<div class="cal-tx">
 					<span class="cal-more" title={moreTitle(grouped.slice(3))}
-						>+{grouped.length - 3} more</span
+						>{tr("+{n1} more", { n1: grouped.length - 3 })}</span
 					>
 				</div>
 			{/if}
@@ -119,7 +120,7 @@
 					<div
 						class="cal-bar"
 						style="width: {pct}%; background: {getCategoryColor(catId)}"
-						title="{categoryNames.get(catId) || 'Uncategorized'}: {fmtMoney(-amount)}"
+						title="{categoryNames.get(catId) || tr('Uncategorized')}: {fmtMoney(-amount)}"
 					></div>
 				{/each}
 			</div>
@@ -131,8 +132,8 @@
 			class="cal-cell__balance abt-privacy-number"
 			class:is-neg={day.balance < 0}
 			class:is-flat={day.balanceFlat}
-			title="End-of-day balance"
-			data-abt-tip-hint={day.isFuture ? "Includes scheduled bills" : undefined}
+			title={tr("End-of-day balance")}
+			data-abt-tip-hint={day.isFuture ? tr("Includes scheduled bills") : undefined}
 		>
 			{fmtMoney(day.balance)}
 		</div>

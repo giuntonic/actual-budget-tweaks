@@ -1,4 +1,5 @@
 import {
+	Languages,
 	Columns3,
 	Keyboard,
 	AppWindow,
@@ -103,6 +104,7 @@ const LUCIDE = {
 	image: { component: Image, strokeWidth: 1.5 },
 	cog: { component: Settings, strokeWidth: 1.5 },
 	keyboard: { component: Keyboard, strokeWidth: 1.5 },
+	languages: { component: Languages, strokeWidth: 1.5 },
 	pencil: { component: Pencil },
 	shuffle: { component: Shuffle, strokeWidth: 1.75 },
 	calculator: { component: Calculator, strokeWidth: 1.5 },

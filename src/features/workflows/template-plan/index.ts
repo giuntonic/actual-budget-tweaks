@@ -1,3 +1,4 @@
+import { loadNetWorth } from "./net-worth";
 import { isPanelPersistedOpen, sidepanel, wasPanelPersistedOpen } from "@features/core/side-panel";
 import { defineSetting } from "@features/types";
 import { BUDGET_LINK, BUDGET_TABLE } from "@lib/actual-dom";
@@ -57,6 +58,7 @@ import {
 	spendingSplit,
 	summarizeCategories,
 	summarizeIncome,
+	categorySpending,
 	trendCellNames,
 	trendMonths,
 	upcomingSchedules,
@@ -541,6 +543,7 @@ async function loadOverview(sheet: string): Promise<{
 		templates,
 		moves,
 		goals,
+		netWorth,
 	] = await Promise.all([
 		readCells(sheet, monthCellNames(cats, tracking)),
 		query<Schedule[]>("schedules", { filter: { tombstone: false, completed: false } }),
@@ -557,6 +560,8 @@ async function loadOverview(sheet: string): Promise<{
 		loadTemplatesByCategoryId(),
 		loadMonthMoves(monthKey).catch(() => []),
 		loadGoalAmounts(),
+		// The chart is optional, so a failed query leaves it empty rather than failing the overview.
+		loadNetWorth(months).catch(() => []),
 	]);
 
 	const toBudget = cells.get("to-budget") ?? 0;
@@ -591,6 +596,8 @@ async function loadOverview(sheet: string): Promise<{
 		templateToApply: templatePreview?.onApply ?? null,
 		hasTemplates: cats.some((c) => templates.has(c.id)),
 		income: summarizeIncome(cats, cells, trend),
+		categorySpend: categorySpending(cats, cells),
+		netWorth,
 		moves,
 		aheadTemplateNeeds: null,
 	};

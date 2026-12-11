@@ -98,7 +98,7 @@
 <style>
 	/* Spaced, not ruled: the cards already separate sections, and each title sits nearer its own card. */
 	:global(.section) + .section {
-		margin-top: 10px;
+		margin-top: var(--abt-space-4);
 	}
 
 	.head {
@@ -115,7 +115,7 @@
 	}
 	button.head {
 		cursor: pointer;
-		transition: background 0.1s;
+		transition: background 0.15s ease;
 	}
 	button.head:hover {
 		background: var(--abt-ink-1);
@@ -135,7 +135,8 @@
 		flex: 1;
 		min-width: 0;
 		font-size: var(--abt-text-base);
-		font-weight: 500;
+		font-weight: 600;
+		letter-spacing: -0.005em;
 	}
 	.head[data-caps="false"] .title {
 		font-size: var(--abt-text-base);
@@ -182,9 +183,10 @@
 
 	.card {
 		margin: var(--abt-space-1) var(--abt-space-4) 0;
-		padding: 10px;
-		border-radius: var(--abt-radius);
+		padding: var(--abt-space-4);
+		border-radius: var(--abt-radius-lg);
 		border: 1px solid var(--abt-panel-border);
 		background: var(--abt-panel-surface);
+		box-shadow: var(--abt-shadow-card);
 	}
 </style>

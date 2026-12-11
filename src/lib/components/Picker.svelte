@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { onOutsideClick, positionPopover } from "@lib/dom/popover";
 	import { portal } from "@lib/dom/svelte";
 	import { Check, ChevronDown } from "@lucide/svelte";
@@ -224,7 +225,7 @@
 				{/each}
 			{:else}
 				{#if !clearShown}
-					<p class="none">No {noun} match "{query}".</p>
+					<p class="none">{t('No {noun} match "{query}".', { noun, query })}</p>
 				{/if}
 			{/each}
 		</div>

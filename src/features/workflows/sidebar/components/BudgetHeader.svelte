@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { customizeSidebar } from "../lib/customize.svelte";
 	import type { IconPickerResult } from "@lib/components/IconPickerPopover.svelte";
 	import IconPickerPopover from "@lib/components/IconPickerPopover.svelte";
@@ -248,7 +249,7 @@
 		{@const StatusIcon = syncIcon(liveStatus)}
 		<span class="budget-select-status" data-tone={SYNC_CAPTION[liveStatus].tone}>
 			<StatusIcon strokeWidth={1.5} />
-			{SYNC_CAPTION[liveStatus].label}
+			{t(SYNC_CAPTION[liveStatus].label)}
 		</span>
 	{:else if !filesLoaded}
 		<!-- Zero-width space gives the placeholder the caption's line height. -->
@@ -275,7 +276,7 @@
 		class:has-icon={!!icon}
 		class:has-image={!!icon && icon.type !== "emoji"}
 		bind:this={iconBtnEl}
-		aria-label="Change budget icon"
+		aria-label={t("Change budget icon")}
 		use:tooltip={"Change budget icon"}
 		onclick={(e) => {
 			e.stopPropagation();
@@ -344,7 +345,7 @@
 			<button
 				type="button"
 				class="budget-edit-btn"
-				aria-label={editing ? "Save budget name" : "Rename budget"}
+				aria-label={editing ? t("Save budget name") : t("Rename budget")}
 				onclick={(e) => {
 					e.stopPropagation();
 					if (editing) {
@@ -396,11 +397,11 @@
 				}}
 			>
 				<Settings2 strokeWidth={1.5} />
-				<span>Customize sidebar…</span>
+				<span>{t("Customize sidebar…")}</span>
 			</button>
 			<button type="button" class="budget-exit" onclick={onCloseFile}>
 				<LogOut strokeWidth={1.5} />
-				<span>Close file</span>
+				<span>{t("Close file")}</span>
 			</button>
 		</div>
 	{/if}

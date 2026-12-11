@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { balanceColors, followBalanceColors } from "../lib/balance-colors.svelte";
 
 	followBalanceColors();
@@ -331,7 +332,7 @@
 		if (q === "" && matchedAccounts.length > PREVIEW_LIMIT) {
 			accountItems.push({
 				kind: "view-all",
-				label: `View all ${matchedAccounts.length} accounts`,
+				label: tr("View all {n} accounts", { n: matchedAccounts.length }),
 				target: "accounts",
 			});
 		}
@@ -341,7 +342,7 @@
 		if (q === "" && matchedReports.length > PREVIEW_LIMIT) {
 			reportItems.push({
 				kind: "view-all",
-				label: `View all ${matchedReports.length} reports`,
+				label: tr("View all {n} reports", { n: matchedReports.length }),
 				target: "reports",
 			});
 		}
@@ -360,7 +361,7 @@
 			{ label: "Tweaks", icon: Wrench, run: () => navigate(TWEAKS_PATH) },
 		];
 		const settingWords = (s: PageSetting) =>
-			`${s.label} ${"description" in s ? (s.description ?? "") : ""}`;
+			`${tr(s.label)} ${s.label} ${"description" in s ? (s.description ?? "") : ""}`;
 
 		const out: PaletteGroup[] = [
 			{
@@ -511,7 +512,7 @@
 		const text = String(value);
 		navigator.clipboard
 			?.writeText(text)
-			.then(() => notify({ type: "message", message: `Copied ${text}` }))
+			.then(() => notify({ type: "message", message: tr("Copied {text}", { text }) }))
 			.catch(() => notify({ type: "error", message: "Couldn't copy the result" }));
 	}
 
@@ -522,7 +523,7 @@
 			void applySettingChange(setting, enabled[key]);
 			return;
 		}
-		searchTweaksFor(setting.label);
+		searchTweaksFor(tr(setting.label));
 		navigate(TWEAKS_PATH);
 		closePalette();
 	}
@@ -662,10 +663,10 @@
 
 {#if open}
 	<div use:portal class="cp-backdrop" onclick={closePalette} aria-hidden="true"></div>
-	<div use:portal class="cp" role="dialog" aria-modal="true" aria-label="Command palette">
+	<div use:portal class="cp" role="dialog" aria-modal="true" aria-label={tr("Command palette")}>
 		<div class="cp-search">
 			{#if page !== "root"}
-				<button type="button" class="cp-back" aria-label="Back" onclick={goBackToRoot}>
+				<button type="button" class="cp-back" aria-label={tr("Back")} onclick={goBackToRoot}>
 					<ArrowLeft class="cp-search-icon" />
 				</button>
 			{:else}
@@ -681,7 +682,7 @@
 				oninput={() => (index = 0)}
 				onkeydown={onInputKeydown}
 			/>
-			<span class="cp-kbd">esc</span>
+			<span class="cp-kbd">{tr("esc")}</span>
 		</div>
 		{#key page}
 			<div class="cp-body" bind:this={listEl}>
@@ -739,11 +740,11 @@
 								<Copy class="cp-go" strokeWidth={2.2} />
 							{:else if item.kind === "setting"}
 								<span class="cp-item-glyph cp-item-icon"><ToggleRight strokeWidth={1.5} /></span>
-								<span class="cp-item-label">{@render hl(item.setting.label)}</span>
+								<span class="cp-item-label">{@render hl(tr(item.setting.label))}</span>
 								<span class="cp-item-meta">{item.section}</span>
 								{#if item.setting.type === "checkbox"}
 									<span class="cp-state" class:on={enabled[item.setting.context.key]}>
-										{enabled[item.setting.context.key] ? "On" : "Off"}
+										{enabled[item.setting.context.key] ? "On" : tr("Off")}
 									</span>
 								{:else}
 									<ArrowUpRight class="cp-go" strokeWidth={2.2} />
@@ -772,16 +773,16 @@
 					{/each}
 				{/each}
 				{#if items.length === 0}
-					<p class="cp-empty">No results for "{query.trim()}"</p>
+					<p class="cp-empty">{tr('No results for "{n1}"', { n1: query.trim() })}</p>
 				{/if}
 			</div>
 		{/key}
 		<div class="cp-foot">
 			<span class="cp-foot-hint"
-				><span class="cp-kbd">↑</span><span class="cp-kbd">↓</span> navigate</span
+				><span class="cp-kbd">↑</span><span class="cp-kbd">↓</span> {tr("navigate")}</span
 			>
-			<span class="cp-foot-hint"><span class="cp-kbd">↵</span> select</span>
-			<span class="cp-foot-hint"><span class="cp-kbd">esc</span> close</span>
+			<span class="cp-foot-hint"><span class="cp-kbd">↵</span> {tr("select")}</span>
+			<span class="cp-foot-hint"><span class="cp-kbd">{tr("esc")}</span> {tr("close")}</span>
 		</div>
 	</div>
 {/if}

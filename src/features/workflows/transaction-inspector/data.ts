@@ -1,3 +1,5 @@
+import { dateLocale } from "@lib/i18n";
+import { t } from "@lib/i18n";
 import { query, send } from "@lib/actual/actual-api";
 import { fmtMoney } from "@lib/format/currency";
 import { formatDayMonth } from "@lib/format/date-format.svelte";
@@ -266,7 +268,7 @@ async function loadSchedule(id: string): Promise<Schedule | null> {
 }
 
 function label(field: string): string {
-	return FIELD_LABELS[field] ?? field;
+	return t(FIELD_LABELS[field] ?? field);
 }
 
 function formatValue(field: string, value: unknown, names: Names): string {
@@ -274,10 +276,13 @@ function formatValue(field: string, value: unknown, names: Names): string {
 		return value.map((v) => formatValue(field, v, names)).join(", ");
 	}
 	if (value == null || value === "") {
-		return "nothing";
+		return t("nothing");
 	}
 	if (field === "payee" || field === "category" || field === "account") {
-		return names[field].get(String(value)) ?? "a deleted " + field;
+		return (
+			names[field].get(String(value)) ??
+			t("a deleted {field}", { field: label(field).toLowerCase() })
+		);
 	}
 	if (field === "date" && typeof value === "object") {
 		return formatRecurrence(value as Recurrence);
@@ -335,7 +340,7 @@ function formatRecurrence(r: Recurrence): string {
 		return `${every} on the ${ordinal(d)}`;
 	}
 	if (r.frequency === "weekly") {
-		return `${every} on ${start.toLocaleDateString(undefined, { weekday: "long" })}`;
+		return `${every} on ${start.toLocaleDateString(dateLocale(), { weekday: "long" })}`;
 	}
 	if (r.frequency === "yearly") {
 		return `${every} on ${formatDayMonth(r.start)}`;
@@ -352,10 +357,10 @@ function phrase(text: string, field: string, value: unknown, names: Names): Phra
 
 function describeCondition(c: RawCondition, names: Names): Phrase {
 	if (c.field === "date" && c.op === "isapprox" && typeof c.value === "object") {
-		return { text: `repeats ${formatValue("date", c.value, names)}` };
+		return { text: t("repeats {when}", { when: formatValue("date", c.value, names) }) };
 	}
 	const field = label(c.field).toLowerCase();
-	const op = OP_LABELS[c.op] ?? c.op;
+	const op = t(OP_LABELS[c.op] ?? c.op);
 	if (c.op === "onBudget" || c.op === "offBudget") {
 		return { text: `${field} ${op}` };
 	}
@@ -364,23 +369,28 @@ function describeCondition(c: RawCondition, names: Names): Phrase {
 
 function describeAction(a: RawRule["actions"][number], names: Names): Phrase | null {
 	if (a.op === "set") {
-		return phrase(`set ${label(a.field).toLowerCase()} to`, a.field, a.value, names);
+		return phrase(
+			t("set {field} to", { field: label(a.field).toLowerCase() }),
+			a.field,
+			a.value,
+			names,
+		);
 	}
 	// Shown as the rule's schedule instead.
 	if (a.op === "link-schedule") {
 		return null;
 	}
 	if (a.op === "prepend-notes") {
-		return { text: `add “${String(a.value)}” before the notes` };
+		return { text: t("add “{value}” before the notes", { value: String(a.value) }) };
 	}
 	if (a.op === "append-notes") {
-		return { text: `add “${String(a.value)}” after the notes` };
+		return { text: t("add “{value}” after the notes", { value: String(a.value) }) };
 	}
 	if (a.op === "set-split-amount") {
-		return { text: "split the transaction" };
+		return { text: t("split the transaction") };
 	}
 	if (a.op === "delete-transaction") {
-		return { text: "delete the transaction" };
+		return { text: t("delete the transaction") };
 	}
 	return { text: a.op };
 }

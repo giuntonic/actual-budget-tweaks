@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Row from "@lib/components/panel/Row.svelte";
 	import Section from "@lib/components/panel/Section.svelte";
 	import { fmtMoney } from "@lib/format/currency";
@@ -22,22 +23,26 @@
 
 <div>
 	<p class="ul__note">{note}</p>
-	<Section title="Charges" count={charges.length}>
+	<Section title={t("Charges")} count={charges.length}>
 		{#each charges as u (u.row.id)}
 			<button type="button" class="ul__row" onclick={() => onPick(u)}>
 				<Row
-					name={names.get(u.row.payee ?? "") ?? "Unknown"}
+					name={names.get(u.row.payee ?? "") ?? t("Unknown")}
 					meta={names.get(u.row.account ?? "") ?? ""}
 					sensitive
 					value={fmtMoney(u.row.amount)}
 					tone="negative"
 				/>
 				<span class="ul__sub">
-					{formatDayMonth(u.row.date)} · usually {fmtMoney(u.usual)} · {pct(u.ratio)}
+					{t("{n1} · usually {n2} · {n3}", {
+						n1: formatDayMonth(u.row.date),
+						n2: fmtMoney(u.usual),
+						n3: pct(u.ratio),
+					})}
 				</span>
 			</button>
 		{:else}
-			<p class="ul__empty">No steady bill went up.</p>
+			<p class="ul__empty">{t("No steady bill went up.")}</p>
 		{/each}
 	</Section>
 </div>

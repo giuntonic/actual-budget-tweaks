@@ -1,3 +1,4 @@
+import { dateLocale } from "@lib/i18n";
 import { defineSetting } from "@features/types";
 import CategoryProgressPreview from "../previews/CategoryProgress.svelte";
 import { icon } from "@lib/icons";
@@ -150,7 +151,7 @@ function sheetMonthLabel(sheet: string): string {
 	if (!m) {
 		return "";
 	}
-	return new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }).format(
+	return new Intl.DateTimeFormat(dateLocale(), { month: "long", year: "numeric" }).format(
 		new Date(Number(m[1]), Number(m[2]) - 1, 1),
 	);
 }

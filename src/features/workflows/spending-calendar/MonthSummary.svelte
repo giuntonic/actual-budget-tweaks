@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { fmtMoney } from "@lib/format/currency";
 	import type { MonthSummary } from "./summary";
 
@@ -7,24 +8,24 @@
 
 <dl class="summary" class:is-stale={stale}>
 	<div>
-		<dt>Spent</dt>
+		<dt>{t("Spent")}</dt>
 		<dd class="abt-privacy-number">{fmtMoney(summary.spent)}</dd>
 	</div>
 	<div>
-		<dt>Income</dt>
+		<dt>{t("Income")}</dt>
 		<dd class="abt-privacy-number" class:is-pos={summary.income > 0}>
 			{fmtMoney(summary.income)}
 		</dd>
 	</div>
 	<div>
-		<dt>Net</dt>
+		<dt>{t("Net")}</dt>
 		<dd class="abt-privacy-number" class:is-pos={summary.net > 0} class:is-neg={summary.net < 0}>
 			{fmtMoney(summary.net, { sign: true })}
 		</dd>
 	</div>
 	{#if summary.hasUpcoming}
 		<div class="is-upcoming">
-			<dt>Upcoming</dt>
+			<dt>{t("Upcoming")}</dt>
 			<dd class="abt-privacy-number">{fmtMoney(summary.upcoming, { sign: true })}</dd>
 		</div>
 	{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import SearchField from "@lib/components/SearchField.svelte";
 	import { openOnboarding } from "@features/core/onboarding";
 	import { showReleaseNotes } from "@features/core/release-notification";
@@ -186,7 +187,8 @@
 		if (!normalizedQuery) {
 			return true;
 		}
-		const text = `${item.label} ${"description" in item ? (item.description ?? "") : ""}`;
+		const description = "description" in item ? (item.description ?? "") : "";
+		const text = `${t(item.label)} ${t(description)} ${item.label} ${description}`;
 		return text.toLowerCase().includes(normalizedQuery);
 	}
 
@@ -454,15 +456,17 @@
 	<div
 		class="abt-popover support-pop support-pop--{direction}"
 		role="dialog"
-		aria-label="Support ABT"
+		aria-label={t("Support ABT")}
 	>
 		<div class="support-pop__head">
 			<img class="support-pop__logo" src={logoUrl} alt="" />
-			<p class="support-pop__lead">ABT is free and always will be</p>
+			<p class="support-pop__lead">{t("ABT is free and always will be")}</p>
 		</div>
 		<p class="support-pop__text">
-			If it's made budgeting a little nicer, here are a few ways to help. Thanks for using it —
-			<span class="support-pop__sign">Alexis</span>
+			{t(
+				"If it's made budgeting a little nicer, here are a few ways to help. Thanks for using it —",
+			)}
+			<span class="support-pop__sign">{t("Alexis")}</span>
 		</p>
 		<div class="support-pop__tiles">
 			{@render supportTile(SPONSOR_URL, Heart, "Sponsor", "GitHub", "sponsor")}
@@ -470,9 +474,10 @@
 			{@render supportTile(REPO_URL, Star, "Star", "Free", "star")}
 		</div>
 		<div class="support-pop__actual">
-			<span>Built on Actual</span>
+			<span>{t("Built on Actual")}</span>
 			<a href={ACTUAL_SUPPORT_URL} target="_blank" rel="noopener noreferrer">
-				Support Actual <ArrowUpRight size={13} />
+				{t("Support Actual")}
+				<ArrowUpRight size={13} />
 			</a>
 		</div>
 	</div>
@@ -494,9 +499,9 @@
 
 {#snippet headerActions()}
 	{#if importStatus === "success"}
-		<span class="import-status import-status--ok">Imported, reloading…</span>
+		<span class="import-status import-status--ok">{t("Imported, reloading…")}</span>
 	{:else if importStatus === "error"}
-		<span class="import-status import-status--err">Invalid settings file</span>
+		<span class="import-status import-status--err">{t("Invalid settings file")}</span>
 	{/if}
 	<div class="more-actions" bind:this={moreActionsEl}>
 		<button
@@ -504,7 +509,7 @@
 			class="abt-btn abt-btn--icon abt-btn--sm"
 			aria-haspopup="menu"
 			aria-expanded={moreOpen}
-			aria-label="More settings actions"
+			aria-label={t("More settings actions")}
 			onclick={() => {
 				supportOpen = null;
 				moreOpen = !moreOpen;
@@ -513,7 +518,11 @@
 			<Ellipsis size={15} />
 		</button>
 		{#if moreOpen}
-			<div class="abt-popover abt-menu more-menu" role="menu" aria-label="More settings actions">
+			<div
+				class="abt-popover abt-menu more-menu"
+				role="menu"
+				aria-label={t("More settings actions")}
+			>
 				{@render menuItem(Upload, "Export settings…", () => void exportSettings())}
 				{@render menuItem(Download, "Import settings…", importSettings)}
 				<div class="abt-menu__sep"></div>
@@ -541,7 +550,7 @@
 {/snippet}
 
 {#snippet filterControls()}
-	<SearchField label="Filter settings" bind:value={query} />
+	<SearchField label={t("Filter settings")} bind:value={query} />
 	<button
 		type="button"
 		class="abt-btn abt-btn--sm abt-btn--pill"
@@ -549,22 +558,27 @@
 		aria-pressed={changedOnly}
 		onclick={() => (changedOnly = !changedOnly)}
 	>
-		Changed · {changedCount}
+		{t("Changed · {changedCount}", { changedCount })}
 	</button>
 	{#if normalizedQuery}
-		<span class="search-meta">{totalVisibleSettings} of {onThisDevice.length}</span>
+		<span class="search-meta"
+			>{t("{totalVisibleSettings} of {length}", {
+				totalVisibleSettings,
+				length: onThisDevice.length,
+			})}</span
+		>
 	{/if}
 {/snippet}
 
 {#snippet pageTitle()}
 	<div class="page-title">
 		<img class="title-logo" src={logoUrl} alt="" />
-		<h2>Actual Budget Tweaks</h2>
+		<h2>{t("Actual Budget Tweaks")}</h2>
 		{#if hasNotes}
 			<button
 				type="button"
 				class="version-tag"
-				title="See what's new"
+				title={t("See what's new")}
 				onclick={() => void showReleaseNotes(version)}
 			>
 				v{version}
@@ -588,7 +602,7 @@
 				</div>
 			</div>
 		</div>
-		<nav class="nav-sections" use:moveInto={sectionSlot} aria-label="Settings sections">
+		<nav class="nav-sections" use:moveInto={sectionSlot} aria-label={t("Settings sections")}>
 			{#each filteredSections as section (section.title)}
 				<button
 					type="button"
@@ -596,7 +610,7 @@
 					class:active={activeSection === section.title}
 					onclick={() => jumpTo(section.title)}
 				>
-					<span class="nav-section-label">{section.title}</span>
+					<span class="nav-section-label">{t(section.title)}</span>
 					<span class="nav-section-count abt-num">{sectionItems(section).length}</span>
 				</button>
 			{/each}
@@ -616,7 +630,7 @@
 				class="section-nav"
 				class:overflows={navOverflows}
 				bind:this={navEl}
-				aria-label="Settings sections"
+				aria-label={t("Settings sections")}
 			>
 				{#each filteredSections as section (section.title)}
 					<button
@@ -625,7 +639,7 @@
 						class:active={activeSection === section.title}
 						onclick={() => jumpTo(section.title)}
 					>
-						{section.title}
+						{t(section.title)}
 						<span class="section-chip-count abt-num">{sectionItems(section).length}</span>
 					</button>
 				{/each}
@@ -635,8 +649,8 @@
 	{#if filteredSections.length === 0}
 		<p class="empty">
 			{changedOnly && !normalizedQuery
-				? "Nothing has been changed from its default yet."
-				: `No settings matched "${query}".`}
+				? t("Nothing has been changed from its default yet.")
+				: t('No settings matched "{query}".', { query })}
 		</p>
 	{:else}
 		{#each filteredSections as section (section.title)}
@@ -644,24 +658,24 @@
 			<section
 				class="settings-section abt-card"
 				class:collapsed={isCollapsed}
-				data-section={section.title}
+				data-section={t(section.title)}
 				bind:this={sectionEls[section.title]}
 			>
 				{#if section.headerSlot}
 					<div class="section-toggle section-fixed">
-						<h3 class="section-title">{section.title}</h3>
+						<h3 class="section-title">{t(section.title)}</h3>
 						<span class="section-slot" data-section-slot></span>
 					</div>
 				{:else if section.switch}
 					{@const master = section.switch}
 					<div class="section-toggle section-fixed">
 						<h3 class="section-title">
-							{section.title}{#if "writes" in master && master.writes}<WritesMark
+							{t(section.title)}{#if "writes" in master && master.writes}<WritesMark
 									writes={master.writes}
 								/>{/if}
 						</h3>
 						<!-- A label, so a click anywhere on the switch reaches its checkbox. -->
-						<label class="section-switch" aria-label={master.label}>
+						<label class="section-switch" aria-label={t(master.label)}>
 							<Switch
 								checked={storedOn(master)}
 								onCheckedChange={(on) => applySettingChange(master, on)}
@@ -669,7 +683,7 @@
 						</label>
 					</div>
 					{#if !storedOn(master) && master.description}
-						<p class="section-off">{master.description}</p>
+						<p class="section-off">{t(master.description)}</p>
 					{/if}
 				{:else}
 					<button
@@ -678,15 +692,18 @@
 						onclick={() => toggleSection(section.title)}
 						aria-expanded={!isCollapsed}
 					>
-						<h3 class="section-title">{section.title}</h3>
+						<h3 class="section-title">{t(section.title)}</h3>
 						{#if isCollapsed && section.title === FEATURES_TITLE}
 							{@const items = sectionItems(section)}
 							{@const on = items.filter(storedOn).length}
 							<span class="section-count" class:is-all={on === items.length}>
-								{on === items.length ? "All on" : `${on} of ${items.length} on`}
+								{on === items.length
+									? t("All on")
+									: t("{on} of {length} on", { on, length: items.length })}
 							</span>
 						{/if}
-						{#if section.elsewhere}<span class="section-elsewhere">Also in {section.elsewhere}</span
+						{#if section.elsewhere}<span class="section-elsewhere"
+								>{t("Also in {elsewhere}", { elsewhere: section.elsewhere })}</span
 							>{/if}
 						<Icon name="chevronDown" strokeWidth={1.5} class="chevron" />
 					</button>
@@ -696,7 +713,7 @@
 						{#each section.groups as group (group.label ?? "__ungrouped__")}
 							<div class="settings-subgroup">
 								{#if group.label}
-									<h4 class="abt-label">{group.label}</h4>
+									<h4 class="abt-label">{t(group.label)}</h4>
 								{/if}
 								<div>
 									{#each group.items.filter((i) => i !== section.switch) as item (item.context.key)}
@@ -704,7 +721,9 @@
 										{#if unmet}
 											<div class="setting-unmet">
 												<div inert><SettingRow setting={item} /></div>
-												<p class="setting-unmet__note">Turn on {unmet.label} to use this.</p>
+												<p class="setting-unmet__note">
+													{t("Turn on {label} to use this.", { label: unmet.label })}
+												</p>
 											</div>
 										{:else}
 											<SettingRow setting={item} />
@@ -724,13 +743,13 @@
 			{#if hasNotes}
 				<span aria-hidden="true">·</span>
 				<button type="button" class="whats-new" onclick={() => showReleaseNotes(version)}>
-					See what's new
+					{t("See what's new")}
 				</button>
 			{/if}
 		</span>
-		<nav class="footer-links" aria-label="About ABT">
-			<a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-			<button type="button" onclick={() => (showBugModal = true)}>Report a bug</button>
+		<nav class="footer-links" aria-label={t("About ABT")}>
+			<a href={REPO_URL} target="_blank" rel="noopener noreferrer">{t("GitHub")}</a>
+			<button type="button" onclick={() => (showBugModal = true)}>{t("Report a bug")}</button>
 			<div class="support-wrap" bind:this={supportEl}>
 				<button
 					type="button"
@@ -739,7 +758,7 @@
 					aria-expanded={supportOpen === "footer"}
 					onclick={() => (supportOpen = supportOpen === "footer" ? null : "footer")}
 				>
-					♡ Support
+					{t("♡ Support")}
 				</button>
 				{#if supportOpen === "footer"}
 					{@render supportPopover("up")}
@@ -751,18 +770,21 @@
 
 {#if showResetDialog}
 	<Dialog
-		title="Reset to defaults?"
-		label="Reset to defaults"
+		title={t("Reset to defaults?")}
+		label={t("Reset to defaults")}
 		alert
 		busy={resetting}
 		onClose={() => (showResetDialog = false)}
 	>
 		<div class="abt-dialog__body dialog-text">
 			<p>
-				Every ABT setting goes back to its default, in this browser and in the budget's synced copy.
-				Account icons, category colours, account groups, shortcuts and custom themes stay.
+				{t(
+					"Every ABT setting goes back to its default, in this browser and in the budget's synced copy. Account icons, category colours, account groups, shortcuts and custom themes stay.",
+				)}
 			</p>
-			<p>Export your settings first if you might want them back. The page reloads afterwards.</p>
+			<p>
+				{t("Export your settings first if you might want them back. The page reloads afterwards.")}
+			</p>
 		</div>
 		{#snippet footer()}
 			<button
@@ -771,7 +793,7 @@
 				disabled={resetting}
 				onclick={() => (showResetDialog = false)}
 			>
-				Cancel
+				{t("Cancel")}
 			</button>
 			<button
 				type="button"
@@ -779,7 +801,7 @@
 				disabled={resetting}
 				onclick={resetSettings}
 			>
-				{resetting ? "Resetting…" : "Reset settings"}
+				{resetting ? t("Resetting…") : t("Reset settings")}
 			</button>
 		{/snippet}
 	</Dialog>
@@ -791,17 +813,19 @@
 
 {#if showOffDialog}
 	<Dialog
-		title="Turn off Actual Budget Tweaks?"
-		label="Turn off ABT"
+		title={t("Turn off Actual Budget Tweaks?")}
+		label={t("Turn off ABT")}
 		alert
 		busy={turningOff}
 		onClose={() => (showOffDialog = false)}
 	>
 		<div class="abt-dialog__body dialog-text">
 			<p>
-				Actual reloads without any tweaks, in this browser only. Your settings stay as they are.
+				{t(
+					"Actual reloads without any tweaks, in this browser only. Your settings stay as they are.",
+				)}
 			</p>
-			<p>Turn it back on from this page or from the extension's popup.</p>
+			<p>{t("Turn it back on from this page or from the extension's popup.")}</p>
 		</div>
 		{#snippet footer()}
 			<button
@@ -810,10 +834,10 @@
 				disabled={turningOff}
 				onclick={() => (showOffDialog = false)}
 			>
-				Cancel
+				{t("Cancel")}
 			</button>
 			<button type="button" class="abt-btn abt-tone-danger" disabled={turningOff} onclick={turnOff}>
-				{turningOff ? "Turning off…" : "Turn off"}
+				{turningOff ? t("Turning off…") : t("Turn off")}
 			</button>
 		{/snippet}
 	</Dialog>
@@ -821,25 +845,29 @@
 
 {#if showRemoveDialog}
 	<Dialog
-		title="Remove ABT from this budget?"
-		label="Remove ABT from this budget"
+		title={t("Remove ABT from this budget?")}
+		label={t("Remove ABT from this budget")}
 		alert
 		busy={removing}
 		onClose={() => (showRemoveDialog = false)}
 	>
 		<div class="abt-dialog__body dialog-text">
 			<p>
-				Clears everything ABT saved in this budget: settings, icons, category colours, account
-				groups, shortcuts and loan plans. On a shared budget, that includes everyone's.
+				{t(
+					"Clears everything ABT saved in this budget: settings, icons, category colours, account groups, shortcuts and loan plans. On a shared budget, that includes everyone's.",
+				)}
 			</p>
 			<p>
-				ABT then turns off in this browser so nothing is saved again. Actual keeps the emptied
-				entries, with no data in them.
+				{t(
+					"ABT then turns off in this browser so nothing is saved again. Actual keeps the emptied entries, with no data in them.",
+				)}
 			</p>
-			<p>Export your settings first if you might want them back. The page reloads afterwards.</p>
+			<p>
+				{t("Export your settings first if you might want them back. The page reloads afterwards.")}
+			</p>
 			{#if removeFailed}
 				<p class="dialog-error">
-					Something went wrong and ABT is still on. Reload the page and try again.
+					{t("Something went wrong and ABT is still on. Reload the page and try again.")}
 				</p>
 			{/if}
 		</div>
@@ -850,7 +878,7 @@
 				disabled={removing}
 				onclick={() => (showRemoveDialog = false)}
 			>
-				Cancel
+				{t("Cancel")}
 			</button>
 			<button
 				type="button"
@@ -858,7 +886,7 @@
 				disabled={removing}
 				onclick={removeFromBudget}
 			>
-				{removing ? "Removing…" : "Remove and turn off"}
+				{removing ? t("Removing…") : t("Remove and turn off")}
 			</button>
 		{/snippet}
 	</Dialog>

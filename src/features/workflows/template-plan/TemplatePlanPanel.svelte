@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import Tabs from "@lib/components/Tabs.svelte";
 	import { fmtMoney } from "@lib/format/currency";
@@ -98,8 +99,8 @@
 					class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 					aria-pressed={templatePlanState.customizingCards}
 					onclick={() => (templatePlanState.customizingCards = !templatePlanState.customizingCards)}
-					title="Customize cards"
-					aria-label="Customize cards"
+					title={t("Customize cards")}
+					aria-label={t("Customize cards")}
 				>
 					<Icon name="sliders" size={13} />
 				</button>
@@ -123,7 +124,7 @@
 
 {#if showFooter}
 	<div class="abt-tab-footer">
-		<span class="abt-tab-footer-label">Total allocated</span>
+		<span class="abt-tab-footer-label">{t("Total allocated")}</span>
 		<span class="abt-tab-footer-value abt-privacy-number">
 			{fmtMoney(templatePlanState.breakdownState!.diff.totalAllocated, { sign: true })}
 		</span>
@@ -134,7 +135,7 @@
 		class="abt-tab-toggle"
 		onclick={() => (templatePlanState.showAllRows = !templatePlanState.showAllRows)}
 	>
-		{templatePlanState.showAllRows ? "Show only changed" : "Show unchanged categories"}
+		{templatePlanState.showAllRows ? t("Show only changed") : t("Show unchanged categories")}
 	</button>
 {/if}
 

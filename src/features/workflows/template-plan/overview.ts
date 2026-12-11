@@ -6,6 +6,7 @@ import type { Category } from "@lib/actual/templates/priority-plan";
 import type { BudgetMove } from "@lib/actual/budget-moves";
 import { scheduleAmount, scheduleAmountText } from "@lib/actual/schedules";
 import type {
+	CategorySpendRow,
 	LongGoalRow,
 	MonthTrend,
 	OverviewCategoryRow,
@@ -143,6 +144,19 @@ export function spendingSplit(
 		}
 	}
 	return out;
+}
+
+/** Each expense category's budget and spending, for the month's charts; empty ones left out. */
+export function categorySpending(cats: Category[], cells: Cells): CategorySpendRow[] {
+	return cats
+		.filter((c) => !c.is_income)
+		.map((c) => ({
+			id: c.id,
+			name: c.name,
+			budgeted: Math.max(0, cells.get(`budget-${c.id}`) ?? 0),
+			spent: Math.max(0, -(cells.get(`sum-amount-${c.id}`) ?? 0)),
+		}))
+		.filter((c) => c.budgeted > 0 || c.spent > 0);
 }
 
 /** Whether the month is still running, so its result is only so far. */
