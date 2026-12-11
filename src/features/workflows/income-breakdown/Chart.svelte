@@ -197,7 +197,7 @@
 		</svg>
 		{#if tip}
 			<div class="chart__tip abt-popover" style:left="{tip.x}px" style:top="{tip.y}px">
-				<span>{tip.title}</span>
+				<span>{t(tip.title)}</span>
 				<strong class="abt-privacy-number abt-num">{tip.amount}</strong>
 				{#if tip.hint}
 					<span class="chart__hint">{t("Click to see transactions")}</span>

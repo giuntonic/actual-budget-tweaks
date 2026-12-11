@@ -19,6 +19,7 @@
 </script>
 
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import Dialog from "@lib/components/Dialog.svelte";
 	import SettingRow from "./SettingRow.svelte";
 	import Tabs from "@lib/components/Tabs.svelte";
@@ -48,7 +49,7 @@
 				{#each current.groups as group, i (group.heading ?? i)}
 					<section class="group">
 						{#if group.heading}
-							<h4 class="abt-label">{group.heading}</h4>
+							<h4 class="abt-label">{tr(group.heading)}</h4>
 						{/if}
 						<div>
 							{#each group.settings as setting (setting.type === "core" ? setting : setting.context.key)}

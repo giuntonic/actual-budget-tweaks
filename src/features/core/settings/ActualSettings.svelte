@@ -609,7 +609,7 @@
 					class:active={activeSection === section.title}
 					onclick={() => jumpTo(section.title)}
 				>
-					<span class="nav-section-label">{section.title}</span>
+					<span class="nav-section-label">{t(section.title)}</span>
 					<span class="nav-section-count abt-num">{sectionItems(section).length}</span>
 				</button>
 			{/each}
@@ -638,7 +638,7 @@
 						class:active={activeSection === section.title}
 						onclick={() => jumpTo(section.title)}
 					>
-						{section.title}
+						{t(section.title)}
 						<span class="section-chip-count abt-num">{sectionItems(section).length}</span>
 					</button>
 				{/each}
@@ -657,24 +657,24 @@
 			<section
 				class="settings-section abt-card"
 				class:collapsed={isCollapsed}
-				data-section={section.title}
+				data-section={t(section.title)}
 				bind:this={sectionEls[section.title]}
 			>
 				{#if section.headerSlot}
 					<div class="section-toggle section-fixed">
-						<h3 class="section-title">{section.title}</h3>
+						<h3 class="section-title">{t(section.title)}</h3>
 						<span class="section-slot" data-section-slot></span>
 					</div>
 				{:else if section.switch}
 					{@const master = section.switch}
 					<div class="section-toggle section-fixed">
 						<h3 class="section-title">
-							{section.title}{#if "writes" in master && master.writes}<WritesMark
+							{t(section.title)}{#if "writes" in master && master.writes}<WritesMark
 									writes={master.writes}
 								/>{/if}
 						</h3>
 						<!-- A label, so a click anywhere on the switch reaches its checkbox. -->
-						<label class="section-switch" aria-label={master.label}>
+						<label class="section-switch" aria-label={t(master.label)}>
 							<Switch
 								checked={storedOn(master)}
 								onCheckedChange={(on) => applySettingChange(master, on)}
@@ -682,7 +682,7 @@
 						</label>
 					</div>
 					{#if !storedOn(master) && master.description}
-						<p class="section-off">{master.description}</p>
+						<p class="section-off">{t(master.description)}</p>
 					{/if}
 				{:else}
 					<button
@@ -691,7 +691,7 @@
 						onclick={() => toggleSection(section.title)}
 						aria-expanded={!isCollapsed}
 					>
-						<h3 class="section-title">{section.title}</h3>
+						<h3 class="section-title">{t(section.title)}</h3>
 						{#if isCollapsed && section.title === FEATURES_TITLE}
 							{@const items = sectionItems(section)}
 							{@const on = items.filter(storedOn).length}
@@ -710,7 +710,7 @@
 						{#each section.groups as group (group.label ?? "__ungrouped__")}
 							<div class="settings-subgroup">
 								{#if group.label}
-									<h4 class="abt-label">{group.label}</h4>
+									<h4 class="abt-label">{t(group.label)}</h4>
 								{/if}
 								<div>
 									{#each group.items.filter((i) => i !== section.switch) as item (item.context.key)}

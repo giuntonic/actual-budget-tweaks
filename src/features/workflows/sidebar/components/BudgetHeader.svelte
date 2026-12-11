@@ -249,7 +249,7 @@
 		{@const StatusIcon = syncIcon(liveStatus)}
 		<span class="budget-select-status" data-tone={SYNC_CAPTION[liveStatus].tone}>
 			<StatusIcon strokeWidth={1.5} />
-			{SYNC_CAPTION[liveStatus].label}
+			{t(SYNC_CAPTION[liveStatus].label)}
 		</span>
 	{:else if !filesLoaded}
 		<!-- Zero-width space gives the placeholder the caption's line height. -->

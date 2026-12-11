@@ -135,7 +135,7 @@
 				onToggle={(open) => setTierOpen(tier, open)}
 				count={`${tier.rows.length} cat${tier.rows.length === 1 ? "" : "s"}`}
 			>
-				{#snippet badges()}<Badge tone={badge.tone}>{badge.label}</Badge>{/snippet}
+				{#snippet badges()}<Badge tone={badge.tone}>{tr(badge.label)}</Badge>{/snippet}
 				{#snippet trailing()}{allocatedVsRequested(
 						tier.allocatedCents,
 						tier.requestedCents,

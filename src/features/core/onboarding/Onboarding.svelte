@@ -214,11 +214,11 @@
 			</span>
 			<span class="row__text">
 				<span class="row__label">
-					{setting.label}
+					{tr(setting.label)}
 					{#if "writes" in setting && setting.writes}<WritesMark writes={setting.writes} />{/if}
 				</span>
 				{#if "description" in setting && setting.description}
-					<span class="row__desc">{setting.description}</span>
+					<span class="row__desc">{tr(setting.description)}</span>
 				{/if}
 			</span>
 			<Switch checked={isOn(t)} onCheckedChange={(on) => void toggle(t, on)} />
@@ -266,7 +266,7 @@
 				in:fly={{ x: 28 * direction, duration: motion(220), delay: motion(60), opacity: 0 }}
 				out:fly={{ x: -28 * direction, duration: motion(140), opacity: 0 }}
 			>
-				<h3 class="step__title">{STEPS[step].title}</h3>
+				<h3 class="step__title">{tr(STEPS[step].title)}</h3>
 				{#if STEPS[step].text}<p class="step__text">{STEPS[step].text}</p>{/if}
 
 				{#if step === 0}
@@ -305,7 +305,7 @@
 									<i class="frame__side"></i>
 									<span class="frame__page"><i></i><i></i><i class="short"></i></span>
 								</span>
-								<span class="frame-pick__label">{frame.label}</span>
+								<span class="frame-pick__label">{tr(frame.label)}</span>
 								<span class="frame-pick__desc">{frame.desc}</span>
 							</button>
 						{/each}

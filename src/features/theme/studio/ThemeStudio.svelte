@@ -266,12 +266,12 @@
 					type="button"
 					class="trait"
 					aria-pressed={studio.locks[t.trait]}
-					title="{t.title}: {studio.locks[t.trait]
+					title="{tr(t.title)}: {studio.locks[t.trait]
 						? 'kept when shuffling'
 						: 'click to keep when shuffling'}"
 					onclick={() => (studio.locks[t.trait] = !studio.locks[t.trait])}
 				>
-					{t.label}
+					{tr(t.label)}
 					<span class="trait-lock">
 						{#if studio.locks[t.trait]}
 							<Lock size={11} strokeWidth={2.4} />
@@ -416,7 +416,7 @@
 									<span class="sample" style:color={check.fg} style:background={check.bg}
 										>{tr("Aa")}</span
 									>
-									<span class="check-label">{check.label}</span>
+									<span class="check-label">{tr(check.label)}</span>
 									<span class="ratio"><b>{check.ratio.toFixed(1)}</b> / {check.min}:1</span>
 								</li>
 							{/each}
@@ -453,7 +453,7 @@
 										>
 										<span style:color={s.c.yellow}>2.00</span>
 									</span>
-									{s.label}
+									{tr(s.label)}
 								</button>
 							{/each}
 						</div>

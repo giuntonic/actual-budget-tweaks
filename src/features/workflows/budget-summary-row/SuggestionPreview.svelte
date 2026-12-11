@@ -39,7 +39,7 @@
 	const ready = $derived(!!preview.rows?.length);
 </script>
 
-<Dialog title={preview.title} label={preview.verb} alert {onClose}>
+<Dialog title={t(preview.title)} label={t(preview.verb)} alert {onClose}>
 	<div class="abt-dialog__body abt-stack abt-gap-4">
 		{#if !preview.rows}
 			<p class="sp__text sp__hint">{t("Working out the amounts…")}</p>
@@ -75,7 +75,7 @@
 	{#snippet footer()}
 		<button type="button" class="abt-btn" onclick={onClose}>{t("Cancel")}</button>
 		<button type="button" class="abt-btn abt-tone-accent" disabled={!ready} onclick={preview.run}>
-			{preview.verb}
+			{t(preview.verb)}
 			{#if ready}<span class="abt-privacy-number">{fmtMoney(preview.total)}</span>{/if}
 		</button>
 	{/snippet}

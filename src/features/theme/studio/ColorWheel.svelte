@@ -235,7 +235,7 @@
 				class="ref"
 				style:left="{at[0]}px"
 				style:top="{at[1]}px"
-				title={ref.title}
+				title={t(ref.title)}
 				data-abt-tip-hint="A faint wash of its hue, turning with it"
 				aria-label={t("Background: {n1}", { n1: ref.title.toLowerCase() })}
 				onpointerdown={(e) => e.stopPropagation()}

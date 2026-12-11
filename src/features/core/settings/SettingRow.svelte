@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import type { Setting } from "@features/types";
 	import CheckboxOption from "./Checkbox.svelte";
 	import { previewState } from "@lib/components/preview.svelte";
@@ -30,7 +31,7 @@
 				<span class="abt-setting__text">
 					<span class="abt-setting__label">{label ?? setting.label}</span>
 					{#if setting.description}
-						<span class="abt-setting__desc">{setting.description}</span>
+						<span class="abt-setting__desc">{t(setting.description)}</span>
 					{/if}
 				</span>
 			{/if}

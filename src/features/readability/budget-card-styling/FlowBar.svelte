@@ -61,7 +61,7 @@
 					class:flow__item--zero={item.value === 0}
 				>
 					<span class="flow__dot" style="background: {item.color}"></span>
-					<span>{item.label}</span>
+					<span>{t(item.label)}</span>
 					<span class="flow__item-val abt-privacy-number"
 						>{item.negative ? "-" : ""}{fmt(item.value)}</span
 					>

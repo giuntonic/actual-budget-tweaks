@@ -81,7 +81,7 @@
 			{#each series as s, i (s.label)}
 				<span class="pc__key">
 					<span class="pc__swatch" class:is-alt={i > 0} aria-hidden="true"></span>
-					<span>{s.label}</span>
+					<span>{t(s.label)}</span>
 					{#if at != null && lines[i][at] != null}
 						<span class="pc__value abt-privacy-number">{fmtMoney(lines[i][at] ?? 0)}</span>
 					{/if}

@@ -508,7 +508,7 @@
 					</button>
 					{#if kind}
 						<button type="button" class="section-nav" onclick={() => go(`/accounts/${kind}`)}>
-							<span class="group-label" class:dim={section.muted}>{section.label}</span>
+							<span class="group-label" class:dim={section.muted}>{t(section.label)}</span>
 							<span class="group-count">{section.items.length}</span>
 							<RollingNumber
 								value={section.items.reduce((sum, a) => sum + a.balance, 0)}
@@ -518,7 +518,7 @@
 						</button>
 					{:else}
 						<span class="section-nav">
-							<span class="group-label" class:dim={section.muted}>{section.label}</span>
+							<span class="group-label" class:dim={section.muted}>{t(section.label)}</span>
 							<span class="group-count">{section.items.length}</span>
 							<RollingNumber
 								value={section.items.reduce((sum, a) => sum + a.balance, 0)}

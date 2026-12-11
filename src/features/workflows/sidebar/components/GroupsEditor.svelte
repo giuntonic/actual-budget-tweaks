@@ -191,7 +191,7 @@
 	{#each SECTIONS as section (section.kind)}
 		{@const list = inSection(section.kind)}
 		<section class="section">
-			<h4 class="abt-label">{section.label}</h4>
+			<h4 class="abt-label">{t(section.label)}</h4>
 			{#if list.length === 0}
 				<p class="empty">{t("No groups yet.")}</p>
 			{/if}
@@ -240,7 +240,7 @@
 						type="button"
 						class="remove abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 						title={t("Delete group")}
-						data-abt-tip-hint="Its accounts move back to {section.label}"
+						data-abt-tip-hint="Its accounts move back to {t(section.label)}"
 						aria-label={t("Delete {label}", { label: group.label })}
 						onclick={() => remove(group.id)}
 					>

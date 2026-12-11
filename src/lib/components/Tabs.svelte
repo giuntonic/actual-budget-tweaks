@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends string">
+	import { t } from "@lib/i18n";
 	import type { LucideIcon } from "@lucide/svelte";
 	import type { Snippet } from "svelte";
 
@@ -36,7 +37,7 @@
 			{#if tab.icon}
 				<tab.icon size={13} />
 			{/if}
-			{tab.label}
+			{t(tab.label)}
 		</button>
 	{/each}
 	{#if trailing}

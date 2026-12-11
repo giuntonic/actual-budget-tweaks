@@ -49,7 +49,7 @@
 	{@const note = breakdownState.ctx.notification}
 	{#if note?.message && (note.type === "error" || note.type === "warning")}
 		<div class="abt-tab-pad">
-			<Callout tone={note.type === "error" ? "negative" : "warning"}>{note.message}</Callout>
+			<Callout tone={note.type === "error" ? "negative" : "warning"}>{t(note.message)}</Callout>
 		</div>
 	{/if}
 
@@ -68,7 +68,7 @@
 					)}
 					tone={statusTone(tier.status)}
 				>
-					{#snippet leading()}<Badge tone={badge.tone}>{badge.label}</Badge>{/snippet}
+					{#snippet leading()}<Badge tone={badge.tone}>{t(badge.label)}</Badge>{/snippet}
 				</Row>
 				{#each tier.rows as row (row.catId)}
 					<Row

@@ -294,7 +294,7 @@
 				<div class="abt-tab-overview-parts">
 					{#each parts as p (p.key)}
 						<Row
-							name={p.label}
+							name={tr(p.label)}
 							value={fmtMoney(p.value)}
 							tone={p.key === "free" ? "positive" : undefined}
 						>

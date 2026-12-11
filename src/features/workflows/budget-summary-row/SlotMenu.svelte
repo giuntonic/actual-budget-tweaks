@@ -241,7 +241,7 @@
 							><Icon size={15} /></span
 						>
 						<span class="sm__label">
-							{card.label}
+							{tr(card.label)}
 							{#if off}
 								<span class="sm__hint">{tracking ? "Envelope only" : "Needs Insights"}</span>
 							{:else if card.id === other}

@@ -353,7 +353,7 @@
 			class="rail-icon"
 			class:active={isActive(item.page)}
 			onclick={() => go(item.page)}
-			aria-label={item.label}
+			aria-label={t(item.label)}
 			use:tooltip={item.label}
 		>
 			<item.icon strokeWidth={1.5} />
@@ -388,7 +388,7 @@
 			type="button"
 			class="rail-icon"
 			class:active={moreActive || moreOpen}
-			aria-label={settingsItem.label}
+			aria-label={t(settingsItem.label)}
 			aria-expanded={moreOpen}
 			onclick={toggleMore}
 			use:tooltip={settingsItem.label}
@@ -406,7 +406,7 @@
 				class="rail-icon"
 				class:active={isActive(item.page)}
 				onclick={() => go(item.page)}
-				aria-label={item.label}
+				aria-label={t(item.label)}
 				use:tooltip={item.label}
 			>
 				<item.icon strokeWidth={1.5} />
@@ -428,7 +428,7 @@
 				}}
 			>
 				<item.icon strokeWidth={1.5} />
-				<span>{item.label}</span>
+				<span>{t(item.label)}</span>
 			</button>
 		{/each}
 		<button
@@ -441,7 +441,7 @@
 			}}
 		>
 			<tweaksItem.icon strokeWidth={1.5} />
-			<span>{tweaksItem.label}</span>
+			<span>{t(tweaksItem.label)}</span>
 		</button>
 	</div>
 {/if}

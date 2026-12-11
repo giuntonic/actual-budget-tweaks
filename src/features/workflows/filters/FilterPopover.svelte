@@ -127,7 +127,7 @@
 				<button
 					type="button"
 					aria-pressed={filters.flow === f.value}
-					onclick={() => onChange({ flow: f.value })}>{f.label}</button
+					onclick={() => onChange({ flow: f.value })}>{t(f.label)}</button
 				>
 			{/each}
 		</div>

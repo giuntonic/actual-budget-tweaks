@@ -73,7 +73,7 @@
 				<button
 					type="button"
 					aria-pressed={value === option.value}
-					onclick={() => pick(option.value)}>{option.label}</button
+					onclick={() => pick(option.value)}>{t(option.label)}</button
 				>
 			{/each}
 		</div>
@@ -84,7 +84,7 @@
 			onchange={(e) => pick(e.currentTarget.value)}
 		>
 			{#each options as option (option.value)}
-				<option value={option.value}>{option.label}</option>
+				<option value={option.value}>{t(option.label)}</option>
 			{/each}
 		</select>
 	{/if}

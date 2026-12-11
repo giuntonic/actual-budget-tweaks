@@ -73,7 +73,7 @@
 		onclick={(e) => go(e, link.path)}
 	>
 		<span class="tabbar__icon"><link.icon size={22} strokeWidth={1.75} /></span>
-		<span>{link.label}</span>
+		<span>{t(link.label)}</span>
 	</a>
 {/snippet}
 
@@ -86,7 +86,7 @@
 			<a
 				class="tabbar__add"
 				href={add.path}
-				aria-label={add.label}
+				aria-label={t(add.label)}
 				onclick={(e) => go(e, add.path)}
 			>
 				<span class="tabbar__add-tile"><Plus size={22} strokeWidth={2.25} /></span>

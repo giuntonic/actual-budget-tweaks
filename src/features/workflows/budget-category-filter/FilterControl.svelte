@@ -33,9 +33,9 @@
 			onclick={() => onpick(o.key)}
 		>
 			{#if o.short}
-				<span class="cf__long">{o.label}</span><span class="cf__short">{o.short}</span>
+				<span class="cf__long">{t(o.label)}</span><span class="cf__short">{t(o.short)}</span>
 			{:else}
-				{o.label}
+				{t(o.label)}
 			{/if}
 			{#if o.count !== null}
 				<span class="cf__count" class:is-alert={o.key === "attention" && o.count > 0}

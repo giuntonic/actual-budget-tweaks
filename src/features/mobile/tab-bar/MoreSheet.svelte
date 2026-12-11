@@ -94,7 +94,7 @@
 					onclick={(e) => onpick(e, link.path)}
 				>
 					<span class="sheet__icon"><link.icon size={18} strokeWidth={1.75} /></span>
-					<span class="sheet__label">{link.label}</span>
+					<span class="sheet__label">{t(link.label)}</span>
 					<ChevronRight size={16} class="sheet__chevron" />
 				</a>
 			</li>

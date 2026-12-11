@@ -154,7 +154,7 @@
 				onpointerenter={(e) =>
 					(titleClipped = e.currentTarget.scrollWidth > e.currentTarget.clientWidth)}
 			>
-				{panelState.title}
+				{t(panelState.title)}
 			</h2>
 		{/if}
 		<button

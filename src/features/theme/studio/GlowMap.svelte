@@ -158,7 +158,7 @@
 	style:aspect-ratio={layout.aspect}
 	style:--m-line={g.colors.overlay0}
 	style:--m-card={g.colors.mantle}
-	style:--m-side-line={g.sidebar.sub}
+	style:--m-side-line={t(g.sidebar.sub)}
 	bind:clientWidth={mapWidth}
 	use:dragArea={{ move, start }}
 >

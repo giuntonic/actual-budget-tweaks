@@ -469,7 +469,7 @@
 						size={12}
 					/>{/if}{#if suggestion.lead}{suggestion.lead}&nbsp;{/if}{#if suggestion.amount != null}<span
 						class="abt-privacy-number">{fmtMoney(suggestion.amount)}</span
-					>&nbsp;{/if}{suggestion.sub}</span
+					>&nbsp;{/if}{tr(suggestion.sub)}</span
 			>
 		</button>
 		<button

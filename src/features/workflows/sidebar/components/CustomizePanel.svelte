@@ -297,7 +297,7 @@
 								<button
 									type="button"
 									aria-pressed={layout === opt.value}
-									onclick={() => pickLayout(opt.value)}>{opt.label}</button
+									onclick={() => pickLayout(opt.value)}>{tr(opt.label)}</button
 								>
 							{/each}
 						</div>
@@ -309,7 +309,7 @@
 								<button
 									type="button"
 									aria-pressed={density === opt.value}
-									onclick={() => pickDensity(opt.value)}>{opt.label}</button
+									onclick={() => pickDensity(opt.value)}>{tr(opt.label)}</button
 								>
 							{/each}
 						</div>

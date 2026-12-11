@@ -37,9 +37,9 @@
 			<select class="abt-input" bind:value={feature}>
 				<option value="">{t("General / Not sure")}</option>
 				{#each scriptSections as section (section.title)}
-					<optgroup label={section.title}>
+					<optgroup label={t(section.title)}>
 						{#each sectionItems(section) as item (item.context.key)}
-							<option value={item.label}>{item.label}</option>
+							<option value={t(item.label)}>{t(item.label)}</option>
 						{/each}
 					</optgroup>
 				{/each}

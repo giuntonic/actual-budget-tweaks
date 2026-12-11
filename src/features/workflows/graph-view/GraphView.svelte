@@ -945,7 +945,7 @@
 				>
 					<Icon name="flag" size={13} />
 					{#if highlight}
-						{HIGHLIGHTS[highlight].title}
+						{t(HIGHLIGHTS[highlight].title)}
 						<span class="abt-num gv__count">{counts[highlight]}</span>
 					{:else}
 						{t("Highlight")}
@@ -983,8 +983,8 @@
 									</span>
 								{/if}
 								<span class="gv__hl-text">
-									<span>{HIGHLIGHTS[kind].title}</span>
-									<span class="gv__hl-hint">{HIGHLIGHTS[kind].hint}</span>
+									<span>{t(HIGHLIGHTS[kind].title)}</span>
+									<span class="gv__hl-hint">{t(HIGHLIGHTS[kind].hint)}</span>
 								</span>
 								<span class="abt-num gv__count">{counts[kind]}</span>
 							</button>
@@ -995,8 +995,8 @@
 			<div class="abt-seg abt-seg--sm gv__range" role="group" aria-label={t("Range")}>
 				{#each RANGES as r (r.days)}
 					<button type="button" aria-pressed={days === r.days} onclick={() => pickRange(r.days)}>
-						<span class="gv__long">{r.label}</span>
-						<span class="gv__short" title={r.label}>{r.short}</span>
+						<span class="gv__long">{t(r.label)}</span>
+						<span class="gv__short" title={t(r.label)}>{t(r.short)}</span>
 					</button>
 				{/each}
 			</div>

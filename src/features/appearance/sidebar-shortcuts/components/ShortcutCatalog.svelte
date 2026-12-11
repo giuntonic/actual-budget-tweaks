@@ -371,7 +371,7 @@
 					>
 						<span class="entry__icon">{@render entryIcon(entry.icon)}</span>
 						<span class="entry__text">
-							<span class="entry__title">{entry.label}</span>
+							<span class="entry__title">{tr(entry.label)}</span>
 							<span class="entry__meta">{DESCRIPTIONS[entry.id]}</span>
 						</span>
 						<span class="entry__action">

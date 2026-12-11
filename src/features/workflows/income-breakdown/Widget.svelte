@@ -180,7 +180,7 @@
 				<button
 					type="button"
 					aria-pressed={options.preset === preset.label}
-					onclick={() => setOptions({ preset: preset.label })}>{preset.label}</button
+					onclick={() => setOptions({ preset: preset.label })}>{t(preset.label)}</button
 				>
 			{/each}
 		</div>
@@ -216,7 +216,7 @@
 						checked={options[toggle.key] as boolean}
 						onCheckedChange={(checked) => setOptions({ [toggle.key]: checked })}
 					/>
-					{toggle.label}
+					{t(toggle.label)}
 				</label>
 			{/each}
 		</div>

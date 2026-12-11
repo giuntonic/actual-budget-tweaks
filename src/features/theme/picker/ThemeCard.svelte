@@ -119,7 +119,7 @@
 						href={action.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						onclick={() => (menuOpen = false)}>{action.label} ↗</a
+						onclick={() => (menuOpen = false)}>{t(action.label)} ↗</a
 					>
 				{:else}
 					<button
@@ -130,7 +130,7 @@
 						onclick={() => {
 							menuOpen = false;
 							action.onselect?.();
-						}}>{action.label}</button
+						}}>{t(action.label)}</button
 					>
 				{/if}
 			{/each}

@@ -66,7 +66,7 @@
 			<span class="ic__label">{tr("Compound")}</span>
 			<select class="ic__select abt-select-arrow" bind:value={compounding}>
 				{#each compoundOptions as opt (opt.value)}
-					<option value={opt.value}>{opt.label}</option>
+					<option value={opt.value}>{tr(opt.label)}</option>
 				{/each}
 			</select>
 		</label>

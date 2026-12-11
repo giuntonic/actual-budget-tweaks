@@ -42,7 +42,7 @@
 				/>{/if}</span
 		>
 		{#if setting.description}
-			<span class="abt-setting__desc">{setting.description}</span>
+			<span class="abt-setting__desc">{t(setting.description)}</span>
 		{/if}
 		{#if standsDown}
 			<span class="abt-setting__desc"

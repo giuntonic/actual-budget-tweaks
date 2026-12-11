@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { CELL } from "@lib/actual-dom";
 	import { templatePlanState } from "@features/workflows/template-plan/state.svelte";
 	import ActionCard from "./ActionCard.svelte";
