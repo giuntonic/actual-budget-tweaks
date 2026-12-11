@@ -10,6 +10,9 @@
 		CalendarClock,
 		CalendarDays,
 		ChartColumn,
+		ChartPie,
+		ChartBarBig,
+		ChartSpline,
 		Clock,
 		GripVertical,
 		ListChecks,
@@ -34,6 +37,9 @@
 		goals: Target,
 		"long-goals": Flag,
 		trend: ChartColumn,
+		"spend-by-category": ChartPie,
+		"budget-vs-actual": ChartBarBig,
+		"cash-flow": ChartSpline,
 		"coming-up": Clock,
 	};
 

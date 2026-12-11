@@ -57,6 +57,7 @@ import {
 	spendingSplit,
 	summarizeCategories,
 	summarizeIncome,
+	categorySpending,
 	trendCellNames,
 	trendMonths,
 	upcomingSchedules,
@@ -591,6 +592,7 @@ async function loadOverview(sheet: string): Promise<{
 		templateToApply: templatePreview?.onApply ?? null,
 		hasTemplates: cats.some((c) => templates.has(c.id)),
 		income: summarizeIncome(cats, cells, trend),
+		categorySpend: categorySpending(cats, cells),
 		moves,
 		aheadTemplateNeeds: null,
 	};

@@ -31,6 +31,9 @@
 	import OverviewToolbar from "./OverviewToolbar.svelte";
 	import TabSkeleton from "./TabSkeleton.svelte";
 	import TrendChart from "./TrendChart.svelte";
+	import DonutChart from "./DonutChart.svelte";
+	import BudgetVsActual from "./BudgetVsActual.svelte";
+	import CashFlowChart from "./CashFlowChart.svelte";
 
 	const data = $derived(templatePlanState.overviewData);
 	const useGoalTemplates = $derived(!!data && usesGoalTemplates(data));
@@ -445,6 +448,24 @@
 		</Section>
 	{/snippet}
 
+	{#snippet spendByCategoryCard()}
+		<Section title={tr("Spending by category")}>
+			<DonutChart rows={data.categorySpend} />
+		</Section>
+	{/snippet}
+
+	{#snippet budgetVsActualCard()}
+		<Section title={tr("Budgeted vs. spent")}>
+			<BudgetVsActual rows={data.categorySpend} />
+		</Section>
+	{/snippet}
+
+	{#snippet cashFlowCard()}
+		<Section title={tr("Income and expenses")}>
+			<CashFlowChart trend={data.trend} />
+		</Section>
+	{/snippet}
+
 	{#snippet trendCard()}
 		{#if data.trend.length > 0}
 			<Section title={tr("Over / under budget")}>
@@ -716,7 +737,10 @@
 		(id !== "next-month" || !inRow.includes("runway")) &&
 		(id !== "goals" || data.underfundedGoals.length > 0) &&
 		(id !== "long-goals" || data.longGoals.length > 0) &&
-		(id !== "trend" || data.trend.length > 0)}
+		(id !== "trend" || data.trend.length > 0) &&
+		(id !== "spend-by-category" || data.categorySpend.some((r) => r.spent > 0)) &&
+		(id !== "budget-vs-actual" || data.categorySpend.length > 0) &&
+		(id !== "cash-flow" || data.trend.some((m) => m.income > 0 || m.spent > 0))}
 	<!-- While the card menu is open, cards with nothing to show stand in, so moving them shows. -->
 	{@const availableCards =
 		data.budgetType === "tracking" ? shownCards.filter((id) => id !== "next-month") : shownCards}
@@ -729,13 +753,15 @@
 			<div class="abt-tab-overview-empty-row">
 				{id === "next-month"
 					? tr("Months ahead is in the summary row above the budget")
-					: id === "trend"
+					: id === "trend" || id === "cash-flow"
 						? tr("Shows once there's a month of history")
-						: id === "long-goals"
-							? tr("Shows when a category has a long-term goal")
-							: data.totalGoalCount > 0
-								? tr("Every goal is funded, so it's hidden for now")
-								: tr("Shows when a category has a goal to fund")}
+						: id === "spend-by-category" || id === "budget-vs-actual"
+							? tr("Shows once something is budgeted or spent")
+							: id === "long-goals"
+								? tr("Shows when a category has a long-term goal")
+								: data.totalGoalCount > 0
+									? tr("Every goal is funded, so it's hidden for now")
+									: tr("Shows when a category has a goal to fund")}
 			</div>
 		</Section>
 	{/snippet}
@@ -759,6 +785,12 @@
 				{@render goalsCard()}
 			{:else if id === "long-goals"}
 				{@render longGoalsCard()}
+			{:else if id === "spend-by-category"}
+				{@render spendByCategoryCard()}
+			{:else if id === "budget-vs-actual"}
+				{@render budgetVsActualCard()}
+			{:else if id === "cash-flow"}
+				{@render cashFlowCard()}
 			{:else if id === "trend"}
 				{@render trendCard()}
 			{:else if id === "coming-up"}

@@ -5,6 +5,16 @@ export const ptBR: Record<string, string> = {
 	"Language of ABT's own panels and settings. Actual's own text doesn't change.":
 		"Idioma dos painéis e das configurações do ABT. O texto do próprio Actual não muda.",
 	Automatic: "Automático (idioma do navegador)",
+	// workflows/template-plan (gráficos)
+	"Spending by category": "Gastos por categoria",
+	"Budgeted vs. spent": "Orçado × gasto",
+	"Income and expenses": "Receitas e despesas",
+	"Income and expenses per month": "Receitas e despesas por mês",
+	"Shows once something is budgeted or spent": "Aparece quando algo for orçado ou gasto",
+	Other: "Outras",
+	spent: "gasto",
+	"Accumulated balance": "Saldo acumulado",
+	"Net over the period": "Saldo no período",
 	// workflows/template-plan (rótulos dentro de templates)
 	Overview: "Visão geral",
 	Breakdown: "Detalhamento",
