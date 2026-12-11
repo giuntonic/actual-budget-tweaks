@@ -21,6 +21,8 @@ function resolve(choice: LocaleChoice | undefined): Locale {
 }
 
 let locale = $state<Locale>(fromBrowser());
+// What the user picked, kept apart from `locale` so "automatic" can follow the browser's own formats.
+let explicit = $state(false);
 
 // Development builds list each string that has no translation once, so gaps show up while testing.
 const reported = new Set<string>();
@@ -38,18 +40,18 @@ export function startI18n(): void {
 		return;
 	}
 	started = true;
-	void getValue<LocaleChoice>(LOCALE_KEY, "auto").then((choice) => {
+	const apply = (choice: LocaleChoice | undefined) => {
 		locale = resolve(choice);
-	});
-	watchValue<LocaleChoice>(LOCALE_KEY, (choice) => {
-		locale = resolve(choice);
-	});
+		explicit = choice === "en" || choice === "pt-BR";
+	};
+	void getValue<LocaleChoice>(LOCALE_KEY, "auto").then(apply);
+	watchValue<LocaleChoice>(LOCALE_KEY, apply);
 }
 
-/** The BCP 47 tag for Intl formatters; follows the language choice, not only the browser. */
-export function dateLocale(): string {
+/** The locale for Intl formatters: the language the user picked, or the browser's own when automatic. */
+export function dateLocale(): string | undefined {
 	startI18n();
-	return locale;
+	return explicit ? locale : undefined;
 }
 
 export function currentLocale(): Locale {
@@ -65,7 +67,8 @@ type Vars = Record<string, string | number | null | undefined>;
 
 export function t(text: string, vars?: Vars): string {
 	startI18n();
-	const found = dictionaries[locale][text] ?? text;
+	const dict = dictionaries[locale];
+	const found = Object.hasOwn(dict, text) ? dict[text] : text;
 	if (import.meta.env.DEV && locale !== "en" && found === text) {
 		reportMissing(text);
 	}

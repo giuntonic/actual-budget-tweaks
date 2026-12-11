@@ -136,7 +136,7 @@
 			>
 		</div>
 		{#if justSaved && !isDirty}
-			<p id="user-link-hint" class="hint saved">Saved.</p>
+			<p id="user-link-hint" class="hint saved">{t("Saved.")}</p>
 		{:else}
 			<p id="user-link-hint" class="hint">
 				{t("Point this at your Actual server (e.g.")}

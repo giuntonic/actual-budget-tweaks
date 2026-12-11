@@ -543,6 +543,7 @@ async function loadOverview(sheet: string): Promise<{
 		templates,
 		moves,
 		goals,
+		netWorth,
 	] = await Promise.all([
 		readCells(sheet, monthCellNames(cats, tracking)),
 		query<Schedule[]>("schedules", { filter: { tombstone: false, completed: false } }),
@@ -559,6 +560,8 @@ async function loadOverview(sheet: string): Promise<{
 		loadTemplatesByCategoryId(),
 		loadMonthMoves(monthKey).catch(() => []),
 		loadGoalAmounts(),
+		// The chart is optional, so a failed query leaves it empty rather than failing the overview.
+		loadNetWorth(months).catch(() => []),
 	]);
 
 	const toBudget = cells.get("to-budget") ?? 0;
@@ -594,7 +597,7 @@ async function loadOverview(sheet: string): Promise<{
 		hasTemplates: cats.some((c) => templates.has(c.id)),
 		income: summarizeIncome(cats, cells, trend),
 		categorySpend: categorySpending(cats, cells),
-		netWorth: await loadNetWorth(months).catch(() => []),
+		netWorth,
 		moves,
 		aheadTemplateNeeds: null,
 	};

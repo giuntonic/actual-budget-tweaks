@@ -227,7 +227,11 @@
 			{/if}
 			<Section title={tr("Summary")} collapsible={false}>
 				<Row name={tr("To review")} value={String(all.length)} />
-				<Row name={tr("Money in")} value={fmtMoney(moneyIn)} tone={moneyIn > 0 ? "positive" : "muted"} />
+				<Row
+					name={tr("Money in")}
+					value={fmtMoney(moneyIn)}
+					tone={moneyIn > 0 ? "positive" : "muted"}
+				/>
 				<Row
 					name={tr("Money out")}
 					value={fmtMoney(moneyOut)}
