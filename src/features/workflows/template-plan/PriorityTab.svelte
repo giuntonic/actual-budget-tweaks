@@ -61,19 +61,19 @@
 	<div class="abt-tab-empty">{data.reason || tr("Unavailable")}</div>
 {:else}
 	<Section title={tr("Plan summary")}>
-		<Row name="Automation demand" value={fmtMoney(data.totalRequestedCents ?? 0)} />
+		<Row name={tr("Automation demand")} value={fmtMoney(data.totalRequestedCents ?? 0)} />
 		<Row
-			name="Will allocate"
+			name={tr("Will allocate")}
 			value={fmtMoney(data.totalAllocatedCents ?? 0)}
 			tone={(data.totalAllocatedCents ?? 0) > 0 ? "positive" : "warning"}
 		/>
 		<Row
-			name="Gap remaining"
+			name={tr("Gap remaining")}
 			value={fmtMoney(data.gapCents ?? 0)}
 			tone={(data.gapCents ?? 0) > 0 ? "warning" : "positive"}
 		/>
 		<Row
-			name="Budgetable funds"
+			name={tr("Budgetable funds")}
 			value={fmtMoney(data.budgetableCents ?? 0)}
 			tone={(data.budgetableCents ?? 0) < 0 ? "warning" : "positive"}
 		/>

@@ -240,7 +240,7 @@
 				<Section title={t("Your rules would change")} collapsible={false}>
 					{#each data.changes as change (change.field)}
 						<Row name={t("{field} now", { field: change.field })} value={change.from} />
-						<Row name="Your rules say" value={change.to} tone="warning" />
+						<Row name={t("Your rules say")} value={change.to} tone="warning" />
 					{/each}
 					<div class="apply">
 						<span class="apply__note"
@@ -261,10 +261,10 @@
 			{#if history && history.count > 0}
 				<Section title={t("Payee history")} count={history.count}>
 					{#if history.count > 1}
-						<Row name="Usual amount" value={fmtMoney(history.usual)} />
+						<Row name={t("Usual amount")} value={fmtMoney(history.usual)} />
 					{/if}
 					{#if history.interval != null}
-						<Row name="How often" value={every(history.interval)} />
+						<Row name={t("How often")} value={every(history.interval)} />
 					{/if}
 					<div class="recent">
 						{#each history.recent as item (item.id)}

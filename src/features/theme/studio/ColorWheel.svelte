@@ -283,7 +283,7 @@
 />
 <Rail
 	label={t("Shade")}
-	ariaLabel="Background shade"
+	ariaLabel={t("Background shade")}
 	track={depthTrack}
 	min={depthRange[0]}
 	max={depthRange[1]}

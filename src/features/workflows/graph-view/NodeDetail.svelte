@@ -77,18 +77,18 @@
 
 <div>
 	<Section title={tr("Summary")} collapsible={false}>
-		<Row name="Transactions" value={String(rows.length)} />
+		<Row name={tr("Transactions")} value={String(rows.length)} />
 		{#if out}
-			<Row name="Money out" value={fmtMoney(out)} tone="negative" />
+			<Row name={tr("Money out")} value={fmtMoney(out)} tone="negative" />
 		{/if}
 		{#if into}
-			<Row name="Money in" value={fmtMoney(into)} tone="positive" />
+			<Row name={tr("Money in")} value={fmtMoney(into)} tone="positive" />
 		{/if}
 		{#if movedOut}
-			<Row name="Moved out" value={fmtMoney(movedOut)} tone="negative" />
+			<Row name={tr("Moved out")} value={fmtMoney(movedOut)} tone="negative" />
 		{/if}
 		{#if movedIn}
-			<Row name="Moved in" value={fmtMoney(movedIn)} tone="positive" />
+			<Row name={tr("Moved in")} value={fmtMoney(movedIn)} tone="positive" />
 		{/if}
 	</Section>
 

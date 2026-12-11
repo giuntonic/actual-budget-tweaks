@@ -226,15 +226,15 @@
 				</div>
 			{/if}
 			<Section title={tr("Summary")} collapsible={false}>
-				<Row name="To review" value={String(all.length)} />
-				<Row name="Money in" value={fmtMoney(moneyIn)} tone={moneyIn > 0 ? "positive" : "muted"} />
+				<Row name={tr("To review")} value={String(all.length)} />
+				<Row name={tr("Money in")} value={fmtMoney(moneyIn)} tone={moneyIn > 0 ? "positive" : "muted"} />
 				<Row
-					name="Money out"
+					name={tr("Money out")}
 					value={fmtMoney(moneyOut)}
 					tone={moneyOut < 0 ? "negative" : "muted"}
 				/>
 				{#if uncategorized}
-					<Row name="Needs a category" value={String(uncategorized)} tone="warning" />
+					<Row name={tr("Needs a category")} value={String(uncategorized)} tone="warning" />
 				{/if}
 			</Section>
 
@@ -274,7 +274,7 @@
 										{groups}
 										value={tx.category}
 										label={tr("Category for {payee}", { payee: tx.payee })}
-										clearLabel="Uncategorized"
+										clearLabel={tr("Uncategorized")}
 										attention={!tx.category}
 										disabled={saving[tx.id]}
 										onPick={(id) => choose(tx, id)}

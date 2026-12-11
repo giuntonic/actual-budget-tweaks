@@ -675,7 +675,7 @@
 						{#each visible("builtin", builtinKeys, (k) => k) as key (key)}
 							{#if key === NATIVE_THEME_KEY}
 								<ThemeCard
-									name="Actual default"
+									name={tr("Actual default")}
 									thumb={thumbFor(NATIVE_THEME_KEY)}
 									active={selectedKey === NATIVE_THEME_KEY}
 									edited={!!editorState.cssOverrides[NATIVE_THEME_KEY]}

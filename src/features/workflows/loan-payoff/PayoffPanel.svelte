@@ -418,9 +418,9 @@
 				value={payee.trim() || null}
 				label={t("Interest payee")}
 				placeholder={t("Optional")}
-				searchLabel="Search payees"
+				searchLabel={t("Search payees")}
 				noun="payees"
-				clearLabel="None"
+				clearLabel={t("None")}
 				size="sm"
 				onPick={(name) => (payee = name ?? "")}
 			/>

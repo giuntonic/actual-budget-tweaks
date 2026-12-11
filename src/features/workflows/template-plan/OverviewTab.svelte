@@ -241,26 +241,26 @@
 			{/snippet}
 			{#if data.budgetType === "tracking"}
 				{#if !inRow.includes("income")}
-					<Row name="Income received" value={fmtMoney(data.income.received)} />
-					<Row name="Income budgeted" value={fmtMoney(data.incomeBudgeted)} tone="muted" />
+					<Row name={tr("Income received")} value={fmtMoney(data.income.received)} />
+					<Row name={tr("Income budgeted")} value={fmtMoney(data.incomeBudgeted)} tone="muted" />
 				{/if}
-				<Row name="Spent" value={fmtMoney(data.totalSpent)} />
-				<Row name="Spending budget" value={fmtMoney(data.spentBudgeted)} tone="muted" />
+				<Row name={tr("Spent")} value={fmtMoney(data.totalSpent)} />
+				<Row name={tr("Spending budget")} value={fmtMoney(data.spentBudgeted)} tone="muted" />
 				<div class="abt-tab-overview-total">
 					<Row
-						name="Saved so far"
+						name={tr("Saved so far")}
 						value={fmtMoney(data.saved)}
 						tone={data.saved < 0 ? "negative" : "positive"}
 						strong
 					/>
-					<Row name="Projected savings" value={fmtMoney(data.projected)} tone="muted" />
+					<Row name={tr("Projected savings")} value={fmtMoney(data.projected)} tone="muted" />
 				</div>
 			{:else}
 				{@const spentShare = Math.min(data.totalSpent, data.totalBudgeted)}
 				{@const parts = [
 					{
 						key: "overspent",
-						label: `Overspent in ${prevMonth}`,
+						label: tr("Overspent in {prevMonthName}", { prevMonthName: prevMonth }),
 						value: Math.abs(data.lastMonthOverspent),
 					},
 					{ key: "spent", label: "Spent", value: spentShare },
@@ -269,7 +269,7 @@
 					{ key: "free", label: "To Budget", value: Math.max(0, data.toBudget) },
 				].filter((p) => p.value > 0)}
 				<!-- One sum, in the summary row's terms: what's available, and where it went. -->
-				<Row name="Available funds" value={fmtMoney(data.availableFunds)} strong />
+				<Row name={tr("Available funds")} value={fmtMoney(data.availableFunds)} strong />
 				{@const whole = parts.reduce((sum, p) => sum + p.value, 0)}
 				{@const showPace = isCurrentMonth && data.flexBudgeted > 0 && whole > 0}
 				{@const overPace = spentAhead}
@@ -323,7 +323,7 @@
 					{/each}
 				</div>
 				{#if data.toBudget < 0}
-					<Row name="To Budget" value={fmtMoney(data.toBudget)} tone="negative">
+					<Row name={tr("To Budget")} value={fmtMoney(data.toBudget)} tone="negative">
 						{#snippet leading()}
 							<span class="abt-tab-overview-swatch" data-part="free"></span>
 						{/snippet}
@@ -529,7 +529,7 @@
 					<div class="abt-tab-overview-empty-row">{tr("Nothing received yet")}</div>
 				{/each}
 			{:else}
-				<Row name="Received" value={fmtMoney(income.received)} strong />
+				<Row name={tr("Received")} value={fmtMoney(income.received)} strong />
 				{#if income.usual}
 					<div class="abt-tab-overview-mini-bar-wrap">
 						<div

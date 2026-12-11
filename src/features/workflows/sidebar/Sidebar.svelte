@@ -511,7 +511,7 @@
 	<button type="button" class="search" onclick={editing ? undefined : openPalette}>
 		<span class="search-left">
 			<Search class="search-icon" color="var(--abt-soft)" strokeWidth={1.75} />
-			<span class="search-placeholder">Search...</span>
+			<span class="search-placeholder">{t("Search…")}</span>
 		</span>
 		<span class="search-kbd">{isMac() ? "⌘K" : t("Ctrl+K")}</span>
 	</button>

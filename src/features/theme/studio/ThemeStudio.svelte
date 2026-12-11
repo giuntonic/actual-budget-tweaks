@@ -522,7 +522,7 @@
 							max={LIFT_RANGE[1]}
 							value={r.accentLift ?? 0}
 							allowed={readableLift(r, g.colors)}
-							blockedReason="Too hard to read: below 4.5:1 against the page, cards or hover rows"
+							blockedReason={tr("Too hard to read: below 4.5:1 against the page, cards or hover rows")}
 							onchange={(v) => (studio.recipe.accentLift = v)}
 						/>
 					</div>
