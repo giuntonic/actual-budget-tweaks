@@ -1,3 +1,4 @@
+import { t } from "@lib/i18n";
 import type { ActualTable, SendMethodMap, TableName } from "@lib/types/actual-schema";
 import { timeRequest } from "@lib/dom/watch-timing";
 import { BUDGET_LINK } from "@lib/actual-dom";
@@ -267,7 +268,13 @@ export async function notify(
 			setTimeout(() => toastActions.delete(key), (toast.timeout ?? 6500) + 1000);
 		}
 	}
-	await request("abt:api:notify", { key, notification: toast, button: button?.title });
+	// Callers pass English; build translated text with t() first when it has values in it.
+	const shown = { ...toast, message: t(toast.message), title: toast.title && t(toast.title) };
+	await request("abt:api:notify", {
+		key,
+		notification: shown,
+		button: button?.title && t(button.title),
+	});
 	return key;
 }
 

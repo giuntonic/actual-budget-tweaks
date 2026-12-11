@@ -29,7 +29,10 @@
 			{@render rows(3)}
 		</Section>
 	{:else}
-		<Section title={tab === "priority" ? "Plan summary" : "Priority movement"} collapsible={false}>
+		<Section
+			title={tab === "priority" ? t("Plan summary") : t("Priority movement")}
+			collapsible={false}
+		>
 			{@render rows(tab === "priority" ? 4 : 3)}
 		</Section>
 		<!-- Named per priority tier or category group, so their titles are placeholders too. -->

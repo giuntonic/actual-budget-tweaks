@@ -182,15 +182,15 @@
 			{/if}
 			{#if rule.stage}
 				<span class="rule__stage"
-					>{rule.stage === "pre" ? "Runs before other rules" : "Runs after other rules"}</span
+					>{rule.stage === "pre" ? t("Runs before other rules") : t("Runs after other rules")}</span
 				>
 			{/if}
 		</div>
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--ghost edit"
-			title={rule.schedule ? "Edit schedule" : "Edit rule"}
-			aria-label={rule.schedule ? "Edit schedule" : "Edit rule"}
+			title={rule.schedule ? t("Edit schedule") : t("Edit rule")}
+			aria-label={rule.schedule ? t("Edit schedule") : t("Edit rule")}
 			onclick={() => (rule.schedule ? openSchedule(rule.schedule.id) : editRule(rule.raw))}
 		>
 			<Icon name="pencil" size={13} />
@@ -239,20 +239,20 @@
 			{#if data?.changes.length}
 				<Section title={t("Your rules would change")} collapsible={false}>
 					{#each data.changes as change (change.field)}
-						<Row name={`${change.field} now`} value={change.from} />
+						<Row name={t("{field} now", { field: change.field })} value={change.from} />
 						<Row name="Your rules say" value={change.to} tone="warning" />
 					{/each}
 					<div class="apply">
 						<span class="apply__note"
 							>{applyFailed
-								? "Couldn't apply it. Try again, or edit the transaction."
-								: "Likely set by hand, or before the rule."}</span
+								? t("Couldn't apply it. Try again, or edit the transaction.")
+								: t("Likely set by hand, or before the rule.")}</span
 						>
 						<button
 							type="button"
 							class="abt-btn abt-btn--sm abt-tone-accent"
 							disabled={applying}
-							onclick={apply}>{applying ? "Applying…" : "Apply"}</button
+							onclick={apply}>{applying ? t("Applying…") : t("Apply")}</button
 						>
 					</div>
 				</Section>
@@ -289,7 +289,7 @@
 				<Section title={t("Schedule")} collapsible={false}>
 					<div class="schedule">
 						<Icon name="calendar" size={12} />
-						<span class="schedule__name">{data.schedule.name || "Unnamed schedule"}</span>
+						<span class="schedule__name">{data.schedule.name || t("Unnamed schedule")}</span>
 						{#if data.schedule.nextDate}
 							<span class="schedule__next"
 								>{t("next {n1}", { n1: formatDayMonth(data.schedule.nextDate) })}</span

@@ -308,7 +308,9 @@
 			type="button"
 			class="abt-btn abt-btn--sm"
 			disabled={r.glow.lights.length >= MAX_LIGHTS}
-			title={r.glow.lights.length >= MAX_LIGHTS ? `Up to ${MAX_LIGHTS} lights` : "Add a light"}
+			title={r.glow.lights.length >= MAX_LIGHTS
+				? t("Up to {MAX_LIGHTS} lights", { MAX_LIGHTS })
+				: t("Add a light")}
 			onclick={addLight}
 		>
 			<Plus size={13} strokeWidth={2.2} />

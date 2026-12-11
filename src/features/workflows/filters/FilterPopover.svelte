@@ -102,7 +102,7 @@
 	class="fp-btn abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 	class:is-active={open}
 	class:is-filtering={filtering}
-	title={filtering ? "Filters (some transactions hidden)" : "Filters"}
+	title={filtering ? t("Filters (some transactions hidden)") : t("Filters")}
 	aria-label={t("Filters")}
 	aria-expanded={open}
 	bind:this={button}

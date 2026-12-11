@@ -1228,7 +1228,7 @@
 					<li><span class="gv__flow-key"></span>{t("Transfers")}</li>
 				{/if}
 			</ul>
-			<span class="gv__meta">{loading ? "Loading…" : summary}</span>
+			<span class="gv__meta">{loading ? t("Loading…") : summary}</span>
 		</div>
 
 		{#if loading && !nodes.length}

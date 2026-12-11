@@ -74,8 +74,8 @@
 		class="pc"
 		class:has-alt={series.length > 1}
 		aria-label={now
-			? "What was owed in the past months, and from now until it's paid off"
-			: "What's owed from now until it's paid off"}
+			? t("What was owed in the past months, and from now until it's paid off")
+			: t("What's owed from now until it's paid off")}
 	>
 		<figcaption class="pc__legend">
 			{#each series as s, i (s.label)}

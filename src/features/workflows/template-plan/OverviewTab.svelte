@@ -103,20 +103,31 @@
 	function goalOutlook(g: LongGoalRow): { text: string; behind?: boolean } {
 		if (g.balance >= g.goal) {
 			return {
-				text: g.balance > g.goal ? `+${fmtMoney(g.balance - g.goal)} over goal` : "Goal reached",
+				text:
+					g.balance > g.goal
+						? tr("{amount} over goal", { amount: `+${fmtMoney(g.balance - g.goal)}` })
+						: tr("Goal reached"),
 			};
 		}
 		if (g.plan && g.monthly < g.plan.perMonth) {
-			return { text: `Behind · needs ${fmtMoney(g.plan.perMonth)}/mo`, behind: true };
+			return {
+				text: tr("Behind · needs {amount}/mo", { amount: fmtMoney(g.plan.perMonth) }),
+				behind: true,
+			};
 		}
 		if (!data || g.monthly <= 0) {
-			return { text: "Nothing added this month" };
+			return { text: tr("Nothing added this month") };
 		}
 		const finish = addMonths(data.monthKey, Math.ceil((g.goal - g.balance) / g.monthly));
 		const pace = `${fmtMoney(g.monthly)}/mo`;
 		return g.plan
-			? { text: `On track for ${monthLabel(g.plan.deadline ?? finish)} · ${pace}` }
-			: { text: `${monthLabel(finish)} at this rate · ${pace}` };
+			? {
+					text: tr("On track for {month} · {pace}", {
+						month: monthLabel(g.plan.deadline ?? finish),
+						pace,
+					}),
+				}
+			: { text: tr("{month} at this rate · {pace}", { month: monthLabel(finish), pace }) };
 	}
 
 	// A name's leading emoji, so it sits in the icon's place with the same gap as an image.
@@ -200,7 +211,9 @@
 					class="abt-tab-overview-more"
 					onclick={() => (allOverspent = !allOverspent)}
 				>
-					{allOverspent ? "Show fewer" : `Show all ${data.overspentCategories.length}`}
+					{allOverspent
+						? tr("Show fewer")
+						: tr("Show all {length}", { length: data.overspentCategories.length })}
 				</button>
 			{/if}
 		</Section>
@@ -327,8 +340,8 @@
 				? (data.aheadTemplateNeeds ?? [])
 				: Array.from({ length: 11 }, () => coverageTarget ?? 0)}
 			emptyText={coverageTarget === null
-				? "Couldn't preview next month's goals. Refresh to try again."
-				: "Not enough spending history to compare next month against."}
+				? tr("Couldn't preview next month's goals. Refresh to try again.")
+				: tr("Not enough spending history to compare next month against.")}
 		/>
 	{/snippet}
 
@@ -346,7 +359,10 @@
 		{#if data.underfundedGoals.length > 0}
 			<Section
 				title={tr("Goals to fund")}
-				count={`${data.fullyFundedGoalCount} of ${data.totalGoalCount} funded`}
+				count={tr("{fullyFundedGoalCount} of {totalGoalCount} funded", {
+					fullyFundedGoalCount: data.fullyFundedGoalCount,
+					totalGoalCount: data.totalGoalCount,
+				})}
 			>
 				{#each allTargets ? data.underfundedGoals : data.underfundedGoals.slice(0, TARGETS_SHOWN) as cat (cat.id)}
 					{@const target = cat.goal ?? 0}
@@ -378,7 +394,9 @@
 						class="abt-tab-overview-more"
 						onclick={() => (allTargets = !allTargets)}
 					>
-						{allTargets ? "Show fewer" : `Show all ${data.underfundedGoals.length}`}
+						{allTargets
+							? tr("Show fewer")
+							: tr("Show all {length}", { length: data.underfundedGoals.length })}
 					</button>
 				{/if}
 			</Section>
@@ -390,7 +408,7 @@
 		<Section
 			title={tr("Long-term goals")}
 			count={reached > 0
-				? `${reached} of ${data.longGoals.length} reached`
+				? tr("{reached} of {length} reached", { reached, length: data.longGoals.length })
 				: `${data.longGoals.length} ${data.longGoals.length === 1 ? "goal" : "goals"}`}
 		>
 			{#each data.longGoals as g (g.id)}
@@ -438,10 +456,23 @@
 					{finished.length === 0
 						? ""
 						: finished.length === 1
-							? `${overMonths ? "Over" : "Under"} budget in ${monthName.format(new Date(parseMonth(finished[0].monthKey).year, parseMonth(finished[0].monthKey).month))}.`
+							? tr("{n1} budget in {n2}.", {
+									n1: overMonths ? "Over" : "Under",
+									n2: monthName.format(
+										new Date(
+											parseMonth(finished[0].monthKey).year,
+											parseMonth(finished[0].monthKey).month,
+										),
+									),
+								})
 							: overMonths > 0
-								? `Over budget in ${overMonths} of the last ${finished.length} months.`
-								: `Under budget in each of the last ${finished.length} months.`}
+								? tr("Over budget in {overMonths} of the last {length} months.", {
+										overMonths,
+										length: finished.length,
+									})
+								: tr("Under budget in each of the last {length} months.", {
+										length: finished.length,
+									})}
 					{#if runningOver}
 						{tr("{n1} is over budget so far.", { n1: monthName.format(new Date()) })}
 					{/if}
@@ -485,7 +516,7 @@
 							{tr("above {average}", { average })}
 						{:else if isCurrentMonth || isFutureMonth}
 							<!-- A month still in progress isn't behind; say what usually comes in. -->
-							{income.received > 0 ? "" : "Nothing received yet · "}
+							{income.received > 0 ? "" : tr("Nothing received yet · ")}
 							{#if income.usualMonths === 1}
 								<span class="abt-privacy-number">{fmtMoney(income.usual)}</span> {tr("last month")}
 							{:else}
@@ -620,10 +651,10 @@
 						onclick={() => (allMoves = !allMoves)}
 					>
 						{allMoves
-							? "Show fewer"
+							? tr("Show fewer")
 							: between.length
-								? `See all ${moves.length} moves`
-								: `Show all ${funded.length}`}
+								? tr("See all {length} moves", { length: moves.length })
+								: tr("Show all {length}", { length: funded.length })}
 					</button>
 				{/if}
 			{:else}
@@ -638,7 +669,7 @@
 		<Section
 			title={tr("Coming up")}
 			count={data.upcomingSchedules.length > 0
-				? `${data.upcomingSchedules.length} upcoming`
+				? tr("{length} upcoming", { length: data.upcomingSchedules.length })
 				: undefined}
 		>
 			{#if data.upcomingSchedules.length > 0}
@@ -696,14 +727,14 @@
 		<Section title={cardLabel(id)} collapsible={false}>
 			<div class="abt-tab-overview-empty-row">
 				{id === "next-month"
-					? "Months ahead is in the summary row above the budget"
+					? tr("Months ahead is in the summary row above the budget")
 					: id === "trend"
-						? "Shows once there's a month of history"
+						? tr("Shows once there's a month of history")
 						: id === "long-goals"
-							? "Shows when a category has a long-term goal"
+							? tr("Shows when a category has a long-term goal")
 							: data.totalGoalCount > 0
-								? "Every goal is funded, so it's hidden for now"
-								: "Shows when a category has a goal to fund"}
+								? tr("Every goal is funded, so it's hidden for now")
+								: tr("Shows when a category has a goal to fund")}
 			</div>
 		</Section>
 	{/snippet}

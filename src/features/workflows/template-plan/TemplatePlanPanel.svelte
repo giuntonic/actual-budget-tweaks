@@ -135,7 +135,7 @@
 		class="abt-tab-toggle"
 		onclick={() => (templatePlanState.showAllRows = !templatePlanState.showAllRows)}
 	>
-		{templatePlanState.showAllRows ? "Show only changed" : "Show unchanged categories"}
+		{templatePlanState.showAllRows ? t("Show only changed") : t("Show unchanged categories")}
 	</button>
 {/if}
 

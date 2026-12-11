@@ -94,7 +94,7 @@
 		<button
 			type="button"
 			aria-label={tr("Undo")}
-			aria-keyshortcuts="{isMac() ? 'Meta' : 'Control'}+Z"
+			aria-keyshortcuts="{isMac() ? tr('Meta') : tr('Control')}+Z"
 			use:tooltip={{ text: "Undo", keys: `${mod} Z`, placement: "top" }}
 			onclick={undo}
 		>
@@ -103,7 +103,7 @@
 		<button
 			type="button"
 			aria-label={tr("Redo")}
-			aria-keyshortcuts="{isMac() ? 'Meta' : 'Control'}+Shift+Z"
+			aria-keyshortcuts="{isMac() ? tr('Meta') : tr('Control')}+Shift+Z"
 			use:tooltip={{ text: "Redo", keys: `${mod} ⇧ Z`, placement: "top" }}
 			onclick={redo}
 		>
@@ -124,7 +124,7 @@
 				onclick={sync}
 			>
 				<RefreshCw strokeWidth={1.8} />
-				<span>{syncing ? "Syncing" : "Sync"}</span>
+				<span>{syncing ? tr("Syncing") : tr("Sync")}</span>
 			</button>
 		{/if}
 		{#if onCollapse}

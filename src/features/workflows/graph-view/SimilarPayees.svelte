@@ -76,7 +76,7 @@
 						disabled={busy !== null}
 						onclick={() => merge(group)}
 					>
-						{busy === group[0] ? "Merging…" : `Merge into ${nameOf(target)}`}
+						{busy === group[0] ? t("Merging…") : t("Merge into {n1}", { n1: nameOf(target) })}
 					</button>
 				</div>
 			</div>

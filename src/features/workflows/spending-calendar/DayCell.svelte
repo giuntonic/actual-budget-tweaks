@@ -120,7 +120,7 @@
 					<div
 						class="cal-bar"
 						style="width: {pct}%; background: {getCategoryColor(catId)}"
-						title="{categoryNames.get(catId) || 'Uncategorized'}: {fmtMoney(-amount)}"
+						title="{categoryNames.get(catId) || tr('Uncategorized')}: {fmtMoney(-amount)}"
 					></div>
 				{/each}
 			</div>
@@ -133,7 +133,7 @@
 			class:is-neg={day.balance < 0}
 			class:is-flat={day.balanceFlat}
 			title={tr("End-of-day balance")}
-			data-abt-tip-hint={day.isFuture ? "Includes scheduled bills" : undefined}
+			data-abt-tip-hint={day.isFuture ? tr("Includes scheduled bills") : undefined}
 		>
 			{fmtMoney(day.balance)}
 		</div>

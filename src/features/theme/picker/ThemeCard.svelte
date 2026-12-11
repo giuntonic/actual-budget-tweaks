@@ -79,7 +79,11 @@
 		<button type="button" class="label" {disabled} tabindex="-1" onclick={onselect}>
 			<span class="name">{name}</span>
 			{#if mode}
-				<span class="mode" role="img" aria-label={mode === "dark" ? "Dark theme" : "Light theme"}>
+				<span
+					class="mode"
+					role="img"
+					aria-label={mode === "dark" ? t("Dark theme") : t("Light theme")}
+				>
 					{#if mode === "dark"}<Moon size={11} />{:else}<Sun size={11} />{/if}
 				</span>
 			{/if}

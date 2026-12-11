@@ -32,7 +32,7 @@
 		type="button"
 		class="abt-btn abt-btn--sm abt-tone-accent"
 		disabled={saving}
-		title={studio.editing ? "Update this theme and use it" : "Save this theme and use it"}
+		title={studio.editing ? t("Update this theme and use it") : t("Save this theme and use it")}
 		onclick={() => save(false)}>{t("Save")}</button
 	>
 </div>

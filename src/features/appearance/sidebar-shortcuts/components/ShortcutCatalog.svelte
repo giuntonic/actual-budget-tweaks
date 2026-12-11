@@ -283,11 +283,11 @@
 	<button
 		type="button"
 		class="back"
-		aria-label={form ? "Back to all shortcuts" : "Back"}
+		aria-label={form ? tr("Back to all shortcuts") : tr("Back")}
 		onclick={back}
 	>
 		<ChevronLeft size={16} />
-		<span class="back__title">{form ? FORM_TITLES[form] : "Add a shortcut"}</span>
+		<span class="back__title">{form ? FORM_TITLES[form] : tr("Add a shortcut")}</span>
 	</button>
 	{#if form}
 		<form
@@ -313,7 +313,8 @@
 					<input
 						class="abt-input"
 						type="text"
-						placeholder={websiteLabel(websiteUrl(addUrl.trim())) || "Defaults to the site's name"}
+						placeholder={websiteLabel(websiteUrl(addUrl.trim())) ||
+							tr("Defaults to the site's name")}
 						bind:value={addLabel}
 					/>
 				</label>

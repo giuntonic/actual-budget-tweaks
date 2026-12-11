@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import RollingNumber from "@lib/components/RollingNumber.svelte";
 	import { ChevronDown } from "@lucide/svelte";
 	import { autofocus } from "../actions/autofocus";
@@ -92,7 +93,7 @@
 		ondragend={onDragEnd}
 	>
 		<ChevronDown
-			class={open ? "caret" : "caret collapsed"}
+			class={open ? "caret" : t("caret collapsed")}
 			color="var(--abt-ink-5)"
 			strokeWidth={3}
 		/>

@@ -332,7 +332,7 @@
 		if (q === "" && matchedAccounts.length > PREVIEW_LIMIT) {
 			accountItems.push({
 				kind: "view-all",
-				label: `View all ${matchedAccounts.length} accounts`,
+				label: tr("View all {n} accounts", { n: matchedAccounts.length }),
 				target: "accounts",
 			});
 		}
@@ -342,7 +342,7 @@
 		if (q === "" && matchedReports.length > PREVIEW_LIMIT) {
 			reportItems.push({
 				kind: "view-all",
-				label: `View all ${matchedReports.length} reports`,
+				label: tr("View all {n} reports", { n: matchedReports.length }),
 				target: "reports",
 			});
 		}
@@ -361,7 +361,7 @@
 			{ label: "Tweaks", icon: Wrench, run: () => navigate(TWEAKS_PATH) },
 		];
 		const settingWords = (s: PageSetting) =>
-			`${s.label} ${"description" in s ? (s.description ?? "") : ""}`;
+			`${tr(s.label)} ${s.label} ${"description" in s ? (s.description ?? "") : ""}`;
 
 		const out: PaletteGroup[] = [
 			{
@@ -512,7 +512,7 @@
 		const text = String(value);
 		navigator.clipboard
 			?.writeText(text)
-			.then(() => notify({ type: "message", message: `Copied ${text}` }))
+			.then(() => notify({ type: "message", message: tr("Copied {text}", { text }) }))
 			.catch(() => notify({ type: "error", message: "Couldn't copy the result" }));
 	}
 
@@ -523,7 +523,7 @@
 			void applySettingChange(setting, enabled[key]);
 			return;
 		}
-		searchTweaksFor(setting.label);
+		searchTweaksFor(tr(setting.label));
 		navigate(TWEAKS_PATH);
 		closePalette();
 	}
@@ -740,11 +740,11 @@
 								<Copy class="cp-go" strokeWidth={2.2} />
 							{:else if item.kind === "setting"}
 								<span class="cp-item-glyph cp-item-icon"><ToggleRight strokeWidth={1.5} /></span>
-								<span class="cp-item-label">{@render hl(item.setting.label)}</span>
+								<span class="cp-item-label">{@render hl(tr(item.setting.label))}</span>
 								<span class="cp-item-meta">{item.section}</span>
 								{#if item.setting.type === "checkbox"}
 									<span class="cp-state" class:on={enabled[item.setting.context.key]}>
-										{enabled[item.setting.context.key] ? "On" : "Off"}
+										{enabled[item.setting.context.key] ? "On" : tr("Off")}
 									</span>
 								{:else}
 									<ArrowUpRight class="cp-go" strokeWidth={2.2} />

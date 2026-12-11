@@ -26,7 +26,7 @@
 		{#each sets as set (set[0].id)}
 			<button type="button" class="dl__row" onclick={() => onPick(set)}>
 				<Row
-					name={names.get(set[0].payee ?? "") ?? "Unknown"}
+					name={names.get(set[0].payee ?? "") ?? t("Unknown")}
 					meta={names.get(set[0].account ?? "") ?? ""}
 					count={set.length}
 					sensitive

@@ -54,7 +54,7 @@
 				{#each preview.rows as row (row.id)}
 					<li class="sp__row" class:is-skipped={row.amount <= 0}>
 						<CategoryIcon id={row.id} size={14} />
-						<span class="sp__name">{names.get(row.id) ?? "Category"}</span>
+						<span class="sp__name">{names.get(row.id) ?? t("Category")}</span>
 						<span class="sp__amount abt-num abt-privacy-number">
 							{#if row.amount <= 0}
 								{preview.skipped}

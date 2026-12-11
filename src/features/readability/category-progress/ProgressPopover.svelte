@@ -96,8 +96,8 @@
 					{#if avgDelta != null && Math.abs(avgDelta) >= 100}
 						<span class="cp__hint" class:cp__hint--neg={avgDelta < 0}>
 							{avgDelta < 0
-								? `+${fmtMoney(-avgDelta)} vs budget`
-								: `−${fmtMoney(avgDelta)} vs budget`}
+								? t("+{n1} vs budget", { n1: fmtMoney(-avgDelta) })
+								: t("−{n1} vs budget", { n1: fmtMoney(avgDelta) })}
 						</span>
 					{/if}
 				</span>

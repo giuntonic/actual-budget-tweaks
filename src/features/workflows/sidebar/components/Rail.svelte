@@ -512,7 +512,7 @@
 			type="button"
 			class="rail-icon"
 			onclick={onTogglePanel}
-			aria-label={panelCollapsed ? "Show accounts panel" : "Hide accounts panel"}
+			aria-label={panelCollapsed ? t("Show accounts panel") : t("Hide accounts panel")}
 			use:tooltip={panelCollapsed ? "Show accounts panel" : "Hide accounts panel"}
 		>
 			{#if panelCollapsed}

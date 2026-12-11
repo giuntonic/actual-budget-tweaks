@@ -23,7 +23,7 @@
 		)}
 	</p>
 	<button type="button" class="abt-btn abt-tone-accent" disabled={turningOn} onclick={turnOn}>
-		{turningOn ? "Turning on…" : "Turn on ABT"}
+		{turningOn ? t("Turning on…") : t("Turn on ABT")}
 	</button>
 </div>
 

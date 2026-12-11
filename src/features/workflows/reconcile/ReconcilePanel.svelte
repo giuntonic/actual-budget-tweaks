@@ -212,8 +212,10 @@
 					<Icon name="checkCircle" size={18} />
 					<p>
 						{reconcile.lastReconciled
-							? `Nothing has changed since you reconciled on ${formatDayMonth(new Date(Number(reconcile.lastReconciled)))}.`
-							: "There's nothing to reconcile yet."}
+							? t("Nothing has changed since you reconciled on {n1}.", {
+									n1: formatDayMonth(new Date(Number(reconcile.lastReconciled))),
+								})
+							: t("There's nothing to reconcile yet.")}
 					</p>
 				</div>
 				<button type="button" class="rp__anyway" onclick={() => (anyway = true)}>
@@ -273,7 +275,7 @@
 								{#if stale}
 									·
 									<button type="button" class="rp__link" disabled={syncing} onclick={syncNow}>
-										{syncing ? "Syncing…" : "Sync now"}
+										{syncing ? t("Syncing…") : t("Sync now")}
 									</button>
 								{/if}
 							</span>
@@ -342,7 +344,7 @@
 						</span>
 					</div>
 					<div class="rp__hero-info">
-						<span class="rp__hero-label">{balanced ? "All matched" : "Left to match"}</span>
+						<span class="rp__hero-label">{balanced ? t("All matched") : t("Left to match")}</span>
 						{#if balanced}
 							<span class="rp__hero-amount rp__hero-amount--done">{t("Balanced")}</span>
 						{:else}
@@ -445,7 +447,7 @@
 									<Icon name="checkCircle" size={16} />
 								</button>
 								<span class="rp__item-main">
-									<span class="rp__item-payee">{row.payee || row.notes || "No payee"}</span>
+									<span class="rp__item-payee">{row.payee || row.notes || t("No payee")}</span>
 									<span class="rp__muted">{formatDayMonth(row.date)}</span>
 								</span>
 								<span class="rp__item-amount abt-privacy-number" class:is-pos={row.amount > 0}>
@@ -495,7 +497,7 @@
 				type="button"
 				class="abt-btn abt-btn--sm abt-tone-accent"
 				disabled={!balanced || reconcile.busy}
-				title={balanced ? undefined : "Finish once the difference is zero"}
+				title={balanced ? undefined : t("Finish once the difference is zero")}
 				onclick={finish}
 			>
 				<Icon name="lock" size={13} />

@@ -496,12 +496,12 @@
 					<button
 						type="button"
 						class="caret-btn"
-						aria-label={collapsed[section.label] ? "Expand section" : "Collapse section"}
+						aria-label={collapsed[section.label] ? t("Expand section") : t("Collapse section")}
 						aria-expanded={!collapsed[section.label]}
 						onclick={() => toggle(section.label)}
 					>
 						<ChevronDown
-							class={collapsed[section.label] ? "caret collapsed" : "caret"}
+							class={collapsed[section.label] ? t("caret collapsed") : "caret"}
 							color="var(--abt-ink-5)"
 							strokeWidth={3}
 						/>

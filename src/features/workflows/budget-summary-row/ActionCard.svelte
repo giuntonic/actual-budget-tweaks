@@ -316,7 +316,9 @@
 					if (!coverFromCategory(sheet, first)) {
 						void notify({
 							type: "message",
-							message: `Expand ${names.get(first) ?? "its group"}'s group to cover it`,
+							message: tr("Expand {name}'s group to cover it", {
+								name: names.get(first) ?? tr("its group"),
+							}),
 						});
 					}
 				},
@@ -426,17 +428,17 @@
 				type="button"
 				class="abt-btn abt-btn--sm"
 				disabled={busy || loading}
-				title={loading ? undefined : `${suggestion.title}: ${suggestion.sub}`}
+				title={loading ? undefined : `${tr(suggestion.title)}: ${tr(suggestion.sub)}`}
 				onclick={() => suggestion.run?.()}
 			>
 				{#if suggestion.icon}<Icon name={suggestion.icon} size={13} />{/if}
-				<span class="ac-compact__short">{busy ? "Working…" : suggestion.short}</span>
+				<span class="ac-compact__short">{busy ? tr("Working…") : tr(suggestion.short)}</span>
 			</button>
 		{/if}
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--icon"
-			title={suggestion.run ? undefined : "Budget actions"}
+			title={suggestion.run ? undefined : tr("Budget actions")}
 			aria-label={tr("More budget actions")}
 			aria-expanded={menuOpen}
 			disabled={busy || loading}
@@ -455,10 +457,10 @@
 			disabled={busy}
 			onclick={() => (suggestion.run ? suggestion.run() : (menuOpen = !menuOpen))}
 		>
-			<span class="abt-label">{suggestion.run ? "Suggested" : "Budget actions"}</span>
+			<span class="abt-label">{suggestion.run ? tr("Suggested") : tr("Budget actions")}</span>
 			<span class="ac__title abt-cluster abt-gap-3">
 				{#if suggestion.icon}<Icon name={suggestion.icon} size={15} />{/if}
-				{busy ? "Working…" : suggestion.title}
+				{busy ? tr("Working…") : tr(suggestion.title)}
 				{#if suggestion.run && !busy}<span class="ac__go"
 						><Icon name="chevronRight" size={14} /></span
 					>{/if}

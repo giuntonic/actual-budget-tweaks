@@ -27,7 +27,7 @@
 		{#each charges as u (u.row.id)}
 			<button type="button" class="ul__row" onclick={() => onPick(u)}>
 				<Row
-					name={names.get(u.row.payee ?? "") ?? "Unknown"}
+					name={names.get(u.row.payee ?? "") ?? t("Unknown")}
 					meta={names.get(u.row.account ?? "") ?? ""}
 					sensitive
 					value={fmtMoney(u.row.amount)}

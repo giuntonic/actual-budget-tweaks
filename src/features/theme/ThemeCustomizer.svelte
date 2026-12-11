@@ -556,11 +556,11 @@
 				<span class="now-text">
 					<span class="now-label">
 						{#if mode}
-							{mode === "dark" ? "Dark" : "Light"}
+							{mode === "dark" ? tr("Dark") : tr("Light")}
 							{#if (mode === "dark") === systemIsDark}<span class="now-badge">{tr("Now")}</span
 								>{/if}
 						{:else}
-							{modeOf(key) === "dark" ? "Dark theme" : "Light theme"}
+							{modeOf(key) === "dark" ? tr("Dark theme") : tr("Light theme")}
 						{/if}
 					</span>
 					<span class="now-name">{getThemeName(key)}</span>

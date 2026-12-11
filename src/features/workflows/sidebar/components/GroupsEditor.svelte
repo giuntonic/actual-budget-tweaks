@@ -183,7 +183,7 @@
 				disabled={importing}
 				onclick={moveIntoActual}
 			>
-				{importing ? "Moving…" : "Move into Actual"}
+				{importing ? t("Moving…") : t("Move into Actual")}
 			</button>
 		</div>
 	{/if}

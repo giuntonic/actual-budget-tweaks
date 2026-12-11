@@ -24,10 +24,10 @@
 		max="100"
 		value={grain.amount}
 		aria-label={t("Grain amount")}
-		aria-valuetext={grain.amount ? `${grain.amount}%` : "Off"}
+		aria-valuetext={grain.amount ? `${grain.amount}%` : t("Off")}
 		oninput={(e) => (grain.amount = Number(e.currentTarget.value))}
 	/>
-	<span class="value">{grain.amount ? grain.amount : "Off"}</span>
+	<span class="value">{grain.amount ? grain.amount : t("Off")}</span>
 </div>
 <div
 	class="abt-seg abt-seg--sm sizes"
@@ -40,7 +40,7 @@
 			type="button"
 			aria-pressed={grain.size === value}
 			disabled={!grain.amount}
-			title={grain.amount ? undefined : "Add some grain first"}
+			title={grain.amount ? undefined : t("Add some grain first")}
 			onclick={() => (grain.size = value)}>{label}</button
 		>
 	{/each}

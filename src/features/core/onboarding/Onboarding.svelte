@@ -164,7 +164,7 @@
 
 	function labelOf(key: string): string {
 		const setting = settings.get(key);
-		return setting && setting.type !== "core" ? setting.label : "";
+		return setting && setting.type !== "core" ? tr(setting.label) : "";
 	}
 
 	function openSettings() {
@@ -267,7 +267,7 @@
 				out:fly={{ x: -28 * direction, duration: motion(140), opacity: 0 }}
 			>
 				<h3 class="step__title">{tr(STEPS[step].title)}</h3>
-				{#if STEPS[step].text}<p class="step__text">{STEPS[step].text}</p>{/if}
+				{#if STEPS[step].text}<p class="step__text">{tr(STEPS[step].text)}</p>{/if}
 
 				{#if step === 0}
 					<div class="themes">
@@ -283,7 +283,7 @@
 								<ThemeThumb
 									thumb={(native ? null : builtinThumb(key)) ?? placeholderThumb("light")}
 								/>
-								<span class="theme__name">{native ? "Actual's" : themes[key]?.name}</span>
+								<span class="theme__name">{native ? tr("Actual's") : themes[key]?.name}</span>
 							</button>
 						{/each}
 					</div>
@@ -320,9 +320,11 @@
 								aria-pressed={values[LIVE_SIDEBAR] === live}
 								onclick={() => void setLiveSidebar(live)}
 							>
-								<span class="choice__label">{live ? "Live sidebar" : "Actual's sidebar"}</span>
+								<span class="choice__label"
+									>{live ? tr("Live sidebar") : tr("Actual's sidebar")}</span
+								>
 								<span class="choice__desc">
-									{live ? "Balances, groups, search" : "The sidebar Actual comes with"}
+									{live ? tr("Balances, groups, search") : tr("The sidebar Actual comes with")}
 								</span>
 								{#if values[LIVE_SIDEBAR] === live}<span class="choice__check"
 										><Check size={12} strokeWidth={2.5} /></span

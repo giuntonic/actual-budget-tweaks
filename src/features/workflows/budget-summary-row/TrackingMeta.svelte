@@ -61,7 +61,7 @@
 {#if tag}<span class="tm__tag" class:is-plan={tag === "Plan"}>{tag}</span>{/if}
 <span class="tm__saved">
 	<span class="tm__label"
-		>{projected ? "Projected savings" : value < 0 ? "Overspent" : "Saved"}</span
+		>{projected ? tr("Projected savings") : value < 0 ? tr("Overspent") : tr("Saved")}</span
 	>
 	{#if totals}
 		<RollingNumber

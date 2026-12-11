@@ -58,7 +58,7 @@
 {#if !data}
 	<TabSkeleton tab="priority" />
 {:else if !data.ok}
-	<div class="abt-tab-empty">{data.reason || "Unavailable"}</div>
+	<div class="abt-tab-empty">{data.reason || tr("Unavailable")}</div>
 {:else}
 	<Section title={tr("Plan summary")}>
 		<Row name="Automation demand" value={fmtMoney(data.totalRequestedCents ?? 0)} />
@@ -133,7 +133,10 @@
 				title={priorityLabel(tier.priority)}
 				open={!isTierCollapsed(tier)}
 				onToggle={(open) => setTierOpen(tier, open)}
-				count={`${tier.rows.length} cat${tier.rows.length === 1 ? "" : "s"}`}
+				count={tr("{length} cat{n1}", {
+					length: tier.rows.length,
+					n1: tier.rows.length === 1 ? "" : "s",
+				})}
 			>
 				{#snippet badges()}<Badge tone={badge.tone}>{tr(badge.label)}</Badge>{/snippet}
 				{#snippet trailing()}{allocatedVsRequested(

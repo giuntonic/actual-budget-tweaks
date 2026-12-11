@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import type { Snippet } from "svelte";
 
 	/** The same mock drawn twice, without and with the tweak. */
@@ -8,7 +9,7 @@
 <div class="pair">
 	{#each [false, true] as on (on)}
 		<figure class="pair__side">
-			<figcaption class="abt-label">{on ? "On" : "Off"}</figcaption>
+			<figcaption class="abt-label">{on ? "On" : t("Off")}</figcaption>
 			{@render sample(on)}
 		</figure>
 	{/each}

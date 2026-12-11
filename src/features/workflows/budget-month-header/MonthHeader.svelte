@@ -169,16 +169,16 @@
 						aria-pressed={n === span}
 						disabled={n > budgetNav.displayMax}
 						title={waiting(n)
-							? `You picked ${n} months`
+							? t("You picked {n} months", { n })
 							: n > budgetNav.displayMax
-								? `${n} months`
+								? t("{n} months", { n })
 								: n === 1
-									? "Show 1 month"
-									: `Show ${n} months`}
+									? t("Show 1 month")
+									: t("Show {n} months", { n })}
 						data-abt-tip-hint={waiting(n)
-							? "They'll show once there's room"
+							? t("They'll show once there's room")
 							: n > budgetNav.displayMax
-								? "Not enough room right now"
+								? t("Not enough room right now")
 								: undefined}
 						onclick={() => setCount(n)}>{n}</button
 					>

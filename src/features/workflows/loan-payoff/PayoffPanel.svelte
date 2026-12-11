@@ -327,7 +327,12 @@
 		try {
 			await postInterest(accountId, date, amount, savedPayee);
 			void notify(
-				{ message: `Added ${fmtMoney(amount)} of interest on ${formatDayMonth(date)}.` },
+				{
+					message: t("Added {amount} of interest on {date}.", {
+						amount: fmtMoney(amount),
+						date: formatDayMonth(date),
+					}),
+				},
 				// Undo reloads Actual's table itself, which brings the panel up to date.
 				{ title: "Undo", action: () => send("undo") },
 			);
@@ -520,14 +525,14 @@
 					<span class="lp__muted">
 						{t("{n1} from now ·", { n1: span(shown.payments) })}
 						<span class="abt-privacy-number">{fmtMoney(shown.interest)}</span>
-						{trying ? "interest" : "interest to come"}
+						{trying ? "interest" : t("interest to come")}
 					</span>
 					{#if saved !== 0}
 						<!-- A line of its own, so its length doesn't wrap the one above as the payment moves. -->
 						<span class="lp__delta" class:is-worse={saved < 0}>
-							{saved > 0 ? "Saves" : "Costs"}
+							{saved > 0 ? t("Saves") : t("Costs")}
 							<span class="abt-privacy-number">{fmtMoney(Math.abs(saved))}</span>
-							{saved > 0 ? "in interest" : "more in interest"}
+							{saved > 0 ? t("in interest") : t("more in interest")}
 						</span>
 					{:else}
 						<!-- Its line is kept while there's nothing to say, so the card doesn't grow when there is. -->
@@ -564,7 +569,9 @@
 				{@const due = !!expected && expected.date <= today}
 				<div class="lp__next">
 					<div class="lp__line">
-						<span>{pays.slice(0, 7) === today.slice(0, 7) ? "This month" : "Next payment"}</span>
+						<span
+							>{pays.slice(0, 7) === today.slice(0, 7) ? t("This month") : t("Next payment")}</span
+						>
 						<span class="lp__figure abt-privacy-number">{fmtMoney(pay)}</span>
 					</div>
 					{#if expected && expected.amount < pay}

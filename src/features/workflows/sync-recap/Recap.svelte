@@ -295,7 +295,7 @@
 				type="button"
 				class="abt-btn abt-tone-accent grow"
 				disabled={syncing}
-				onclick={() => void syncNow()}>{syncing ? "Syncing…" : "Sync now"}</button
+				onclick={() => void syncNow()}>{syncing ? tr("Syncing…") : tr("Sync now")}</button
 			>
 		{/if}
 		{#if all.length}
@@ -303,7 +303,7 @@
 				type="button"
 				class="abt-btn abt-tone-accent grow"
 				onclick={() => void review(only ? all.map((t) => t.id) : pendingIds(reviewState.queue))}
-				>{only ? "Mark these reviewed" : "Mark all reviewed"}</button
+				>{only ? tr("Mark these reviewed") : tr("Mark all reviewed")}</button
 			>
 		{/if}
 		<button

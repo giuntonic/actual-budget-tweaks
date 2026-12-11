@@ -187,7 +187,8 @@
 		if (!normalizedQuery) {
 			return true;
 		}
-		const text = `${item.label} ${"description" in item ? (item.description ?? "") : ""}`;
+		const description = "description" in item ? (item.description ?? "") : "";
+		const text = `${t(item.label)} ${t(description)} ${item.label} ${description}`;
 		return text.toLowerCase().includes(normalizedQuery);
 	}
 
@@ -648,8 +649,8 @@
 	{#if filteredSections.length === 0}
 		<p class="empty">
 			{changedOnly && !normalizedQuery
-				? "Nothing has been changed from its default yet."
-				: `No settings matched "${query}".`}
+				? t("Nothing has been changed from its default yet.")
+				: t('No settings matched "{query}".', { query })}
 		</p>
 	{:else}
 		{#each filteredSections as section (section.title)}
@@ -696,7 +697,9 @@
 							{@const items = sectionItems(section)}
 							{@const on = items.filter(storedOn).length}
 							<span class="section-count" class:is-all={on === items.length}>
-								{on === items.length ? "All on" : `${on} of ${items.length} on`}
+								{on === items.length
+									? t("All on")
+									: t("{on} of {length} on", { on, length: items.length })}
 							</span>
 						{/if}
 						{#if section.elsewhere}<span class="section-elsewhere"
@@ -798,7 +801,7 @@
 				disabled={resetting}
 				onclick={resetSettings}
 			>
-				{resetting ? "Resetting…" : "Reset settings"}
+				{resetting ? t("Resetting…") : t("Reset settings")}
 			</button>
 		{/snippet}
 	</Dialog>
@@ -834,7 +837,7 @@
 				{t("Cancel")}
 			</button>
 			<button type="button" class="abt-btn abt-tone-danger" disabled={turningOff} onclick={turnOff}>
-				{turningOff ? "Turning off…" : "Turn off"}
+				{turningOff ? t("Turning off…") : t("Turn off")}
 			</button>
 		{/snippet}
 	</Dialog>
@@ -883,7 +886,7 @@
 				disabled={removing}
 				onclick={removeFromBudget}
 			>
-				{removing ? "Removing…" : "Remove and turn off"}
+				{removing ? t("Removing…") : t("Remove and turn off")}
 			</button>
 		{/snippet}
 	</Dialog>

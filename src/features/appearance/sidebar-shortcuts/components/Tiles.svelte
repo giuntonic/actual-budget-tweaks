@@ -515,7 +515,7 @@
 				mode === 'edit' || !isWidget || isData,
 			)}; {placement(shortcut.id)}"
 			aria-label={mode === "edit"
-				? `${shortcut.label}. Delete to remove, Alt+arrows to move`
+				? tr("{label}. Delete to remove, Alt+arrows to move", { label: shortcut.label })
 				: shortcut.label}
 			tabindex={mode === "edit" ? 0 : undefined}
 			onpointerdown={(e: PointerEvent) => onTilePress(e, shortcut.id)}

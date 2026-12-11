@@ -159,7 +159,7 @@
 		</div>
 	{:else}
 		<div class="ft__empty">
-			{search.trim() ? `No ${noun} match “${search.trim()}”` : `No ${noun}`}
+			{search.trim() ? t("No {noun} match “{n1}”", { noun, n1: search.trim() }) : `No ${noun}`}
 		</div>
 	{/each}
 </div>

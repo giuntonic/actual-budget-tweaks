@@ -145,7 +145,7 @@
 		<button
 			type="button"
 			class="nd__row"
-			title={count > 1 ? "Inspect the newest of these" : "Inspect this transaction"}
+			title={count > 1 ? tr("Inspect the newest of these") : tr("Inspect this transaction")}
 			onclick={() => onInspect(id)}
 		>
 			{@render row()}

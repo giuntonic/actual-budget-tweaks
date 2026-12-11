@@ -175,7 +175,7 @@
 		{#if reconciled !== undefined}
 			<div class="line quiet">
 				<span>{t("Reconciled")}</span>
-				<span>{reconciled ?? "Never"}</span>
+				<span>{reconciled ?? t("Never")}</span>
 			</div>
 		{/if}
 

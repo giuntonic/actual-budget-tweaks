@@ -17,7 +17,7 @@
 
 	let dontShowAgain = $state(false);
 	const summary = $derived(sections ? summarizeReleaseNotes(sections) : null);
-	const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+	const plural = (n: number, one: string, many: string) => `${n} ${t(n === 1 ? one : many)}`;
 	const iconUrl = browser.runtime.getURL("/icon.svg");
 </script>
 

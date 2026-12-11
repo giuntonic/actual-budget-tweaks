@@ -275,7 +275,7 @@
 					role="menuitem"
 					onclick={() => run(() => copyWidget(record, page.id))}
 				>
-					{page.name || "Untitled dashboard"}
+					{page.name || t("Untitled dashboard")}
 				</button>
 			{:else}
 				<p class="ib-menu__empty">{t("No dashboards")}</p>

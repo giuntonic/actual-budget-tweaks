@@ -85,7 +85,7 @@
 
 	{#if groupsToShow.length === 0}
 		<div class="abt-tab-empty">
-			{allEmpty ? "No category budgets changed." : "No categories to show."}
+			{allEmpty ? t("No category budgets changed.") : t("No categories to show.")}
 		</div>
 	{:else}
 		{#each groupsToShow as g (g.id)}

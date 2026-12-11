@@ -243,7 +243,8 @@
 						<span class="sm__label">
 							{tr(card.label)}
 							{#if off}
-								<span class="sm__hint">{tracking ? "Envelope only" : "Needs Insights"}</span>
+								<span class="sm__hint">{tracking ? tr("Envelope only") : tr("Needs Insights")}</span
+								>
 							{:else if card.id === other}
 								<span class="sm__hint">{tr("In card {n1} · swaps places", { n1: 2 - slot })}</span>
 							{:else if HINTS[card.id]}

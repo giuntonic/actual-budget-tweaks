@@ -147,7 +147,7 @@
 						font-size="9"
 						font-family="inherit"
 						fill="rgba(255,255,255,0.45)"
-						>{longMonth(point.monthKey)}{isRunning(point.monthKey) ? " · so far" : ""}</text
+						>{longMonth(point.monthKey)}{isRunning(point.monthKey) ? tr(" · so far") : ""}</text
 					>
 					<text
 						y={25}

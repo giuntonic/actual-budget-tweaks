@@ -101,7 +101,7 @@
 	<header>
 		<div class="title-row">
 			<h1>{t("Actual Budget Tweaks")}</h1>
-			<label class="switch" title={enabled ? "Turn off ABT" : "Turn on ABT"}>
+			<label class="switch" title={enabled ? t("Turn off ABT") : t("Turn on ABT")}>
 				<input type="checkbox" role="switch" checked={enabled} onchange={toggle} />
 				<span class="track" aria-hidden="true"></span>
 				<span class="sr-only">{t("Actual Budget Tweaks on")}</span>

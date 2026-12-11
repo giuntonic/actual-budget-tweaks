@@ -345,7 +345,7 @@
 			<button
 				type="button"
 				class="budget-edit-btn"
-				aria-label={editing ? "Save budget name" : "Rename budget"}
+				aria-label={editing ? t("Save budget name") : t("Rename budget")}
 				onclick={(e) => {
 					e.stopPropagation();
 					if (editing) {

@@ -267,8 +267,8 @@
 					class="trait"
 					aria-pressed={studio.locks[t.trait]}
 					title="{tr(t.title)}: {studio.locks[t.trait]
-						? 'kept when shuffling'
-						: 'click to keep when shuffling'}"
+						? tr('kept when shuffling')
+						: tr('click to keep when shuffling')}"
 					onclick={() => (studio.locks[t.trait] = !studio.locks[t.trait])}
 				>
 					{tr(t.label)}
@@ -378,7 +378,9 @@
 			>
 				{#snippet trailing()}
 					<Badge tone={contrast.passes ? "positive" : "negative"}>
-						{contrast.passes ? "Passes AA" : `${contrast.failing.length} below AA`}
+						{contrast.passes
+							? tr("Passes AA")
+							: tr("{length} below AA", { length: contrast.failing.length })}
 					</Badge>
 				{/snippet}
 				<div class="stack">

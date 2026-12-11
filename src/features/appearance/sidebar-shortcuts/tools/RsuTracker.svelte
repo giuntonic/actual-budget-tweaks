@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { onMount } from "svelte";
 	import { refreshWhileVisible } from "./refresh";
 
@@ -72,10 +73,10 @@
 
 <div class="rsu">
 	{#if loading}
-		<span class="rsu__sym">{symbol || "RSU"}</span>
+		<span class="rsu__sym">{symbol || t("RSU")}</span>
 		<span class="rsu__dots">···</span>
 	{:else if error || !currentPrice}
-		<span class="rsu__sym">{symbol || "RSU"}</span>
+		<span class="rsu__sym">{symbol || t("RSU")}</span>
 		<span class="rsu__dots">—</span>
 	{:else}
 		<span class="rsu__sym">{symbol}</span>

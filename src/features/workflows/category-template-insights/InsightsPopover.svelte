@@ -112,7 +112,7 @@
 			<span class="pop__funded abt-privacy-number">{fmtMoney(progress.numerator ?? 0)}</span>
 			<span class="pop__of">
 				{tr("of")} <span class="abt-privacy-number">{fmtMoney(progress.denominator ?? 0)}</span>
-				{progress.isLongGoal ? "goal" : "this month"}
+				{progress.isLongGoal ? "goal" : tr("this month")}
 				<span class="pop__sep">&middot;</span>
 				{#if remaining > 0}
 					<span class="abt-privacy-number">{fmtMoney(remaining)}</span> {tr("to go")}
@@ -127,7 +127,7 @@
 	{/if}
 
 	<div class="pop__section abt-label">
-		<span>{entry.directives.length === 1 ? "Automation" : "Automations"}</span>
+		<span>{entry.directives.length === 1 ? tr("Automation") : tr("Automations")}</span>
 		{#if sharedPriority != null}
 			<span class="pop__prio">{tr("Priority {sharedPriority}", { sharedPriority })}</span>
 		{/if}
@@ -241,7 +241,9 @@
 						<span class="abt-privacy-number" class:pop__out={out}
 							>{fmtMoney(out ? -move.amount : move.amount, { sign: true })}</span
 						>
-						<span class="pop__text">{out ? `to ${move.to}` : `from ${move.from}`}</span>
+						<span class="pop__text"
+							>{out ? `to ${move.to}` : tr("from {from}", { from: move.from })}</span
+						>
 					</div>
 					<span class="pop__prio">{move.day}</span>
 				</li>
