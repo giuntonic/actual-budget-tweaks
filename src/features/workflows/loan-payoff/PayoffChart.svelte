@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { fmtMoney } from "@lib/format/currency";
 	import { addMonths } from "@lib/format/months";
 	import type { BalancePoint } from "./amortize";
@@ -108,7 +109,7 @@
 				<path class="pc__line" class:is-ahead={now > 0} d={path(lines[0], now)} />
 			</svg>
 			{#if now}
-				<span class="pc__today" style:left="{x(now)}%"><span>Today</span></span>
+				<span class="pc__today" style:left="{x(now)}%"><span>{t("Today")}</span></span>
 			{/if}
 			{#if at != null}
 				<span class="pc__cross" style:left="{x(at)}%"></span>

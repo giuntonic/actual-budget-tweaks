@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { sidepanel } from "@features/core/side-panel";
 	import {
 		forceCollide,
@@ -898,9 +899,11 @@
 <div class="gv">
 	<header class="gv__head">
 		<div class="gv__left">
-			<h2 class="gv__title">Graph</h2>
-			<span class="gv__trial" title="Still a trial: it may change or be removed in a later release."
-				>Experimental</span
+			<h2 class="gv__title">{t("Graph")}</h2>
+			<span
+				class="gv__trial"
+				title={t("Still a trial: it may change or be removed in a later release.")}
+				>{t("Experimental")}</span
 			>
 			<span class="gv__sep" aria-hidden="true"></span>
 			<GraphSearch {candidates} bind:query onPick={reveal} />
@@ -916,7 +919,7 @@
 			>
 				{#snippet toggles()}
 					<FilterToggle
-						label="Off-budget transfers"
+						label={t("Off-budget transfers")}
 						checked={!filters.hideOffBudget}
 						onCheckedChange={(checked) => setFilters({ hideOffBudget: !checked })}
 					/>
@@ -945,7 +948,7 @@
 						{HIGHLIGHTS[highlight].title}
 						<span class="abt-num gv__count">{counts[highlight]}</span>
 					{:else}
-						Highlight
+						{t("Highlight")}
 					{/if}
 					<Icon name="chevronDown" size={12} />
 				</button>
@@ -953,14 +956,14 @@
 					<button
 						type="button"
 						class="gv__hl-off"
-						aria-label="Turn off the highlight"
+						aria-label={t("Turn off the highlight")}
 						onclick={() => highlight && pickHighlight(highlight)}
 					>
 						<Icon name="close" size={12} />
 					</button>
 				{/if}
 				{#if menuOpen}
-					<div class="gv__hl-menu abt-popover abt-menu" role="menu" aria-label="Highlight">
+					<div class="gv__hl-menu abt-popover abt-menu" role="menu" aria-label={t("Highlight")}>
 						{#each KINDS as kind (kind)}
 							<button
 								type="button"
@@ -989,7 +992,7 @@
 					</div>
 				{/if}
 			</div>
-			<div class="abt-seg abt-seg--sm gv__range" role="group" aria-label="Range">
+			<div class="abt-seg abt-seg--sm gv__range" role="group" aria-label={t("Range")}>
 				{#each RANGES as r (r.days)}
 					<button type="button" aria-pressed={days === r.days} onclick={() => pickRange(r.days)}>
 						<span class="gv__long">{r.label}</span>
@@ -1068,7 +1071,7 @@
 			{width}
 			{height}
 			role="img"
-			aria-label="Graph of accounts, categories and what joins them"
+			aria-label={t("Graph of accounts, categories and what joins them")}
 			onwheel={zoom}
 			onpointerdown={(e) => down(e)}
 			onpointermove={move}
@@ -1207,8 +1210,8 @@
 		{/if}
 
 		<div class="gv__key">
-			<ul class="gv__legend" aria-label="Legend">
-				<li><span class="gv__dot" data-kind="account"></span>Accounts</li>
+			<ul class="gv__legend" aria-label={t("Legend")}>
+				<li><span class="gv__dot" data-kind="account"></span>{t("Accounts")}</li>
 				<li>
 					{#if legendColors.length > 1}
 						<span class="gv__swatches">
@@ -1218,38 +1221,38 @@
 						</span>
 					{:else}
 						<span class="gv__dot" data-kind="category"></span>
-					{/if}Categories
+					{/if}{t("Categories")}
 				</li>
-				<li><span class="gv__dot"></span>Payees</li>
+				<li><span class="gv__dot"></span>{t("Payees")}</li>
 				{#if hasFlows}
-					<li><span class="gv__flow-key"></span>Transfers</li>
+					<li><span class="gv__flow-key"></span>{t("Transfers")}</li>
 				{/if}
 			</ul>
 			<span class="gv__meta">{loading ? "Loading…" : summary}</span>
 		</div>
 
 		{#if loading && !nodes.length}
-			<p class="gv__loading" role="status">Loading transactions…</p>
+			<p class="gv__loading" role="status">{t("Loading transactions…")}</p>
 		{/if}
 
 		{#if expanded.size}
 			<button type="button" class="gv__collapse abt-btn abt-btn--sm" onclick={collapseAll}>
 				<Icon name="rotateCcw" size={13} />
-				Collapse all
+				{t("Collapse all")}
 			</button>
 		{/if}
 
-		<div class="gv__zoom" role="group" aria-label="Zoom">
-			<button type="button" aria-label="Zoom in" onclick={() => zoomBy(1.25)}>
+		<div class="gv__zoom" role="group" aria-label={t("Zoom")}>
+			<button type="button" aria-label={t("Zoom in")} onclick={() => zoomBy(1.25)}>
 				<Icon name="plus" size={15} />
 			</button>
-			<button type="button" aria-label="Zoom out" onclick={() => zoomBy(1 / 1.25)}>
+			<button type="button" aria-label={t("Zoom out")} onclick={() => zoomBy(1 / 1.25)}>
 				<Icon name="minus" size={15} />
 			</button>
 			<button
 				type="button"
-				title="Fit to page"
-				aria-label="Fit to page"
+				title={t("Fit to page")}
+				aria-label={t("Fit to page")}
 				disabled={autoFit}
 				onclick={refit}
 			>

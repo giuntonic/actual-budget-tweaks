@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { ExternalLink } from "@lucide/svelte";
 	import { scriptSections, sectionItems } from "@features/index";
 	import Dialog from "@lib/components/Dialog.svelte";
@@ -29,12 +30,12 @@
 	}
 </script>
 
-<Dialog title="Report a bug" {onClose}>
+<Dialog title={t("Report a bug")} {onClose}>
 	<div class="abt-dialog__body bug-form">
 		<label class="bug-field">
-			<span class="abt-label">Affected feature</span>
+			<span class="abt-label">{t("Affected feature")}</span>
 			<select class="abt-input" bind:value={feature}>
-				<option value="">General / Not sure</option>
+				<option value="">{t("General / Not sure")}</option>
 				{#each scriptSections as section (section.title)}
 					<optgroup label={section.title}>
 						{#each sectionItems(section) as item (item.context.key)}
@@ -45,7 +46,7 @@
 			</select>
 		</label>
 		<label class="bug-field">
-			<span class="abt-label">What happened?</span>
+			<span class="abt-label">{t("What happened?")}</span>
 			<textarea
 				class="abt-input bug-textarea"
 				rows="4"
@@ -54,9 +55,9 @@
 		</label>
 	</div>
 	{#snippet footer()}
-		<button type="button" class="abt-btn" onclick={onClose}>Cancel</button>
+		<button type="button" class="abt-btn" onclick={onClose}>{t("Cancel")}</button>
 		<button type="button" class="abt-btn abt-tone-accent" onclick={submit}>
-			Open on GitHub
+			{t("Open on GitHub")}
 			<ExternalLink size={13} strokeWidth={1.5} />
 		</button>
 	{/snippet}

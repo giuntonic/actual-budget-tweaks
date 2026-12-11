@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Section from "@lib/components/panel/Section.svelte";
 	import Icon from "@lib/components/Icon.svelte";
 	import { fmtMoney } from "@lib/format/currency";
@@ -45,10 +46,10 @@
 	const pct = $derived(need && need > 0 ? Math.floor((Math.max(0, held) / need) * 100) : 0);
 </script>
 
-<Section title="Months ahead">
+<Section title={t("Months ahead")}>
 	{#if loading}
 		<!-- Shaped like the answer below, so it arrives without a jump. -->
-		<div class="answer" aria-busy="true" aria-label="Working out the months ahead">
+		<div class="answer" aria-busy="true" aria-label={t("Working out the months ahead")}>
 			<span
 				class="abt-skeleton"
 				style:width="18px"
@@ -72,11 +73,11 @@
 			<Icon name={covered ? "checkCircle" : "calendar"} size={16} />
 			<span class="headline">
 				{#if lastCovered > 0}
-					Covered through {monthName(months[lastCovered].key, "short", true)}
+					{t("Covered through {n1}", { n1: monthName(months[lastCovered].key, "short", true) })}
 				{:else if covered}
-					{monthName(monthKey, "long")} is covered
+					{t("{n1} is covered", { n1: monthName(monthKey, "long") })}
 				{:else}
-					{monthName(monthKey, "long")} is {pct}% funded
+					{t("{n1} is {pct}% funded", { n1: monthName(monthKey, "long"), pct })}
 				{/if}
 			</span>
 			{#if beyond > 0}
@@ -97,17 +98,20 @@
 		</div>
 		<div class="ends">
 			{#if covered}
-				<span class="abt-privacy-number">{fmtMoney(need)}</span> for {monthName(monthKey, "short")}
+				<span class="abt-privacy-number">{fmtMoney(need)}</span>
+				{t("for {n1}", { n1: monthName(monthKey, "short") })}
 				{#if held > need}
-					· <span class="abt-privacy-number">{fmtMoney(held - need)}</span> left after
+					· <span class="abt-privacy-number">{fmtMoney(held - need)}</span> {t("left after")}
 				{/if}
 			{:else}
-				<span class="abt-privacy-number">{fmtMoney(Math.max(0, held))}</span> of
-				<span class="abt-privacy-number">{fmtMoney(need)}</span> for {monthName(monthKey, "short")}
+				<span class="abt-privacy-number">{fmtMoney(Math.max(0, held))}</span>
+				{t("of")}
+				<span class="abt-privacy-number">{fmtMoney(need)}</span>
+				{t("for {n1}", { n1: monthName(monthKey, "short") })}
 			{/if}
 		</div>
 		{#if projected}
-			<p class="sub">Projected: a month before isn't budgeted yet.</p>
+			<p class="sub">{t("Projected: a month before isn't budgeted yet.")}</p>
 		{/if}
 	{/if}
 </Section>

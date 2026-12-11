@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { isAbtEnabled, setAbtEnabled } from "@lib/abt-enabled";
 	import { getValue, normalizeBaseUrl, setValue } from "@lib/store";
 	import { onMount } from "svelte";
@@ -99,11 +100,11 @@
 <main>
 	<header>
 		<div class="title-row">
-			<h1>Actual Budget Tweaks</h1>
+			<h1>{t("Actual Budget Tweaks")}</h1>
 			<label class="switch" title={enabled ? "Turn off ABT" : "Turn on ABT"}>
 				<input type="checkbox" role="switch" checked={enabled} onchange={toggle} />
 				<span class="track" aria-hidden="true"></span>
-				<span class="sr-only">Actual Budget Tweaks on</span>
+				<span class="sr-only">{t("Actual Budget Tweaks on")}</span>
 			</label>
 		</div>
 		<div class="status" data-status={status} role="status" aria-live="polite">
@@ -114,9 +115,9 @@
 
 	<div class="field">
 		<div class="label-row">
-			<label for="user-link-input">Actual URL</label>
+			<label for="user-link-input">{t("Actual URL")}</label>
 			<button type="button" class="link" onclick={useCurrentPage} disabled={!activeTabUrl}>
-				Use current page
+				{t("Use current page")}
 			</button>
 		</div>
 		<div class="input-row">
@@ -131,22 +132,24 @@
 				spellcheck="false"
 				aria-describedby="user-link-hint"
 			/>
-			<button type="button" class="secondary" onclick={save} disabled={!canSave}>Save</button>
+			<button type="button" class="secondary" onclick={save} disabled={!canSave}>{t("Save")}</button
+			>
 		</div>
 		{#if justSaved && !isDirty}
 			<p id="user-link-hint" class="hint saved">Saved.</p>
 		{:else}
 			<p id="user-link-hint" class="hint">
-				Point this at your Actual server (e.g. <code>https://huge-chinchilla.pikapod.net/</code>).
+				{t("Point this at your Actual server (e.g.")}
+				<code>https://huge-chinchilla.pikapod.net/</code>).
 			</p>
 		{/if}
 	</div>
 
 	<button type="button" class="primary" onclick={openActual} disabled={!savedBaseUrl}>
-		Open Actual
+		{t("Open Actual")}
 	</button>
 
-	<p class="footnote">Per-tweak settings live inside Actual → Settings.</p>
+	<p class="footnote">{t("Per-tweak settings live inside Actual → Settings.")}</p>
 </main>
 
 <style>

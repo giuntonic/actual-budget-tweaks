@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { sidebarClosedAccounts } from "@features/appearance/sidebar-closed-accounts";
 	import { sidebarGroupTotals } from "@features/appearance/sidebar-group-totals";
 	import { sidebarSyncStatus } from "@features/appearance/sidebar-sync-status";
@@ -448,7 +449,7 @@
 	>
 		<div class="all-accounts section-head" class:active={isAllAccountsActive()}>
 			<button type="button" class="section-nav" onclick={() => go("/accounts")}>
-				<span class="group-label">Accounts</span>
+				<span class="group-label">{t("Accounts")}</span>
 				<RollingNumber
 					value={grandTotal}
 					resetKey={budgetId}
@@ -459,7 +460,7 @@
 			<button
 				type="button"
 				class="header-add"
-				aria-label="Add account"
+				aria-label={t("Add account")}
 				onclick={() => dispatch("pushModal", { modal: { name: "add-account", options: {} } })}
 			>
 				<Plus strokeWidth={1.5} />
@@ -469,7 +470,7 @@
 				class="group-toggle"
 				class:on={groupAccounts}
 				aria-pressed={groupAccounts}
-				aria-label="Group accounts"
+				aria-label={t("Group accounts")}
 				use:tooltip={{
 					text: groupAccounts ? "Grouped" : "Flat list",
 					hint: groupAccounts ? "Click for a flat list" : "Click to show groups",
@@ -530,7 +531,7 @@
 						<button
 							type="button"
 							class="section-add"
-							aria-label="New group in {section.label}"
+							aria-label={t("New group in {label}", { label: section.label })}
 							onclick={(e) => {
 								e.stopPropagation();
 								addCategory(section.label);
@@ -659,7 +660,7 @@
 											ondrop={(e) => onGroupDrop(e, group.id)}
 											role="list"
 										>
-											Drop accounts here
+											{t("Drop accounts here")}
 										</div>
 									{/if}
 								{/if}
@@ -683,11 +684,11 @@
 				closeMenu();
 			}}
 		>
-			<span>Rename</span>
+			<span>{t("Rename")}</span>
 		</button>
 		<div class="ctx-div"></div>
 		<button type="button" class="ctx-item danger" onclick={() => ungroup(g)}>
-			<span>Remove group</span>
+			<span>{t("Remove group")}</span>
 		</button>
 	</div>
 {/if}
@@ -703,7 +704,7 @@
 				closeMenu();
 			}}
 		>
-			<span>Rename</span>
+			<span>{t("Rename")}</span>
 		</button>
 		<div class="ctx-div"></div>
 		<button
@@ -714,7 +715,7 @@
 				closeMenu();
 			}}
 		>
-			<span>Close account</span>
+			<span>{t("Close account")}</span>
 		</button>
 	</div>
 {/if}

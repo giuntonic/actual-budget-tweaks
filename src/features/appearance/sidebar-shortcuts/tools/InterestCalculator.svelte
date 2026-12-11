@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { fmtNumber } from "@lib/format/currency";
 	// Closing is handled by the parent popover's own backdrop/outside-click
 	// logic; this component doesn't need to trigger it itself.
@@ -38,7 +39,7 @@
 <div class="ic">
 	<div class="ic__fields">
 		<label class="ic__field">
-			<span class="ic__label">Principal</span>
+			<span class="ic__label">{tr("Principal")}</span>
 			<div class="ic__input-wrap">
 				<span class="ic__prefix">$</span>
 				<input class="ic__input" type="number" placeholder="10,000" bind:value={principal} />
@@ -46,7 +47,7 @@
 		</label>
 
 		<label class="ic__field">
-			<span class="ic__label">Annual Rate</span>
+			<span class="ic__label">{tr("Annual Rate")}</span>
 			<div class="ic__input-wrap">
 				<input class="ic__input" type="number" placeholder="5.0" step="0.1" bind:value={rate} />
 				<span class="ic__suffix">%</span>
@@ -54,15 +55,15 @@
 		</label>
 
 		<label class="ic__field">
-			<span class="ic__label">Term</span>
+			<span class="ic__label">{tr("Term")}</span>
 			<div class="ic__input-wrap">
 				<input class="ic__input" type="number" placeholder="5" bind:value={years} />
-				<span class="ic__suffix">yrs</span>
+				<span class="ic__suffix">{tr("yrs")}</span>
 			</div>
 		</label>
 
 		<label class="ic__field">
-			<span class="ic__label">Compound</span>
+			<span class="ic__label">{tr("Compound")}</span>
 			<select class="ic__select abt-select-arrow" bind:value={compounding}>
 				{#each compoundOptions as opt (opt.value)}
 					<option value={opt.value}>{opt.label}</option>
@@ -74,11 +75,11 @@
 	{#if result}
 		<div class="ic__result">
 			<div class="ic__row">
-				<span class="ic__rlabel">Interest earned</span>
+				<span class="ic__rlabel">{tr("Interest earned")}</span>
 				<span class="ic__rval ic__rval--accent">${fmt(result.interest)}</span>
 			</div>
 			<div class="ic__row ic__row--total">
-				<span class="ic__rlabel">Total value</span>
+				<span class="ic__rlabel">{tr("Total value")}</span>
 				<span class="ic__rval">${fmt(result.total)}</span>
 			</div>
 		</div>

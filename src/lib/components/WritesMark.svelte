@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "./Icon.svelte";
 
 	/** Marks a setting that can change the budget; the text says what, and on which action. */
@@ -8,5 +9,5 @@
 
 <span class="abt-setting__writes" title={`${writes}\n\n${CAVEAT}`}>
 	<Icon name="pencil" size={10} />
-	Edits budget
+	{t("Edits budget")}
 </span>

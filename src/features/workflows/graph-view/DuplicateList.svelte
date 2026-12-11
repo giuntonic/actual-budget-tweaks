@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Row from "@lib/components/panel/Row.svelte";
 	import Section from "@lib/components/panel/Section.svelte";
 	import { fmtMoney } from "@lib/format/currency";
@@ -21,7 +22,7 @@
 
 <div>
 	<p class="dl__note">{note}</p>
-	<Section title="Charges" count={sets.length}>
+	<Section title={t("Charges")} count={sets.length}>
 		{#each sets as set (set[0].id)}
 			<button type="button" class="dl__row" onclick={() => onPick(set)}>
 				<Row
@@ -35,7 +36,7 @@
 				<span class="dl__dates">{set.map((r) => formatDayMonth(r.date)).join(", ")}</span>
 			</button>
 		{:else}
-			<p class="dl__empty">No charges look entered twice.</p>
+			<p class="dl__empty">{t("No charges look entered twice.")}</p>
 		{/each}
 	</Section>
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Badge from "@lib/components/panel/Badge.svelte";
 	import Callout from "@lib/components/panel/Callout.svelte";
 	import Row from "@lib/components/panel/Row.svelte";
@@ -42,7 +43,7 @@
 	<TabSkeleton tab="breakdown" />
 {:else if !breakdownState}
 	<div class="abt-tab-empty">
-		Apply templates, fund goals, or cover overspending to see a breakdown here.
+		{t("Apply templates, fund goals, or cover overspending to see a breakdown here.")}
 	</div>
 {:else}
 	{@const note = breakdownState.ctx.notification}
@@ -54,7 +55,7 @@
 
 	{#if summaryHasTiers(breakdownState.ctx.priorityBreakdown)}
 		{@const summary = breakdownState.ctx.priorityBreakdown}
-		<Section title="Priority movement">
+		<Section title={t("Priority movement")}>
 			{#snippet trailing()}{fmtMoney(summary.totalAllocatedCents, { sign: true })}{/snippet}
 			{#each summary.tiers as tier (priorityKey(tier.priority))}
 				{@const badge = statusBadge(tier.status)}

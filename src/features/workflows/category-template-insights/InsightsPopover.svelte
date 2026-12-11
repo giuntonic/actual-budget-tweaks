@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import type { BudgetMove } from "@lib/actual/budget-moves";
 	import { fmtMoney } from "@lib/format/currency";
@@ -110,13 +111,13 @@
 		<div class="pop__hero">
 			<span class="pop__funded abt-privacy-number">{fmtMoney(progress.numerator ?? 0)}</span>
 			<span class="pop__of">
-				of <span class="abt-privacy-number">{fmtMoney(progress.denominator ?? 0)}</span>
+				{tr("of")} <span class="abt-privacy-number">{fmtMoney(progress.denominator ?? 0)}</span>
 				{progress.isLongGoal ? "goal" : "this month"}
 				<span class="pop__sep">&middot;</span>
 				{#if remaining > 0}
-					<span class="abt-privacy-number">{fmtMoney(remaining)}</span> to go
+					<span class="abt-privacy-number">{fmtMoney(remaining)}</span> {tr("to go")}
 				{:else}
-					funded
+					{tr("funded")}
 				{/if}
 			</span>
 		</div>
@@ -128,7 +129,7 @@
 	<div class="pop__section abt-label">
 		<span>{entry.directives.length === 1 ? "Automation" : "Automations"}</span>
 		{#if sharedPriority != null}
-			<span class="pop__prio">Priority {sharedPriority}</span>
+			<span class="pop__prio">{tr("Priority {sharedPriority}", { sharedPriority })}</span>
 		{/if}
 	</div>
 	<ul class="pop__list">
@@ -143,60 +144,79 @@
 						<span class="pop__dot"></span>
 						<div class="pop__body pop__text">
 							{#if d.type === "schedule"}
-								<span class="pop__missing">Schedule "{d.name}" not found</span>
+								<span class="pop__missing"
+									>{tr('Schedule "{name}" not found', { name: d.name })}</span
+								>
 							{:else if d.type === "simple"}
 								<span class="abt-privacy-number">
 									{#if d.limit}
-										Up to {fmtMoney(Math.round(d.limit.amount * 100))}
+										{tr("Up to {n1}", { n1: fmtMoney(Math.round(d.limit.amount * 100)) })}
 									{:else if d.monthly != null}
-										{fmtMoney(Math.round(d.monthly * 100))} a month
+										{tr("{n1} a month", { n1: fmtMoney(Math.round(d.monthly * 100)) })}
 									{:else}
-										Simple automation
+										{tr("Simple automation")}
 									{/if}
 								</span>
 							{:else if d.type === "average"}
-								Average of the last {d.numMonths} months
+								{tr("Average of the last {numMonths} months", { numMonths: d.numMonths })}
 							{:else if d.type === "periodic"}
 								<span class="abt-privacy-number">
-									{fmtMoney(Math.round(d.amount * 100))} every {d.period.amount}
-									{pluralize(d.period.amount, d.period.period)}{#if d.limit}, up to {fmtMoney(
-											Math.round(d.limit * 100),
-										)}{/if}
+									{tr("{n1} every {amount} {n2}", {
+										n1: fmtMoney(Math.round(d.amount * 100)),
+										amount: d.period.amount,
+										n2: pluralize(d.period.amount, d.period.period),
+									})}{#if d.limit}{tr(", up to {n1}", {
+											n1: fmtMoney(Math.round(d.limit * 100)),
+										})}{/if}
 								</span>
 							{:else if d.type === "by"}
 								<span class="abt-privacy-number">
-									Save {fmtMoney(Math.round(d.amount * 100))} by {fmtMonth(d.month)}{#if d.annual},
-										repeating yearly{:else if d.repeat}, every {d.repeat}
-										{pluralize(d.repeat, "month")}{/if}{#if d.from}, spending from {fmtMonth(
-											d.from,
-										)}{/if}
+									{tr("Save {n1} by {n2}", {
+										n1: fmtMoney(Math.round(d.amount * 100)),
+										n2: fmtMonth(d.month),
+									})}{#if d.annual}{tr(", repeating yearly")}{:else if d.repeat}{tr(
+											", every {repeat} {n1}",
+											{ repeat: d.repeat, n1: pluralize(d.repeat, "month") },
+										)}{/if}{#if d.from}{tr(", spending from {n1}", { n1: fmtMonth(d.from) })}{/if}
 								</span>
 							{:else if d.type === "spend"}
 								<span class="abt-privacy-number">
-									Save {fmtMoney(Math.round(d.amount * 100))} by {fmtMonth(d.month)}, spending from
-									{fmtMonth(d.from)}
+									{tr("Save {n1} by {n2}, spending from {n3}", {
+										n1: fmtMoney(Math.round(d.amount * 100)),
+										n2: fmtMonth(d.month),
+										n3: fmtMonth(d.from),
+									})}
 								</span>
 							{:else if d.type === "percentage"}
-								{d.percent}% of {percentCategoryLabel(d.category)}{#if d.previous}, last month{/if}
+								{tr("{percent}% of {n1}", {
+									percent: d.percent,
+									n1: percentCategoryLabel(d.category),
+								})}{#if d.previous}{tr(", last month")}{/if}
 							{:else if d.type === "copy"}
-								Same as {d.lookBack}
-								{pluralize(d.lookBack, "month")} ago{#if d.limit}, up to
+								{tr("Same as {lookBack} {n1} ago", {
+									lookBack: d.lookBack,
+									n1: pluralize(d.lookBack, "month"),
+								})}{#if d.limit}{tr(", up to")}
 									<span class="abt-privacy-number">{fmtMoney(Math.round(d.limit * 100))}</span>{/if}
 							{:else if d.type === "remainder"}
-								Share of what's left (weight {d.weight}){#if d.limit}, up to
+								{tr("Share of what's left (weight {weight})", {
+									weight: d.weight,
+								})}{#if d.limit}{tr(", up to")}
 									<span class="abt-privacy-number">{fmtMoney(Math.round(d.limit * 100))}</span>{/if}
 							{:else if d.type === "limit"}
 								<span class="abt-privacy-number">
-									Balance capped at {fmtMoney(
-										Math.round(d.amount * 100),
-									)}{#if d.period !== "monthly"}
-										a {periodUnit(d.period)}{/if}{#if d.hold}, keeping anything above it{/if}
+									{tr("Balance capped at {n1}", {
+										n1: fmtMoney(Math.round(d.amount * 100)),
+									})}{#if d.period !== "monthly"}
+										a {periodUnit(d.period)}{/if}{#if d.hold}{tr(
+											", keeping anything above it",
+										)}{/if}
 								</span>
 							{:else if d.type === "refill"}
-								Refill to the limit each period
+								{tr("Refill to the limit each period")}
 							{:else if d.type === "goal"}
 								<span class="abt-privacy-number">
-									Reach a balance of {fmtMoney(Math.round(d.amount * 100))}
+									{tr("Reach a balance of {n1}", { n1: fmtMoney(Math.round(d.amount * 100)) })}
 								</span>
 							{:else}
 								{JSON.stringify(d as unknown)}
@@ -204,7 +224,7 @@
 						</div>
 					{/if}
 					{#if d.priority != null && sharedPriority === undefined}
-						<span class="pop__prio" title="Priority">#{d.priority}</span>
+						<span class="pop__prio" title={tr("Priority")}>#{d.priority}</span>
 					{/if}
 				</div>
 			</li>
@@ -212,7 +232,7 @@
 	</ul>
 
 	{#if moves.length}
-		<div class="pop__section abt-label"><span>Moved this month</span></div>
+		<div class="pop__section abt-label"><span>{tr("Moved this month")}</span></div>
 		<ul class="pop__list">
 			{#each moves as move, i (i)}
 				{@const out = move.fromId === entry.id}
@@ -232,7 +252,7 @@
 	{#if onlySched}
 		<div class="pop__hint">
 			<kbd class="pop__kbd">F</kbd>
-			<span>Edit {onlySched.name || "schedule"}</span>
+			<span>{tr("Edit {n1}", { n1: onlySched.name || "schedule" })}</span>
 		</div>
 	{/if}
 </div>

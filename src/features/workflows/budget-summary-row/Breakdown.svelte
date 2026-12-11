@@ -9,6 +9,7 @@
 </script>
 
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { portal } from "@lib/dom/svelte";
 	import { fmtMoney } from "@lib/format/currency";
 
@@ -67,30 +68,32 @@
 	style:width="{WIDTH}px"
 >
 	<div class="bd__line abt-repel">
-		<span>Available funds</span><span class="abt-privacy-number">{fmtMoney(totals.available)}</span>
+		<span>{t("Available funds")}</span><span class="abt-privacy-number"
+			>{fmtMoney(totals.available)}</span
+		>
 	</div>
 	<!-- In the month cards' bar order, with its colours. -->
 	<div class="bd__line abt-repel">
-		<span class="abt-cluster abt-gap-3"><i class="bd__dot is-budgeted"></i>Budgeted</span><span
-			class="abt-privacy-number">−{fmtMoney(totals.budgeted)}</span
-		>
+		<span class="abt-cluster abt-gap-3"><i class="bd__dot is-budgeted"></i>{t("Budgeted")}</span
+		><span class="abt-privacy-number">−{fmtMoney(totals.budgeted)}</span>
 	</div>
 	{#if totals.overspent}
 		<div class="bd__line abt-repel is-bad">
 			<span class="abt-cluster abt-gap-3"
-				><i class="bd__dot is-overspent"></i>Overspent in {prevMonthName}</span
+				><i class="bd__dot is-overspent"></i>{t("Overspent in {prevMonthName}", {
+					prevMonthName,
+				})}</span
 			><span class="abt-privacy-number">−{fmtMoney(totals.overspent)}</span>
 		</div>
 	{/if}
 	{#if totals.nextMonth}
 		<div class="bd__line abt-repel">
-			<span class="abt-cluster abt-gap-3"><i class="bd__dot is-next"></i>For next month</span><span
-				class="abt-privacy-number">−{fmtMoney(totals.nextMonth)}</span
-			>
+			<span class="abt-cluster abt-gap-3"><i class="bd__dot is-next"></i>{t("For next month")}</span
+			><span class="abt-privacy-number">−{fmtMoney(totals.nextMonth)}</span>
 		</div>
 	{/if}
 	<div class="bd__line abt-repel is-total">
-		<span class="abt-cluster abt-gap-3"><i class="bd__dot is-left"></i>To Budget</span><span
+		<span class="abt-cluster abt-gap-3"><i class="bd__dot is-left"></i>{t("To Budget")}</span><span
 			class="abt-privacy-number">{fmtMoney(totals.toBudget)}</span
 		>
 	</div>

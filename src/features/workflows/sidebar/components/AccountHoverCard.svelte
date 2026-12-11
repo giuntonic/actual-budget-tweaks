@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { balanceColors, followBalanceColors } from "../lib/balance-colors.svelte";
 
 	followBalanceColors();
@@ -134,7 +135,7 @@
 		</div>
 
 		<div class="balance">
-			<span class="abt-label">Balance</span>
+			<span class="abt-label">{t("Balance")}</span>
 			<span
 				class="amount big abt-privacy-number"
 				class:neg={balanceColors.on && account.balance < 0}>{fmtMoney(account.balance)}</span
@@ -164,16 +165,16 @@
 			</div>
 		{/if}
 		<div class="line quiet">
-			<span>30 days</span>
+			<span>{t("30 days")}</span>
 			{#if d.hasActivity}
 				<span class="abt-privacy-number">{trendText(account.balance, d.deltaAbs)}</span>
 			{:else}
-				<span>No activity</span>
+				<span>{t("No activity")}</span>
 			{/if}
 		</div>
 		{#if reconciled !== undefined}
 			<div class="line quiet">
-				<span>Reconciled</span>
+				<span>{t("Reconciled")}</span>
 				<span>{reconciled ?? "Never"}</span>
 			</div>
 		{/if}
@@ -182,23 +183,26 @@
 			<div class="divider"></div>
 			{#if toReview > 0}
 				<div class="line">
-					<span>{toReview} new to review</span>
+					<span>{t("{toReview} new to review", { toReview })}</span>
 					<button type="button" class="review" onclick={onReviewNew}>
-						Review <ArrowRight size={12} strokeWidth={2} />
+						{t("Review")}
+						<ArrowRight size={12} strokeWidth={2} />
 					</button>
 				</div>
 			{/if}
 			{#if account.uncategorized > 0}
 				<div class="line">
-					<span>{account.uncategorized} uncategorized</span>
+					<span>{t("{uncategorized} uncategorized", { uncategorized: account.uncategorized })}</span
+					>
 					<button type="button" class="review" onclick={onReview}>
-						Review <ArrowRight size={12} strokeWidth={2} />
+						{t("Review")}
+						<ArrowRight size={12} strokeWidth={2} />
 					</button>
 				</div>
 			{/if}
 			{#if d.unclearedAmount !== 0}
 				<div class="line">
-					<span>Uncleared</span>
+					<span>{t("Uncleared")}</span>
 					<span class="amount abt-privacy-number"
 						>{fmtMoney(d.unclearedAmount, { sign: true })}</span
 					>
@@ -209,7 +213,7 @@
 		{#if overdue.length || ahead.length}
 			<div class="divider"></div>
 			{#if overdue.length}
-				<span class="abt-label group warn">Overdue</span>
+				<span class="abt-label group warn">{t("Overdue")}</span>
 				{#each overdue as u (u.id)}
 					<div class="sched">
 						<span class="date">{u.date}</span>
@@ -219,7 +223,7 @@
 				{/each}
 			{/if}
 			{#if ahead.length}
-				<span class="abt-label group">Upcoming</span>
+				<span class="abt-label group">{t("Upcoming")}</span>
 				{#each ahead as u (u.id)}
 					<div class="sched">
 						<span class="date">{u.date}</span>

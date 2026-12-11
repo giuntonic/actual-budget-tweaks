@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { balanceColors, followBalanceColors } from "../lib/balance-colors.svelte";
 
 	followBalanceColors();
@@ -662,10 +663,10 @@
 
 {#if open}
 	<div use:portal class="cp-backdrop" onclick={closePalette} aria-hidden="true"></div>
-	<div use:portal class="cp" role="dialog" aria-modal="true" aria-label="Command palette">
+	<div use:portal class="cp" role="dialog" aria-modal="true" aria-label={tr("Command palette")}>
 		<div class="cp-search">
 			{#if page !== "root"}
-				<button type="button" class="cp-back" aria-label="Back" onclick={goBackToRoot}>
+				<button type="button" class="cp-back" aria-label={tr("Back")} onclick={goBackToRoot}>
 					<ArrowLeft class="cp-search-icon" />
 				</button>
 			{:else}
@@ -681,7 +682,7 @@
 				oninput={() => (index = 0)}
 				onkeydown={onInputKeydown}
 			/>
-			<span class="cp-kbd">esc</span>
+			<span class="cp-kbd">{tr("esc")}</span>
 		</div>
 		{#key page}
 			<div class="cp-body" bind:this={listEl}>
@@ -772,16 +773,16 @@
 					{/each}
 				{/each}
 				{#if items.length === 0}
-					<p class="cp-empty">No results for "{query.trim()}"</p>
+					<p class="cp-empty">{tr('No results for "{n1}"', { n1: query.trim() })}</p>
 				{/if}
 			</div>
 		{/key}
 		<div class="cp-foot">
 			<span class="cp-foot-hint"
-				><span class="cp-kbd">↑</span><span class="cp-kbd">↓</span> navigate</span
+				><span class="cp-kbd">↑</span><span class="cp-kbd">↓</span> {tr("navigate")}</span
 			>
-			<span class="cp-foot-hint"><span class="cp-kbd">↵</span> select</span>
-			<span class="cp-foot-hint"><span class="cp-kbd">esc</span> close</span>
+			<span class="cp-foot-hint"><span class="cp-kbd">↵</span> {tr("select")}</span>
+			<span class="cp-foot-hint"><span class="cp-kbd">{tr("esc")}</span> {tr("close")}</span>
 		</div>
 	</div>
 {/if}

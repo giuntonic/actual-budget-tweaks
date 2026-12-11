@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { onMount } from "svelte";
 
@@ -123,7 +124,7 @@
 	</div>
 
 	<div class="conv__swap">
-		<button class="conv__swap-btn" onclick={swap} title="Swap">
+		<button class="conv__swap-btn" onclick={swap} title={t("Swap")}>
 			<Icon name="currencyConvert" size={14} strokeWidth={2} />
 		</button>
 	</div>
@@ -153,7 +154,7 @@
 			{#if rates[toCurrency]}
 				<span>1 {fromCurrency} = {rates[toCurrency].toFixed(4)} {toCurrency}</span>
 			{/if}
-			<span class="conv__time">Updated {lastUpdated}</span>
+			<span class="conv__time">{t("Updated {lastUpdated}", { lastUpdated })}</span>
 		</div>
 	{/if}
 </div>

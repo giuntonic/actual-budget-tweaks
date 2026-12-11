@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { setAbtEnabled } from "@lib/abt-enabled";
 
 	const logoUrl = browser.runtime.getURL("/icon.svg");
@@ -14,11 +15,12 @@
 <div class="off">
 	<div class="title">
 		<img src={logoUrl} alt="" />
-		<h2>Actual Budget Tweaks is off</h2>
+		<h2>{t("Actual Budget Tweaks is off")}</h2>
 	</div>
 	<p>
-		Actual runs as it would without the extension. Your settings, themes and sidebar layout are kept
-		for when you turn it back on.
+		{t(
+			"Actual runs as it would without the extension. Your settings, themes and sidebar layout are kept for when you turn it back on.",
+		)}
 	</p>
 	<button type="button" class="abt-btn abt-tone-accent" disabled={turningOn} onclick={turnOn}>
 		{turningOn ? "Turning on…" : "Turn on ABT"}

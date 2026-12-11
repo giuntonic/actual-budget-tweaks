@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { onOutsideClick } from "@lib/dom/popover";
 	import { SIDEBAR_ATTR } from "@features/core/side-panel/api";
 	import { scrollParent } from "@lib/dom/dom";
@@ -327,25 +328,25 @@
 		style:top="{pos.top}px"
 		style:right="{pos.right}px"
 		role="dialog"
-		aria-label="Overview cards"
+		aria-label={tr("Overview cards")}
 		transition:pop
 	>
 		<div class="head">
-			<span class="title">Overview cards</span>
-			<span class="hint">Drag to reorder, switch to hide</span>
+			<span class="title">{tr("Overview cards")}</span>
+			<span class="hint">{tr("Drag to reorder, switch to hide")}</span>
 		</div>
 
 		<div
 			class="row fixed"
 			role="group"
-			aria-label="Automations bar"
+			aria-label={tr("Automations bar")}
 			data-row={TEMPLATES_BAR}
 			onpointerenter={spotlight(TEMPLATES_BAR)}
 			onpointerleave={spotlight(null)}
 		>
 			<span class="tile" data-off={!barShown || undefined}><ListChecks size={14} /></span>
 			<label class="toggle">
-				<span class="name">Automations bar</span>
+				<span class="name">{tr("Automations bar")}</span>
 				<Switch checked={barShown} onCheckedChange={(on) => setShown(TEMPLATES_BAR, on)} />
 			</label>
 		</div>
@@ -373,7 +374,7 @@
 						type="button"
 						class="handle"
 						data-handle={id}
-						aria-label="Move {cardLabel(id)}"
+						aria-label={tr("Move {n1}", { n1: cardLabel(id) })}
 						onpointerdown={(e) => onHandleDown(e, id)}
 						onkeydown={(e) => onHandleKey(e, id)}
 						onblur={() => (keyMoving = null)}
@@ -394,7 +395,7 @@
 				<button
 					type="button"
 					class="abt-btn abt-btn--sm abt-btn--ghost"
-					onclick={() => save(defaultLayout())}>Reset to default</button
+					onclick={() => save(defaultLayout())}>{tr("Reset to default")}</button
 				>
 			</div>
 		{/if}

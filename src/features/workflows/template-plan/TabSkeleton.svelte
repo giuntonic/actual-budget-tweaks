@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Section from "@lib/components/panel/Section.svelte";
 
 	const { tab }: { tab: "overview" | "priority" | "breakdown" } = $props();
@@ -15,16 +16,16 @@
 <!-- Laid out like the tab it stands in for, so the content arrives without a jump. -->
 <div class="sk" role="status" aria-busy="true" aria-label={label}>
 	{#if tab === "overview"}
-		<Section title="This month" collapsible={false}>
+		<Section title={t("This month")} collapsible={false}>
 			{@render rows(4)}
 		</Section>
-		<Section title="Months ahead" collapsible={false}>
+		<Section title={t("Months ahead")} collapsible={false}>
 			{@render rows(4)}
 		</Section>
-		<Section title="Over / under budget" collapsible={false}>
+		<Section title={t("Over / under budget")} collapsible={false}>
 			<span class="abt-skeleton" style:width="100%" style:height="96px"></span>
 		</Section>
-		<Section title="Coming up" collapsible={false}>
+		<Section title={t("Coming up")} collapsible={false}>
 			{@render rows(3)}
 		</Section>
 	{:else}

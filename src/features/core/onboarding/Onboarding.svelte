@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import type { Setting } from "@features/types";
 	import { applySettingChange, reapplySetting } from "@features/runtime";
 	import { themeSelector } from "@features/theme/theme";
@@ -230,14 +231,16 @@
 	style:top="{pos.top}px"
 	style:left="{pos.left}px"
 	role="dialog"
-	aria-label="Welcome to Actual Budget Tweaks"
+	aria-label={tr("Welcome to Actual Budget Tweaks")}
 >
 	<div class="head">
 		<img class="head__logo" src={logoUrl} alt="" />
 		<div class="head__text">
-			<span class="head__title">Welcome to ABT</span>
+			<span class="head__title">{tr("Welcome to ABT")}</span>
 			<span class="head__step">
-				{#if step < LAST}Step {step + 1} of {LAST}{:else}All done{/if}
+				{#if step < LAST}{tr("Step {n1} of {LAST}", { n1: step + 1, LAST })}{:else}{tr(
+						"All done",
+					)}{/if}
 			</span>
 		</div>
 		<div class="dots" aria-hidden="true">
@@ -248,7 +251,7 @@
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
-			aria-label="Close"
+			aria-label={tr("Close")}
 			onclick={onClose}
 		>
 			<X size={14} />
@@ -285,7 +288,8 @@
 						{/each}
 					</div>
 					<button type="button" class="more" onclick={openThemeGallery}>
-						Browse all themes <ArrowRight size={13} />
+						{tr("Browse all themes")}
+						<ArrowRight size={13} />
 					</button>
 				{:else if step === 1}
 					<div class="frames">
@@ -327,11 +331,11 @@
 						{/each}
 					</div>
 					{#if values[LIVE_SIDEBAR] === false && values[INSET] !== "off"}
-						<p class="note">The layout you picked needs the live sidebar.</p>
+						<p class="note">{tr("The layout you picked needs the live sidebar.")}</p>
 					{/if}
 					{#if values[LIVE_SIDEBAR] === true}
 						<div class="layout">
-							<span class="abt-label">Layout</span>
+							<span class="abt-label">{tr("Layout")}</span>
 							<LayoutPicker ctx={{ key: LAYOUT_KEY, defaultValue: "split" }} />
 						</div>
 					{/if}
@@ -345,7 +349,7 @@
 					</div>
 				{:else}
 					{#if turnedOn.length}
-						<p class="step__text">Where to find what you turned on:</p>
+						<p class="step__text">{tr("Where to find what you turned on:")}</p>
 						<ul class="where">
 							{#each turnedOn as t (t.key)}
 								{@const icon = iconOf(t.key)}
@@ -361,10 +365,13 @@
 							{/each}
 						</ul>
 					{:else}
-						<p class="step__text">Actual works as before, with the look and sidebar you picked.</p>
+						<p class="step__text">
+							{tr("Actual works as before, with the look and sidebar you picked.")}
+						</p>
 					{/if}
 					<button type="button" class="more" onclick={openSettings}>
-						Everything else is in Tweaks settings <ArrowRight size={13} />
+						{tr("Everything else is in Tweaks settings")}
+						<ArrowRight size={13} />
 					</button>
 				{/if}
 			</div>
@@ -374,12 +381,14 @@
 	<div class="foot">
 		{#if step < LAST}
 			<button type="button" class="abt-btn abt-btn--ghost abt-btn--sm" onclick={onClose}
-				>Skip</button
+				>{tr("Skip")}</button
 			>
 		{/if}
 		<span class="foot__space"></span>
 		{#if step > 0}
-			<button type="button" class="abt-btn abt-btn--sm" onclick={() => go(step - 1)}>Back</button>
+			<button type="button" class="abt-btn abt-btn--sm" onclick={() => go(step - 1)}
+				>{tr("Back")}</button
+			>
 		{/if}
 		{#if step < LAST}
 			<button
@@ -387,11 +396,11 @@
 				class="abt-btn abt-btn--sm abt-tone-accent"
 				onclick={() => go(step + 1)}
 			>
-				Next
+				{tr("Next")}
 			</button>
 		{:else}
 			<button type="button" class="abt-btn abt-btn--sm abt-tone-accent" onclick={onClose}
-				>Done</button
+				>{tr("Done")}</button
 			>
 		{/if}
 	</div>

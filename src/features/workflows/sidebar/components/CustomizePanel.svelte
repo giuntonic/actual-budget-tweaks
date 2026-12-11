@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { accountIconPicker } from "@features/appearance/account-icon-picker";
 	import { sidebarClosedAccounts } from "@features/appearance/sidebar-closed-accounts";
 	import { sidebarDensity } from "@features/appearance/sidebar-density";
@@ -275,7 +276,7 @@
 		style:top="{box.top}px"
 		style:max-height="{box.maxHeight}px"
 		role="dialog"
-		aria-label="Customize sidebar"
+		aria-label={tr("Customize sidebar")}
 		transition:pop
 	>
 		<div
@@ -286,12 +287,12 @@
 			{#if customizeState.pane === "main"}
 				<div class="pane" use:measure use:focusFirst in:fly={slide(-dir)} out:leave={dir}>
 					<div class="head">
-						<span class="title">Customize sidebar</span>
+						<span class="title">{tr("Customize sidebar")}</span>
 					</div>
 
 					<div class="choice">
-						<span class="choice__label">Layout</span>
-						<div class="abt-seg abt-seg--sm" role="group" aria-label="Layout">
+						<span class="choice__label">{tr("Layout")}</span>
+						<div class="abt-seg abt-seg--sm" role="group" aria-label={tr("Layout")}>
 							{#each LAYOUTS as opt (opt.value)}
 								<button
 									type="button"
@@ -302,8 +303,8 @@
 						</div>
 					</div>
 					<div class="choice">
-						<span class="choice__label">Density</span>
-						<div class="abt-seg abt-seg--sm" role="group" aria-label="Density">
+						<span class="choice__label">{tr("Density")}</span>
+						<div class="abt-seg abt-seg--sm" role="group" aria-label={tr("Density")}>
 							{#each sidebarDensity.options as opt (opt.value)}
 								<button
 									type="button"
@@ -315,26 +316,26 @@
 					</div>
 
 					<div class="divider"></div>
-					<span class="abt-label heading">Show</span>
+					<span class="abt-label heading">{tr("Show")}</span>
 					{@render toggles(SHOW)}
 					<button type="button" class="row link" onclick={() => go("add-shortcut")}>
 						<span class="tile"><Plus size={14} /></span>
-						<span class="name">Add a shortcut</span>
+						<span class="name">{tr("Add a shortcut")}</span>
 						<ChevronLeft size={14} class="chev" />
 					</button>
 
 					<div class="divider"></div>
-					<span class="abt-label heading">Accounts</span>
+					<span class="abt-label heading">{tr("Accounts")}</span>
 					{@render toggles(ACCOUNTS)}
 					<button type="button" class="row link" onclick={() => go("groups")}>
 						<span class="tile"><FolderTree size={14} /></span>
-						<span class="name">Account groups</span>
+						<span class="name">{tr("Account groups")}</span>
 						<ChevronLeft size={14} class="chev" />
 					</button>
 
 					<div class="foot">
 						<button type="button" class="abt-btn abt-btn--sm" onclick={finishCustomizing}
-							>Done</button
+							>{tr("Done")}</button
 						>
 					</div>
 				</div>
@@ -342,7 +343,7 @@
 				<div class="pane" use:measure use:focusFirst in:fly={slide(dir)} out:leave={-dir}>
 					<button type="button" class="back" onclick={() => go("main")}>
 						<ChevronLeft size={16} />
-						<span class="back__title">Account groups</span>
+						<span class="back__title">{tr("Account groups")}</span>
 					</button>
 					<GroupsEditor {budgetId} />
 				</div>

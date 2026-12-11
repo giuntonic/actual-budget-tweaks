@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import FilterPopover from "@features/workflows/filters/FilterPopover.svelte";
 	import FilterToggle from "@features/workflows/filters/FilterToggle.svelte";
 	import type { FilterAccount } from "@features/workflows/filters/filter-trees";
@@ -34,31 +35,31 @@
 >
 	{#snippet toggles()}
 		<FilterToggle
-			label="Scheduled bills"
+			label={t("Scheduled bills")}
 			checked={filters.showScheduled}
 			onCheckedChange={(showScheduled) => onChange({ showScheduled })}
 		/>
 		<FilterToggle
-			label="Off-budget accounts"
+			label={t("Off-budget accounts")}
 			checked={!filters.hideOffBudget}
 			onCheckedChange={(checked) => onChange({ hideOffBudget: !checked })}
 		/>
 		<FilterToggle
-			label="Daily balance"
-			title="Closing balance each day"
-			hint="Across the accounts shown"
+			label={t("Daily balance")}
+			title={t("Closing balance each day")}
+			hint={t("Across the accounts shown")}
 			checked={filters.showBalance}
 			onCheckedChange={(showBalance) => onChange({ showBalance })}
 		/>
 		<FilterToggle
-			label="Spending heat"
-			title="Shades busier days"
+			label={t("Spending heat")}
+			title={t("Shades busier days")}
 			checked={filters.showHeat}
 			onCheckedChange={(showHeat) => onChange({ showHeat })}
 		/>
 		<FilterToggle
-			label="Category bars"
-			title="Each day's spending split by category"
+			label={t("Category bars")}
+			title={t("Each day's spending split by category")}
 			checked={filters.showCategoryBars}
 			onCheckedChange={(showCategoryBars) => onChange({ showCategoryBars })}
 		/>

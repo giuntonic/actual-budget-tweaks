@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { Plus } from "@lucide/svelte";
 	import {
 		customizeSidebar,
@@ -89,7 +90,7 @@
 					class:is-empty={shortcuts.length === 0}
 					class:is-on={editing && customizeState.pane === "add-shortcut"}
 					onclick={() => customizeSidebar({ pane: "add-shortcut" })}
-					aria-label="Add a shortcut"
+					aria-label={t("Add a shortcut")}
 				>
 					<Plus size={14} />
 				</button>

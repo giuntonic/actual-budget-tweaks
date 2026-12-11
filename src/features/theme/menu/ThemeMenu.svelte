@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { themes } from "@lib/design";
 	import { onOutsideClick, positionPopover } from "@lib/dom/popover";
 	import { portal } from "@lib/dom/svelte";
@@ -105,8 +106,8 @@
 	type="button"
 	class="trigger"
 	class:open
-	title="Theme"
-	aria-label="Theme"
+	title={tr("Theme")}
+	aria-label={tr("Theme")}
 	aria-haspopup="menu"
 	aria-expanded={open}
 	bind:this={button}
@@ -116,7 +117,7 @@
 </button>
 
 {#if open}
-	<div class="tm abt-popover" role="menu" aria-label="Theme" use:portal bind:this={menu}>
+	<div class="tm abt-popover" role="menu" aria-label={tr("Theme")} use:portal bind:this={menu}>
 		<div class="tm__current">
 			<span class="tm__thumb"><ThemeThumb {thumb} /></span>
 			<span class="tm__text">
@@ -127,12 +128,12 @@
 		<div class="tm__divider"></div>
 		<button type="button" role="menuitem" class="tm__row" onclick={() => run(openThemeGallery)}>
 			<span class="tm__tile"><LayoutGrid size={15} /></span>
-			<span class="tm__label">Change theme</span>
+			<span class="tm__label">{tr("Change theme")}</span>
 		</button>
 		<button type="button" role="menuitem" class="tm__row" onclick={() => run(openStylePanel)}>
 			<span class="tm__tile"><Shapes size={15} /></span>
 			<span class="tm__label"
-				>Style<span class="tm__sub">Corners, background, glow and grain</span></span
+				>{tr("Style")}<span class="tm__sub">{tr("Corners, background, glow and grain")}</span></span
 			>
 		</button>
 		<button type="button" role="menuitem" class="tm__row" onclick={() => run(customize)}>

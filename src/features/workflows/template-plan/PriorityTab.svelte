@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import Badge from "@lib/components/panel/Badge.svelte";
 	import Callout from "@lib/components/panel/Callout.svelte";
 	import Row from "@lib/components/panel/Row.svelte";
@@ -59,7 +60,7 @@
 {:else if !data.ok}
 	<div class="abt-tab-empty">{data.reason || "Unavailable"}</div>
 {:else}
-	<Section title="Plan summary">
+	<Section title={tr("Plan summary")}>
 		<Row name="Automation demand" value={fmtMoney(data.totalRequestedCents ?? 0)} />
 		<Row
 			name="Will allocate"
@@ -78,10 +79,13 @@
 		/>
 
 		{#if !data.tiers || data.tiers.length === 0}
-			<Callout tone="positive">No categories have an automation.</Callout>
+			<Callout tone="positive">{tr("No categories have an automation.")}</Callout>
 		{:else if data.watermark == null}
 			<Callout tone="positive">
-				All {data.tiers.length} tier{data.tiers.length === 1 ? "" : "s"} funded by the overwrite plan.
+				{tr("All {length} tier{n1} funded by the overwrite plan.", {
+					length: data.tiers.length,
+					n1: data.tiers.length === 1 ? "" : "s",
+				})}
 			</Callout>
 		{:else}
 			{@const watermarkTier = data.tiers.find((t) => t.priority === data.watermark)}
@@ -91,11 +95,17 @@
 					: ""}
 			{#if watermarkTier?.status === "partial"}
 				<Callout tone="warning">
-					{fundedThrough}{priorityLabel(data.watermark)} partially allocated.
+					{tr("{fundedThrough}{n1} partially allocated.", {
+						fundedThrough,
+						n1: priorityLabel(data.watermark),
+					})}
 				</Callout>
 			{:else}
 				<Callout tone="negative">
-					{fundedThrough}{priorityLabel(data.watermark)}+ unfunded.
+					{tr("{fundedThrough}{n1}+ unfunded.", {
+						fundedThrough,
+						n1: priorityLabel(data.watermark),
+					})}
 				</Callout>
 			{/if}
 		{/if}
@@ -103,15 +113,15 @@
 		<Callout>
 			{#if data.usedDryRun}
 				{#if (data.fallbackCount ?? 0) > 0}
-					Assumes month-wide overwrite; {data.fallbackCount} categor{data.fallbackCount === 1
-						? "y uses"
-						: "ies use"}
-					goal-cell estimates.
+					{tr("Assumes month-wide overwrite; {fallbackCount} categor{n1} goal-cell estimates.", {
+						fallbackCount: data.fallbackCount,
+						n1: data.fallbackCount === 1 ? "y uses" : "ies use",
+					})}
 				{:else}
-					Assumes month-wide overwrite with budget template.
+					{tr("Assumes month-wide overwrite with budget template.")}
 				{/if}
 			{:else}
-				Estimate uses goal cells because dry-run data was unavailable.
+				{tr("Estimate uses goal cells because dry-run data was unavailable.")}
 			{/if}
 		</Callout>
 	</Section>

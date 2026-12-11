@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { scaleBand, scaleLinear } from "d3";
 	import { fmtMoney } from "@lib/format/currency";
 	import { isRunning, trendGap } from "./overview";
@@ -166,7 +167,7 @@
 						font-family="inherit"
 						style="font-variant-numeric:tabular-nums"
 						fill="rgba(255,255,255,0.55)"
-						>{fmtMoney(point.spent)} of {fmtMoney(point.budgeted)}</text
+						>{tr("{n1} of {n2}", { n1: fmtMoney(point.spent), n2: fmtMoney(point.budgeted) })}</text
 					>
 				</g>
 			{/if}

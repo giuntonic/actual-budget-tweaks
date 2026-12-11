@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { fmtMoney } from "@lib/format/currency";
 	import { sankey, sankeyJustify, sankeyLinkHorizontal } from "d3-sankey";
 	import { type SankeyLink, type SankeyNode, SUMMARY_NODES } from "./data";
@@ -119,9 +120,15 @@
 <!-- ib-chart: the transaction list leaves clicks here to the chart. -->
 <div class="chart ib-chart" bind:this={root} bind:clientWidth={width} bind:clientHeight={height}>
 	{#if !links.length}
-		<p class="chart__empty">No data for this period</p>
+		<p class="chart__empty">{t("No data for this period")}</p>
 	{:else if graph}
-		<svg {width} {height} viewBox="0 0 {width} {height}" role="img" aria-label="Income breakdown">
+		<svg
+			{width}
+			{height}
+			viewBox="0 0 {width} {height}"
+			role="img"
+			aria-label={t("Income breakdown")}
+		>
 			<g class="chart__links" fill="none">
 				{#each graph.links as link, i (i)}
 					{@const end = endOf(link)}
@@ -134,7 +141,7 @@
 							(link.source.id === hoveredId || link.target.id === hoveredId)}
 						role="button"
 						tabindex="-1"
-						aria-label="{link.source.name} to {link.target.name}"
+						aria-label={t("{name} to {name1}", { name: link.source.name, name1: link.target.name })}
 						aria-disabled={!pickable(end)}
 						onmouseenter={(e) =>
 							show(e, `${link.source.name} → ${link.target.name}`, link.value, end, true)}
@@ -193,7 +200,7 @@
 				<span>{tip.title}</span>
 				<strong class="abt-privacy-number abt-num">{tip.amount}</strong>
 				{#if tip.hint}
-					<span class="chart__hint">Click to see transactions</span>
+					<span class="chart__hint">{t("Click to see transactions")}</span>
 				{/if}
 			</div>
 		{/if}

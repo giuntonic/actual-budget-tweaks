@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { ChevronRight } from "@lucide/svelte";
 	import { cubicOut } from "svelte/easing";
 	import { fade, fly } from "svelte/transition";
@@ -56,7 +57,7 @@
 <button
 	type="button"
 	class="backdrop"
-	aria-label="Close"
+	aria-label={t("Close")}
 	tabindex="-1"
 	onclick={onclose}
 	transition:fade={{ duration: reducedMotion ? 0 : 150 }}
@@ -67,14 +68,14 @@
 	class:is-dragging={dragY > 0}
 	role="dialog"
 	aria-modal="true"
-	aria-label="More pages"
+	aria-label={t("More pages")}
 	style:transform={dragY ? `translateY(${dragY}px)` : undefined}
 	transition:fly={{ y: 320, duration: reducedMotion ? 0 : 240, easing: cubicOut }}
 >
 	<button
 		type="button"
 		class="sheet__grab"
-		aria-label="Close"
+		aria-label={t("Close")}
 		onclick={onclose}
 		onpointerdown={onPointerDown}
 		onpointermove={onPointerMove}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { GripVertical, Info, Plus, X } from "@lucide/svelte";
 	import { onMount, tick } from "svelte";
 	import { onListChange, query } from "@lib/actual/actual-api";
@@ -173,8 +174,8 @@
 		<div class="import" role="note">
 			<Info size={16} strokeWidth={1.75} />
 			<div class="import-text">
-				<strong>Keep these groups in your budget</strong>
-				<p>Actual can now store account groups, so Actual and other tools see them too.</p>
+				<strong>{t("Keep these groups in your budget")}</strong>
+				<p>{t("Actual can now store account groups, so Actual and other tools see them too.")}</p>
 			</div>
 			<button
 				type="button"
@@ -192,7 +193,7 @@
 		<section class="section">
 			<h4 class="abt-label">{section.label}</h4>
 			{#if list.length === 0}
-				<p class="empty">No groups yet.</p>
+				<p class="empty">{t("No groups yet.")}</p>
 			{/if}
 			{#each list as group (group.id)}
 				{@const count = accountCount(group.id, section.kind)}
@@ -210,9 +211,9 @@
 						class="handle abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 						draggable="true"
 						data-handle={group.id}
-						title="Reorder"
+						title={t("Reorder")}
 						data-abt-tip-hint="Drag, or use the arrow keys"
-						aria-label="Move {group.label}"
+						aria-label={t("Move {label}", { label: group.label })}
 						disabled={list.length < 2}
 						ondragstart={(e) => onDragStart(e, section.kind, group.id)}
 						ondragend={endDrag}
@@ -230,7 +231,7 @@
 						data-1p-ignore
 						data-lpignore="true"
 						data-bwignore
-						aria-label="Group name"
+						aria-label={t("Group name")}
 						onchange={(e) => rename(group.id, e.currentTarget.value)}
 						onkeydown={(e) => e.key === "Enter" && e.currentTarget.blur()}
 					/>
@@ -238,9 +239,9 @@
 					<button
 						type="button"
 						class="remove abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
-						title="Delete group"
+						title={t("Delete group")}
 						data-abt-tip-hint="Its accounts move back to {section.label}"
-						aria-label="Delete {group.label}"
+						aria-label={t("Delete {label}", { label: group.label })}
 						onclick={() => remove(group.id)}
 					>
 						<X size={14} strokeWidth={1.75} />
@@ -252,7 +253,8 @@
 				class="add abt-btn abt-btn--sm abt-btn--ghost"
 				onclick={() => add(section.kind)}
 			>
-				<Plus size={14} strokeWidth={1.75} /> Add group
+				<Plus size={14} strokeWidth={1.75} />
+				{t("Add group")}
 			</button>
 		</section>
 	{/each}

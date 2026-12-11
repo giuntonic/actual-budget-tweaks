@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { isOverlayOpen, leaveOverlay } from "@features/core/overlay-page";
 	import { graphView, openGraphView } from "@features/workflows/graph-view";
 	import { openCalendar, spendingCalendar } from "@features/workflows/spending-calendar";
@@ -86,7 +87,7 @@
 			onclick={openSpendingCalendar}
 		>
 			<span class="nav-icon"><CalendarDays strokeWidth={1.5} /></span>
-			<span class="nav-label">Calendar</span>
+			<span class="nav-label">{t("Calendar")}</span>
 		</button>
 	{/if}
 
@@ -98,7 +99,7 @@
 			onclick={openGraphView}
 		>
 			<span class="nav-icon"><Network strokeWidth={1.5} /></span>
-			<span class="nav-label">Graph</span>
+			<span class="nav-label">{t("Graph")}</span>
 		</button>
 	{/if}
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { filterState, type CategoryFilter } from "./state.svelte";
 
 	const { onpick }: { onpick: (filter: CategoryFilter) => void } = $props();
@@ -22,7 +23,7 @@
 	]);
 </script>
 
-<div class="abt-seg" role="group" aria-label="Filter categories">
+<div class="abt-seg" role="group" aria-label={t("Filter categories")}>
 	{#each options as o (o.key)}
 		<button
 			type="button"

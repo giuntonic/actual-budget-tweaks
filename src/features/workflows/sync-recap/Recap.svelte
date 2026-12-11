@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import CategoryPicker from "@lib/components/CategoryPicker.svelte";
 	import Row from "@lib/components/panel/Row.svelte";
 	import Section from "@lib/components/panel/Section.svelte";
@@ -182,15 +183,15 @@
 <div class="shell">
 	<div class="recap">
 		{#if !loaded}
-			<p class="empty">Loading…</p>
+			<p class="empty">{tr("Loading…")}</p>
 		{:else if !all.length}
 			<div class="caught-up">
 				<span class="caught-up__mark"><CheckCheck size={22} strokeWidth={1.85} /></span>
-				<strong>All caught up</strong>
-				<span>New transactions from a bank sync or import show up here to review.</span>
+				<strong>{tr("All caught up")}</strong>
+				<span>{tr("New transactions from a bank sync or import show up here to review.")}</span>
 			</div>
 			{#if linked.length}
-				<Section title="Last synced" collapsible={false}>
+				<Section title={tr("Last synced")} collapsible={false}>
 					{#each linked as a (a.id)}
 						<Row name={a.name} value={ago(a.at)} tone="muted" sensitive />
 					{/each}
@@ -198,13 +199,13 @@
 			{/if}
 		{:else}
 			{#if accounts.length > 1}
-				<div class="accounts abt-cluster abt-gap-2" role="group" aria-label="Account">
+				<div class="accounts abt-cluster abt-gap-2" role="group" aria-label={tr("Account")}>
 					<button
 						type="button"
 						class="abt-btn abt-btn--sm abt-btn--pill"
 						aria-pressed={!only}
 						onclick={() => (only = null)}
-						>All <span class="chip-count">{loadedAll.length}</span></button
+						>{tr("All")} <span class="chip-count">{loadedAll.length}</span></button
 					>
 					{#each accounts as a (a.id)}
 						<button
@@ -223,7 +224,7 @@
 					{/each}
 				</div>
 			{/if}
-			<Section title="Summary" collapsible={false}>
+			<Section title={tr("Summary")} collapsible={false}>
 				<Row name="To review" value={String(all.length)} />
 				<Row name="Money in" value={fmtMoney(moneyIn)} tone={moneyIn > 0 ? "positive" : "muted"} />
 				<Row
@@ -245,7 +246,7 @@
 						onclick={(e) => {
 							e.stopPropagation();
 							void review(only ? batch.rows.map((t) => t.id) : batch.pending);
-						}}>Mark reviewed</button
+						}}>{tr("Mark reviewed")}</button
 					>
 				{/snippet}
 				<Section
@@ -271,7 +272,7 @@
 									<CategoryPicker
 										{groups}
 										value={tx.category}
-										label="Category for {tx.payee}"
+										label={tr("Category for {payee}", { payee: tx.payee })}
 										clearLabel="Uncategorized"
 										attention={!tx.category}
 										disabled={saving[tx.id]}
@@ -279,7 +280,7 @@
 									/>
 								{/if}
 								{#if errors[tx.id]}
-									<div class="error">Couldn't save. Try again.</div>
+									<div class="error">{tr("Couldn't save. Try again.")}</div>
 								{/if}
 							</li>
 						{/each}
@@ -309,7 +310,7 @@
 			type="button"
 			class="abt-btn"
 			class:grow={!all.length && !linked.length}
-			onclick={onDone}>Close</button
+			onclick={onDone}>{tr("Close")}</button
 		>
 	</div>
 </div>

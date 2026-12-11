@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import Badge from "@lib/components/panel/Badge.svelte";
 	import Section from "@lib/components/panel/Section.svelte";
 	import Switch from "@lib/components/Switch.svelte";
@@ -214,14 +215,14 @@
 
 <div class="studio">
 	<div class="start">
-		<input class="abt-input name" bind:value={studio.recipe.name} aria-label="Theme name" />
+		<input class="abt-input name" bind:value={studio.recipe.name} aria-label={tr("Theme name")} />
 
 		<div class="presets">
 			{#each presets as p (p.recipe.name)}
 				<button
 					type="button"
 					class="preset"
-					title="Start from {p.recipe.name}"
+					title={tr("Start from {name}", { name: p.recipe.name })}
 					onclick={() => load(p.recipe)}
 				>
 					<MiniTheme g={p.g} />
@@ -232,8 +233,9 @@
 	</div>
 
 	<div class="shuffle-row">
-		<button type="button" class="abt-btn shuffle" title="Shuffle (Space)" onclick={shuffle}>
-			<Shuffle size={14} strokeWidth={2} /> Shuffle
+		<button type="button" class="abt-btn shuffle" title={tr("Shuffle (Space)")} onclick={shuffle}>
+			<Shuffle size={14} strokeWidth={2} />
+			{tr("Shuffle")}
 		</button>
 		{#each recent as item, i (i)}
 			<button
@@ -241,20 +243,20 @@
 				class="recent-dot"
 				style:--dot-page={item.g.colors.crust}
 				style:--dot-accent={item.g.colors.mauve}
-				title="Back to {item.recipe.name}"
-				aria-label="Back to {item.recipe.name}"
+				title={tr("Back to {name}", { name: item.recipe.name })}
+				aria-label={tr("Back to {name}", { name: item.recipe.name })}
 				onclick={() => load(item.recipe)}
 			></button>
 		{/each}
 	</div>
-	<div class="traits" role="group" aria-label="Locked when shuffling">
+	<div class="traits" role="group" aria-label={tr("Locked when shuffling")}>
 		{#each TRAITS as t (t.trait)}
 			<span class="chip" class:locked={studio.locks[t.trait]}>
 				<button
 					type="button"
 					class="reroll"
-					title="Shuffle only {t.label.toLowerCase()}"
-					aria-label="Shuffle only {t.label.toLowerCase()}"
+					title={tr("Shuffle only {n1}", { n1: t.label.toLowerCase() })}
+					aria-label={tr("Shuffle only {n1}", { n1: t.label.toLowerCase() })}
 					onclick={() => reroll(t.trait)}
 				>
 					<span class="trait-swatch" style:background={swatch(t.trait)}></span>
@@ -283,43 +285,45 @@
 	</div>
 
 	<div class="sections">
-		<Section card={false} muted title="Color" collapsible={false} privateTrailing={false}>
+		<Section card={false} muted title={tr("Color")} collapsible={false} privateTrailing={false}>
 			{#snippet trailing()}<HexField
 					hex={g.colors.mauve}
-					label="Accent hex"
-					hint="Type a hex code to set the accent exactly"
+					label={tr("Accent hex")}
+					hint={tr("Type a hex code to set the accent exactly")}
 					onCommit={(hex) => setAccentHex(studio.recipe, hex)}
 				/>{/snippet}
 			<div class="stack">
-				<div class="abt-seg stretch" role="group" aria-label="Mode">
+				<div class="abt-seg stretch" role="group" aria-label={tr("Mode")}>
 					<button
 						type="button"
 						aria-pressed={r.mode === "light"}
 						onclick={() => (studio.recipe.mode = "light")}
 					>
-						<Sun size={14} strokeWidth={2} /> Light
+						<Sun size={14} strokeWidth={2} />
+						{tr("Light")}
 					</button>
 					<button
 						type="button"
 						aria-pressed={r.mode === "dark"}
 						onclick={() => (studio.recipe.mode = "dark")}
 					>
-						<Moon size={14} strokeWidth={2} /> Dark
+						<Moon size={14} strokeWidth={2} />
+						{tr("Dark")}
 					</button>
 				</div>
 				<div class="abt-repel">
-					<span class="field-label">Background</span>
+					<span class="field-label">{tr("Background")}</span>
 					<HexField
 						hex={g.colors.crust}
-						label="Background hex"
-						hint="Type a hex code to set the background"
+						label={tr("Background hex")}
+						hint={tr("Type a hex code to set the background")}
 						onCommit={(hex) => setBackgroundHex(studio.recipe, hex)}
 					/>
 				</div>
 				<ColorWheel {g} />
 				<div class="field-row">
-					<span class="field-label">Sidebar</span>
-					<div class="abt-seg abt-seg--sm stretch" role="group" aria-label="Sidebar">
+					<span class="field-label">{tr("Sidebar")}</span>
+					<div class="abt-seg abt-seg--sm stretch" role="group" aria-label={tr("Sidebar")}>
 						{#each SIDEBARS as [value, label] (value)}
 							<button
 								type="button"
@@ -332,10 +336,10 @@
 			</div>
 		</Section>
 
-		<Section card={false} muted title="Glow" collapsible={false} privateTrailing={false}>
+		<Section card={false} muted title={tr("Glow")} collapsible={false} privateTrailing={false}>
 			{#snippet trailing()}
 				<!-- A label, so a click anywhere on the switch reaches its checkbox. -->
-				<label class="switch" aria-label="Glow">
+				<label class="switch" aria-label={tr("Glow")}>
 					<Switch
 						checked={r.glow.on}
 						onCheckedChange={(on) => {
@@ -358,7 +362,7 @@
 			</div>
 		</Section>
 
-		<Section card={false} muted title="Grain" collapsible={false}>
+		<Section card={false} muted title={tr("Grain")} collapsible={false}>
 			<div class="stack">
 				<GrainControl {g} />
 			</div>
@@ -368,7 +372,7 @@
 				card={false}
 				muted
 				caps={false}
-				title="Contrast"
+				title={tr("Contrast")}
 				open={false}
 				privateTrailing={false}
 			>
@@ -379,35 +383,39 @@
 				{/snippet}
 				<div class="stack">
 					<div class="contrast">
-						<span class="aa soft" style:color={g.colors.subtext0} title="Soft">Aa</span>
+						<span class="aa soft" style:color={g.colors.subtext0} title={tr("Soft")}
+							>{tr("Aa")}</span
+						>
 						<input
 							type="range"
 							min="0"
 							max="100"
 							value={Math.round(r.contrast * 100)}
-							aria-label="Contrast"
+							aria-label={tr("Contrast")}
 							oninput={(e) => (studio.recipe.contrast = Number(e.currentTarget.value) / 100)}
 						/>
-						<span class="aa crisp" title="Crisp">Aa</span>
+						<span class="aa crisp" title={tr("Crisp")}>{tr("Aa")}</span>
 					</div>
 					<div class="contrast">
-						<span class="edge faint" title="Faint borders"></span>
+						<span class="edge faint" title={tr("Faint borders")}></span>
 						<input
 							type="range"
 							min="0"
 							max="100"
 							value={Math.round((r.borders ?? 0) * 100)}
-							aria-label="Borders"
+							aria-label={tr("Borders")}
 							oninput={(e) => (studio.recipe.borders = Number(e.currentTarget.value) / 100)}
 						/>
-						<span class="edge firm" title="Firm borders"></span>
+						<span class="edge firm" title={tr("Firm borders")}></span>
 					</div>
 					<!-- Only what needs attention: nothing to read while everything passes. -->
 					{#if !contrast.passes}
 						<ul class="checks">
 							{#each contrast.failing as check (check.label)}
 								<li>
-									<span class="sample" style:color={check.fg} style:background={check.bg}>Aa</span>
+									<span class="sample" style:color={check.fg} style:background={check.bg}
+										>{tr("Aa")}</span
+									>
 									<span class="check-label">{check.label}</span>
 									<span class="ratio"><b>{check.ratio.toFixed(1)}</b> / {check.min}:1</span>
 								</li>
@@ -417,7 +425,7 @@
 							type="button"
 							class="abt-btn abt-btn--sm"
 							onclick={() => (studio.recipe.contrast = contrastToPass(studio.recipe))}
-							>Fix contrast</button
+							>{tr("Fix contrast")}</button
 						>
 					{/if}
 				</div>
@@ -425,10 +433,10 @@
 
 			<StylePanel inStudio />
 
-			<Section card={false} muted caps={false} title="Advanced" open={false}>
+			<Section card={false} muted caps={false} title={tr("Advanced")} open={false}>
 				<div class="stack">
 					<div class="sub">
-						<span class="sub-label">Budget colors</span>
+						<span class="sub-label">{tr("Budget colors")}</span>
 						<div class="budget-tones">
 							{#each budgetSamples as s (s.tone)}
 								<button
@@ -452,11 +460,11 @@
 					</div>
 
 					<div class="sub">
-						<span class="sub-label">Link and chart colors</span>
+						<span class="sub-label">{tr("Link and chart colors")}</span>
 						<div
 							class="abt-seg abt-seg--sm stretch"
 							role="group"
-							aria-label="Link and chart colors"
+							aria-label={tr("Link and chart colors")}
 						>
 							{#each FAMILIES as [value, label, title] (value)}
 								<button
@@ -475,12 +483,12 @@
 								max="359"
 								value={Math.round(r.linkHue ?? 0)}
 								style:--track={hueTrack}
-								aria-label="Link hue"
+								aria-label={tr("Link hue")}
 								oninput={(e) => (studio.recipe.linkHue = Number(e.currentTarget.value))}
 							/>
 						{/if}
 						<div class="strip-row">
-							<span class="strip-label">This setting</span>
+							<span class="strip-label">{tr("This setting")}</span>
 							<div class="strip">
 								{#each FAMILY_STRIP as [key, label] (key)}
 									<span style:background={g.colors[key]} title="{label} {g.colors[key]}"></span>
@@ -488,7 +496,7 @@
 							</div>
 						</div>
 						<div class="strip-row">
-							<span class="strip-label">Charts</span>
+							<span class="strip-label">{tr("Charts")}</span>
 							<div class="strip">
 								{#each g.chart as hex, i (i)}
 									<span style:background={hex} title="{i + 1}. {hex}"></span>
@@ -496,16 +504,17 @@
 							</div>
 						</div>
 						<span class="note"
-							>Links, menu headers and notices use the first row. Charts take their colors in the
-							order of the second.</span
+							>{tr(
+								"Links, menu headers and notices use the first row. Charts take their colors in the order of the second.",
+							)}</span
 						>
 					</div>
 
 					<div class="sub">
-						<span class="sub-label">Accent</span>
+						<span class="sub-label">{tr("Accent")}</span>
 						<!-- Hatched where the accent would be too hard to read on these backgrounds. -->
 						<Rail
-							label="Brightness"
+							label={tr("Brightness")}
 							track={liftTrack}
 							min={LIFT_RANGE[0]}
 							max={LIFT_RANGE[1]}
@@ -517,7 +526,7 @@
 					</div>
 
 					<div class="sub">
-						<span class="sub-label">All {PALETTE_COUNT} colors</span>
+						<span class="sub-label">{tr("All {PALETTE_COUNT} colors", { PALETTE_COUNT })}</span>
 						{#each PALETTE_GROUPS as [group, roles] (group)}
 							<div class="palette-group">
 								<span class="strip-label">{group}</span>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { Search, X } from "@lucide/svelte";
 	import type { HTMLInputAttributes } from "svelte/elements";
 
@@ -39,7 +40,7 @@
 		<button
 			type="button"
 			class="sf__clear"
-			aria-label="Clear search"
+			aria-label={t("Clear search")}
 			onpointerdown={(e) => e.preventDefault()}
 			onclick={clear}
 		>

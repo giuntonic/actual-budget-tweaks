@@ -13,6 +13,7 @@
 </script>
 
 <script lang="ts" generics="T extends TreeItem">
+	import { t } from "@lib/i18n";
 	import Tick from "@lib/components/Tick.svelte";
 	import SearchField from "@lib/components/SearchField.svelte";
 	import type { Snippet } from "svelte";
@@ -127,19 +128,19 @@
 		<button
 			type="button"
 			class="ft__only"
-			title="Show only {item.name}"
-			onclick={() => only(item.id)}>Only</button
+			title={t("Show only {name}", { name: item.name })}
+			onclick={() => only(item.id)}>{t("Only")}</button
 		>
 	</div>
 {/snippet}
 
 <div class="ft__bar">
-	<SearchField label="Search {noun}" bind:value={search} bind:input={searchInput} />
+	<SearchField label={t("Search {noun}", { noun })} bind:value={search} bind:input={searchInput} />
 	<button
 		type="button"
 		class="abt-btn abt-btn--sm abt-btn--ghost"
 		disabled={!filtering}
-		onclick={showAll}>Show all</button
+		onclick={showAll}>{t("Show all")}</button
 	>
 </div>
 <div class="ft__list">

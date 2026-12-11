@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { portal } from "@lib/dom/svelte";
 	import {
 		templatePlanState,
@@ -436,7 +437,7 @@
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--icon"
 			title={suggestion.run ? undefined : "Budget actions"}
-			aria-label="More budget actions"
+			aria-label={tr("More budget actions")}
 			aria-expanded={menuOpen}
 			disabled={busy || loading}
 			bind:this={moreBtn}
@@ -474,7 +475,7 @@
 		<button
 			type="button"
 			class="ac__more abt-btn abt-btn--sm abt-btn--icon"
-			aria-label="More budget actions"
+			aria-label={tr("More budget actions")}
 			aria-expanded={menuOpen}
 			disabled={busy}
 			bind:this={moreBtn}
@@ -507,13 +508,19 @@
 
 {#if menuOpen}
 	<!-- Laid out like Insights' card menu and the month cards' menu, so ABT's menus read as one family. -->
-	<div class="am abt-popover" role="menu" aria-label="Budget actions" use:portal bind:this={menu}>
+	<div
+		class="am abt-popover"
+		role="menu"
+		aria-label={tr("Budget actions")}
+		use:portal
+		bind:this={menu}
+	>
 		<div class="am__head">
-			<span class="am__title">Budget actions</span>
-			<span class="am__hint">Changes this month's budget</span>
+			<span class="am__title">{tr("Budget actions")}</span>
+			<span class="am__hint">{tr("Changes this month's budget")}</span>
 		</div>
 		{#if !tracking}
-			<div class="am__group">Fill this month</div>
+			<div class="am__group">{tr("Fill this month")}</div>
 			{@render row(
 				"target",
 				"Fund underfunded goals",
@@ -532,13 +539,13 @@
 			)}
 			<div class="am__divider"></div>
 		{/if}
-		<div class="am__group">Set every budget to</div>
+		<div class="am__group">{tr("Set every budget to")}</div>
 		{@render row("copy", "Last month's budget", null, null, false, () =>
 			bulk("copy-previous-month"),
 		)}
 		<div class="am__row am__row--static">
 			<span class="am__tile"><Icon name="trendingUp" size={15} /></span>
-			<span class="am__label">Average spent</span>
+			<span class="am__label">{tr("Average spent")}</span>
 			<span class="am__pills">
 				{#each [["set-3month-avg", "3 mo"], ["set-6month-avg", "6 mo"], ["set-12month-avg", "12 mo"]] as [action, label] (action)}
 					<button
@@ -554,7 +561,7 @@
 		{#if templates}
 			<!-- Actual's month-menu template actions; shown when its goal templates are on, as there. -->
 			<div class="am__divider"></div>
-			<div class="am__group">Templates</div>
+			<div class="am__group">{tr("Templates")}</div>
 			{#each TEMPLATE_ITEMS as item (item.action)}
 				{@render row(item.icon, item.title, item.desc, null, false, () =>
 					perform(() =>

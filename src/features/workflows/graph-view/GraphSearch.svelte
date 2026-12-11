@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import SearchField from "@lib/components/SearchField.svelte";
 	import type { Searchable } from "./data";
@@ -53,8 +54,8 @@
 
 <div class="search">
 	<SearchField
-		label="Find an account, category or payee"
-		placeholder="Find a node"
+		label={t("Find an account, category or payee")}
+		placeholder={t("Find a node")}
 		bind:value={query}
 		oninput={() => (active = 0)}
 		onkeydown={onKey}

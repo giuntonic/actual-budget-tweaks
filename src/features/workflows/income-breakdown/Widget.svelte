@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Tick from "@lib/components/Tick.svelte";
 	import { navigate } from "@lib/actual/actual-api";
 	import { createLogger } from "@lib/logger";
@@ -143,7 +144,7 @@
 				<input
 					class="ib__rename abt-input non-draggable-area"
 					value={name}
-					aria-label="Widget name"
+					aria-label={t("Widget name")}
 					use:focusSelect
 					onkeydown={(e) => {
 						if (e.key === "Enter" || e.key === "Escape") {
@@ -161,7 +162,7 @@
 		<button
 			type="button"
 			class="ib__menu-btn abt-btn abt-btn--icon abt-btn--ghost non-draggable-area"
-			aria-label="Widget menu"
+			aria-label={t("Widget menu")}
 			aria-haspopup="menu"
 			aria-expanded={!!menu}
 			onclick={(e) => {
@@ -174,7 +175,7 @@
 	</header>
 
 	<div class="ib__controls non-draggable-area">
-		<div class="ib__presets abt-seg abt-seg--sm" role="group" aria-label="Period">
+		<div class="ib__presets abt-seg abt-seg--sm" role="group" aria-label={t("Period")}>
 			{#each PRESETS as preset (preset.label)}
 				<button
 					type="button"
@@ -185,7 +186,7 @@
 		</div>
 		<div class="ib__row">
 			<label class="ib__field">
-				From
+				{t("From")}
 				<input
 					type="date"
 					class="abt-input"
@@ -194,7 +195,7 @@
 				/>
 			</label>
 			<label class="ib__field">
-				To
+				{t("To")}
 				<input
 					type="date"
 					class="abt-input"
@@ -222,9 +223,9 @@
 	</div>
 
 	{#if failed}
-		<p class="ib__status">Couldn't load transactions.</p>
+		<p class="ib__status">{t("Couldn't load transactions.")}</p>
 	{:else if !graph}
-		<p class="ib__status">Loading…</p>
+		<p class="ib__status">{t("Loading…")}</p>
 	{:else}
 		<Chart
 			nodes={graph.nodes}
@@ -266,7 +267,7 @@
 		style:top="{menu.y}px"
 	>
 		{#if menu.pages}
-			<div class="abt-menu__heading">Copy to dashboard</div>
+			<div class="abt-menu__heading">{t("Copy to dashboard")}</div>
 			{#each menu.pages as page (page.id)}
 				<button
 					type="button"
@@ -277,7 +278,7 @@
 					{page.name || "Untitled dashboard"}
 				</button>
 			{:else}
-				<p class="ib-menu__empty">No dashboards</p>
+				<p class="ib-menu__empty">{t("No dashboards")}</p>
 			{/each}
 		{:else}
 			<button
@@ -287,13 +288,13 @@
 				onclick={() => {
 					menu = null;
 					renaming = true;
-				}}>Rename</button
+				}}>{t("Rename")}</button
 			>
 			<button
 				type="button"
 				class="abt-menu__item"
 				role="menuitem"
-				onclick={() => run(() => removeWidget(record))}>Remove</button
+				onclick={() => run(() => removeWidget(record))}>{t("Remove")}</button
 			>
 			<button
 				type="button"
@@ -304,7 +305,7 @@
 					if (menu) {
 						menu = { ...menu, pages };
 					}
-				}}>Copy to dashboard…</button
+				}}>{t("Copy to dashboard…")}</button
 			>
 		{/if}
 	</div>

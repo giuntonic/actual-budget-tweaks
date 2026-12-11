@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { notify, send } from "@lib/actual/actual-api";
 	import Icon from "@lib/components/Icon.svelte";
 	import Section from "@lib/components/panel/Section.svelte";
@@ -362,9 +363,9 @@
 {/snippet}
 
 {#snippet fields()}
-	<div class="lp__group">Interest</div>
+	<div class="lp__group">{t("Interest")}</div>
 	<label class="lp__field">
-		<span>Annual rate</span>
+		<span>{t("Annual rate")}</span>
 		<Affix suffix="%" class="lp__num" invalid={rateText !== "" && rate == null}>
 			<input
 				class="abt-input--num"
@@ -377,24 +378,24 @@
 		</Affix>
 	</label>
 	<div class="lp__field">
-		<span id="lp-accrues">Accrues</span>
+		<span id="lp-accrues">{t("Accrues")}</span>
 		<div class="abt-seg abt-seg--sm" role="group" aria-labelledby="lp-accrues">
 			<button
 				type="button"
-				title="Charged on each day's balance, as credit cards and lines of credit do"
+				title={t("Charged on each day's balance, as credit cards and lines of credit do")}
 				aria-pressed={dayCount === "act365"}
-				onclick={() => (dayCount = "act365")}>Daily</button
+				onclick={() => (dayCount = "act365")}>{t("Daily")}</button
 			>
 			<button
 				type="button"
-				title="A twelfth of the yearly rate once a month, as mortgages and car loans do"
+				title={t("A twelfth of the yearly rate once a month, as mortgages and car loans do")}
 				aria-pressed={dayCount === "monthly"}
-				onclick={() => (dayCount = "monthly")}>Monthly</button
+				onclick={() => (dayCount = "monthly")}>{t("Monthly")}</button
 			>
 		</div>
 	</div>
 	<label class="lp__field">
-		<span>Posts on day</span>
+		<span>{t("Posts on day")}</span>
 		<input
 			class="abt-input abt-input--num lp__day"
 			type="number"
@@ -405,13 +406,13 @@
 		/>
 	</label>
 	<div class="lp__field">
-		<span>Interest payee</span>
+		<span>{t("Interest payee")}</span>
 		<span class="lp__payee">
 			<Picker
 				sections={payeeSections}
 				value={payee.trim() || null}
-				label="Interest payee"
-				placeholder="Optional"
+				label={t("Interest payee")}
+				placeholder={t("Optional")}
 				searchLabel="Search payees"
 				noun="payees"
 				clearLabel="None"
@@ -422,13 +423,15 @@
 	</div>
 	{#if !payee.trim()}
 		<p class="lp__muted lp__hint">
-			Name the payee interest is posted under, so the next charge is worked out from the last one.
+			{t(
+				"Name the payee interest is posted under, so the next charge is worked out from the last one.",
+			)}
 		</p>
 	{/if}
 
-	<div class="lp__group lp__group--next">Payment</div>
+	<div class="lp__group lp__group--next">{t("Payment")}</div>
 	<label class="lp__field">
-		<span>Monthly amount</span>
+		<span>{t("Monthly amount")}</span>
 		<Affix money class="lp__num" invalid={paymentText !== "" && payment == null}>
 			<input
 				class="abt-input--num abt-privacy-number"
@@ -442,7 +445,7 @@
 		</Affix>
 	</label>
 	<label class="lp__field">
-		<span>On day</span>
+		<span>{t("On day")}</span>
 		<input
 			class="abt-input abt-input--num lp__day"
 			type="number"
@@ -453,25 +456,25 @@
 		/>
 	</label>
 	{#if failed}
-		<p class="lp__muted lp__hint is-error">Couldn't save the loan's details.</p>
+		<p class="lp__muted lp__hint is-error">{t("Couldn't save the loan's details.")}</p>
 	{/if}
 {/snippet}
 
 <div class="lp">
 	{#if !loaded}
-		<p class="lp__muted lp__pad">Loading…</p>
+		<p class="lp__muted lp__pad">{t("Loading…")}</p>
 	{:else if !loan}
-		<p class="lp__muted lp__pad">This account couldn't be read.</p>
+		<p class="lp__muted lp__pad">{t("This account couldn't be read.")}</p>
 	{:else if !terms}
 		<!-- Setting up: nothing saved yet, so the details are the panel. -->
 		<Section>
 			<div class="lp__hero">
-				<span class="lp__muted">Balance from account</span>
+				<span class="lp__muted">{t("Balance from account")}</span>
 				<span class="lp__big abt-privacy-number">{fmtMoney(Math.max(0, owed))}</span>
-				<span class="lp__muted">Add the loan details to see when it's paid off.</span>
+				<span class="lp__muted">{t("Add the loan details to see when it's paid off.")}</span>
 			</div>
 		</Section>
-		<Section title="Loan details" collapsible={false}>
+		<Section title={t("Loan details")} collapsible={false}>
 			<div class="lp__fields">
 				{@render fields()}
 				<button
@@ -480,30 +483,31 @@
 					disabled={!draft || saving}
 					onclick={save}
 				>
-					Save and see payoff
+					{t("Save and see payoff")}
 				</button>
-				<p class="lp__muted">These move into Loan settings once saved.</p>
+				<p class="lp__muted">{t("These move into Loan settings once saved.")}</p>
 			</div>
 		</Section>
 	{:else}
 		<Section>
 			<div class="lp__hero">
 				{#if owed <= 0}
-					<span class="lp__muted">Paid off</span>
-					<span class="lp__big is-positive"><Icon name="checkCircle" size={20} /> Nothing owed</span
+					<span class="lp__muted">{t("Paid off")}</span>
+					<span class="lp__big is-positive"
+						><Icon name="checkCircle" size={20} /> {t("Nothing owed")}</span
 					>
-					<span class="lp__muted">There's nothing left on this account to plan.</span>
+					<span class="lp__muted">{t("There's nothing left on this account to plan.")}</span>
 				{:else if !shown}
-					<span class="lp__muted">Paid off by</span>
-					<span class="lp__big">Never</span>
+					<span class="lp__muted">{t("Paid off by")}</span>
+					<span class="lp__big">{t("Never")}</span>
 					<span class="lp__muted">
-						<span class="abt-privacy-number">{fmtMoney(trial ?? terms.payment)}</span> a month doesn't
-						cover the interest, so the balance keeps growing.
+						<span class="abt-privacy-number">{fmtMoney(trial ?? terms.payment)}</span>
+						{t("a month doesn't cover the interest, so the balance keeps growing.")}
 					</span>
 				{:else}
 					{@const sooner = trying && plan ? plan.payments - shown.payments : 0}
 					{@const saved = trying && plan ? plan.interest - shown.interest : 0}
-					<span class="lp__muted">Paid off by</span>
+					<span class="lp__muted">{t("Paid off by")}</span>
 					<span class="lp__headline">
 						<span class="lp__big">{monthName(shown.month)}</span>
 						{#if sooner !== 0}
@@ -514,7 +518,7 @@
 						{/if}
 					</span>
 					<span class="lp__muted">
-						{span(shown.payments)} from now ·
+						{t("{n1} from now ·", { n1: span(shown.payments) })}
 						<span class="abt-privacy-number">{fmtMoney(shown.interest)}</span>
 						{trying ? "interest" : "interest to come"}
 					</span>
@@ -536,18 +540,18 @@
 				<div
 					class="lp__progress"
 					role="progressbar"
-					aria-label="Paid off"
+					aria-label={t("Paid off")}
 					aria-valuemin="0"
 					aria-valuemax="100"
 					aria-valuenow={share}
-					title="Down from the most owed since {formatDayMonth(paidDown.since)}"
+					title={t("Down from the most owed since {n1}", { n1: formatDayMonth(paidDown.since) })}
 				>
 					<span style:width="{share}%"></span>
 				</div>
 				<div class="lp__line lp__muted">
-					<span><strong>{share}%</strong> paid off</span>
+					<span><strong>{share}%</strong> {t("paid off")}</span>
 					<span class="abt-privacy-number">
-						{fmtMoney(paidDown.paid)} of {fmtMoney(paidDown.peak)}
+						{t("{n1} of {n2}", { n1: fmtMoney(paidDown.paid), n2: fmtMoney(paidDown.peak) })}
 					</span>
 				</div>
 			{/if}
@@ -567,25 +571,26 @@
 						<!-- On its own line: beside the label it wrapped, or didn't, with the amounts' width. -->
 						<div class="lp__split">
 							<strong class="abt-privacy-number">{fmtMoney(pay - expected.amount)}</strong>
-							principal ·
-							<span class="abt-privacy-number">{fmtMoney(expected.amount)}</span> interest
+							{t("principal ·")}
+							<span class="abt-privacy-number">{fmtMoney(expected.amount)}</span>
+							{t("interest")}
 						</div>
 					{/if}
 					{#if expected && due}
 						<div class="lp__line">
-							<span>Interest due {formatDayMonth(expected.date)}</span>
+							<span>{t("Interest due {n1}", { n1: formatDayMonth(expected.date) })}</span>
 							<span class="lp__figure">
 								<span class="abt-privacy-number">{fmtMoney(expected.amount)}</span>
 								{#if savedPayee}
 									<button
 										type="button"
 										class="abt-btn abt-btn--sm"
-										title="Not in the account yet. Adds it as an uncleared transaction."
+										title={t("Not in the account yet. Adds it as an uncleared transaction.")}
 										disabled={posting}
 										onclick={post}
 									>
 										<Icon name="plus" size={13} />
-										Add
+										{t("Add")}
 									</button>
 								{/if}
 							</span>
@@ -596,18 +601,18 @@
 		</Section>
 
 		{#if owed > 0 && slider}
-			<Section title="Try a change" collapsible={false} privateTrailing={false}>
+			<Section title={t("Try a change")} collapsible={false} privateTrailing={false}>
 				{#snippet trailing()}
-					<span class="lp__aside">Not saved until you use it</span>
+					<span class="lp__aside">{t("Not saved until you use it")}</span>
 				{/snippet}
 				<div class="lp__fields">
 					<div class="lp__field">
-						<span>Payment</span>
+						<span>{t("Payment")}</span>
 						<input
 							class="abt-range lp__slider"
 							type="range"
 							style:--abt-range-fill={sliderFill}
-							aria-label="Payment"
+							aria-label={t("Payment")}
 							min={slider.min}
 							max={slider.max}
 							step={slider.step}
@@ -620,7 +625,7 @@
 								class="abt-input--num abt-privacy-number"
 								inputmode="decimal"
 								autocomplete="off"
-								aria-label="Payment amount"
+								aria-label={t("Payment amount")}
 								value={formatMoneyInput(trial ?? terms.payment)}
 								onchange={(e) => {
 									const typed = parseMoney(e.currentTarget.value);
@@ -633,14 +638,14 @@
 						</Affix>
 					</div>
 					<div class="lp__field">
-						<span>Finish by</span>
+						<span>{t("Finish by")}</span>
 						{@render monthField(shown?.month ?? currentMonth(), finishBy, "Finish by")}
 					</div>
 					{#if tooSoon}
-						<p class="lp__muted lp__hint">No payment falls due before then.</p>
+						<p class="lp__muted lp__hint">{t("No payment falls due before then.")}</p>
 					{/if}
 					<div class="lp__field">
-						<span>Extra payments</span>
+						<span>{t("Extra payments")}</span>
 						<button
 							type="button"
 							class="abt-btn abt-btn--sm abt-btn--ghost"
@@ -648,7 +653,7 @@
 								extras.push({ id: nextExtra++, month: addMonths(currentMonth(), 1), text: "" })}
 						>
 							<Icon name="plus" size={13} />
-							Add a payment
+							{t("Add a payment")}
 						</button>
 					</div>
 					{#if extras.length}
@@ -664,15 +669,15 @@
 											class="abt-input--num abt-privacy-number"
 											inputmode="decimal"
 											autocomplete="off"
-											placeholder="Amount"
-											aria-label="Extra payment: amount"
+											placeholder={t("Amount")}
+											aria-label={t("Extra payment: amount")}
 											aria-invalid={extra.text.trim() !== "" && parseMoney(extra.text) == null}
 											bind:value={extra.text}
 											onblur={() => (extra.text = tidyMoney(extra.text))}
 											use:focusOnAdd
 										/>
 									</Affix>
-									<span class="lp__muted">in</span>
+									<span class="lp__muted">{t("in")}</span>
 									<span class="lp__extra-month">
 										{@render monthField(
 											extra.month,
@@ -683,8 +688,8 @@
 									<button
 										type="button"
 										class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
-										title="Remove"
-										aria-label="Remove extra payment"
+										title={t("Remove")}
+										aria-label={t("Remove extra payment")}
 										onclick={() => extras.splice(i, 1)}
 									>
 										<Icon name="close" size={13} />
@@ -692,7 +697,7 @@
 								</li>
 							{/each}
 						</ul>
-						<p class="lp__muted">One-off payments are for trying out, and aren't saved.</p>
+						<p class="lp__muted">{t("One-off payments are for trying out, and aren't saved.")}</p>
 					{/if}
 					<div class="lp__actions">
 						<button
@@ -701,23 +706,23 @@
 							disabled={!trying && !extras.length}
 							onclick={reset}
 						>
-							Reset
+							{t("Reset")}
 						</button>
 						<button
 							type="button"
 							class="abt-btn abt-btn--sm abt-tone-accent"
-							title="Saves this payment as the plan's"
+							title={t("Saves this payment as the plan's")}
 							disabled={trial == null || trial === terms.payment || saving}
 							onclick={usePlan}
 						>
-							Use this plan
+							{t("Use this plan")}
 						</button>
 					</div>
 				</div>
 			</Section>
 		{/if}
 
-		<Section title="Loan settings" collapsible={false}>
+		<Section title={t("Loan settings")} collapsible={false}>
 			<button
 				type="button"
 				class="lp__summary"
@@ -727,7 +732,7 @@
 				<span>
 					{percent(terms.rate)} · {terms.dayCount === "act365" ? "daily" : "monthly"} ·
 					<span class="abt-privacy-number">{fmtMoney(terms.payment)}</span>
-					on the {ordinal(terms.paymentDay)}
+					{t("on the {n1}", { n1: ordinal(terms.paymentDay) })}
 				</span>
 				<Icon name="chevronDown" size={14} class="lp__chevron" />
 			</button>
@@ -738,21 +743,23 @@
 						<button
 							type="button"
 							class="abt-btn abt-btn--sm abt-btn--ghost abt-tone-danger"
-							title="Forgets this account's loan details"
+							title={t("Forgets this account's loan details")}
 							disabled={saving}
 							onclick={remove}
 						>
-							Remove loan details
+							{t("Remove loan details")}
 						</button>
 						<span class="lp__actions">
-							<button type="button" class="abt-btn abt-btn--sm" onclick={cancel}>Cancel</button>
+							<button type="button" class="abt-btn abt-btn--sm" onclick={cancel}
+								>{t("Cancel")}</button
+							>
 							<button
 								type="button"
 								class="abt-btn abt-btn--sm abt-tone-accent"
 								disabled={!dirty || saving}
 								onclick={save}
 							>
-								Save
+								{t("Save")}
 							</button>
 						</span>
 					</div>

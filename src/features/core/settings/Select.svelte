@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import type { SelectSetting } from "@features/types";
 	import { applySettingChange } from "@features/runtime";
 	import { storedValue } from "@lib/stored.svelte";
@@ -56,7 +57,7 @@
 			{/if}
 			{#if setting.liveSidebarOnly && !liveSidebar}
 				<span class="abt-setting__desc"
-					>Live sidebar only: off while Actual's sidebar is in use.</span
+					>{t("Live sidebar only: off while Actual's sidebar is in use.")}</span
 				>
 			{/if}
 		</span>

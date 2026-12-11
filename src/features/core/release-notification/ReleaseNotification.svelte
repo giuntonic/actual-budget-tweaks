@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { summarizeReleaseNotes, type ReleaseNoteSection } from "@lib/changelog";
 
@@ -24,13 +25,13 @@
 	<div class="toast__header">
 		<img class="toast__logo" src={iconUrl} alt="" />
 		<div class="toast__heading">
-			<div class="toast__eyebrow">Actual Budget Tweaks</div>
-			<div class="toast__title">Updated to v{version}</div>
+			<div class="toast__eyebrow">{t("Actual Budget Tweaks")}</div>
+			<div class="toast__title">{t("Updated to v{version}", { version })}</div>
 		</div>
 		<button
 			class="toast__close abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 			type="button"
-			aria-label="Close"
+			aria-label={t("Close")}
 			onclick={() => onClose(dontShowAgain)}
 		>
 			<Icon name="close" size={13} />
@@ -40,7 +41,7 @@
 	<div class="toast__body">
 		{#if summary && (summary.features.length || summary.fixes)}
 			{#if summary.features.length}
-				<div class="toast__section-heading">New</div>
+				<div class="toast__section-heading">{t("New")}</div>
 				<ul class="toast__list">
 					{#each summary.features as item, i (i)}
 						<li>{item}</li>
@@ -49,26 +50,28 @@
 			{/if}
 			{#if summary.moreFeatures || summary.fixes}
 				<div class="toast__more">
-					Plus {[
-						summary.moreFeatures && plural(summary.moreFeatures, "more feature", "more features"),
-						summary.fixes && plural(summary.fixes, "fix", "fixes"),
-					]
-						.filter(Boolean)
-						.join(" and ")}.
+					{t("Plus {n1}.", {
+						n1: [
+							summary.moreFeatures && plural(summary.moreFeatures, "more feature", "more features"),
+							summary.fixes && plural(summary.fixes, "fix", "fixes"),
+						]
+							.filter(Boolean)
+							.join(" and "),
+					})}
 				</div>
 			{/if}
 		{:else}
-			<div class="toast__empty">Release notes aren't available for this version.</div>
+			<div class="toast__empty">{t("Release notes aren't available for this version.")}</div>
 		{/if}
 	</div>
 
 	<div class="toast__footer">
 		<label class="toast__opt-out">
 			<input type="checkbox" class="toast__checkbox" bind:checked={dontShowAgain} />
-			Don't show update notifications again
+			{t("Don't show update notifications again")}
 		</label>
 		<a class="toast__release-link" href={releaseUrl} target="_blank" rel="noreferrer"
-			>View full release</a
+			>{t("View full release")}</a
 		>
 	</div>
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { panelState } from "@features/core/side-panel/panel-state.svelte";
 	import { openInsights } from "@features/workflows/template-plan";
 	import { templatePlanState } from "@features/workflows/template-plan/state.svelte";
@@ -159,8 +160,8 @@
 		<!-- Other features (the category filter) mount their controls here. -->
 		<div class="bmh__slot" data-abt-month-header-slot></div>
 		{#if counts.length > 1}
-			<div class="abt-seg" role="group" aria-label="Months shown">
-				<span class="abt-seg__label">Months</span>
+			<div class="abt-seg" role="group" aria-label={t("Months shown")}>
+				<span class="abt-seg__label">{t("Months")}</span>
 				{#each counts as n (n)}
 					<button
 						type="button"
@@ -191,12 +192,12 @@
 				type="button"
 				class="abt-btn"
 				class:abt-tone-accent={!panelState.open}
-				title="Open insights"
-				aria-label="Open insights"
+				title={t("Open insights")}
+				aria-label={t("Open insights")}
 				onclick={() => openInsights()}
 			>
 				<Icon name="layout" size={14} />
-				<span class="bmh__insights">Insights</span>
+				<span class="bmh__insights">{t("Insights")}</span>
 			</button>
 		{/if}
 	</div>

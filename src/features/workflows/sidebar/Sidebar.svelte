@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { type AccountIconData } from "@lib/account-icons";
 	import { accountIconPicker } from "@features/appearance/account-icon-picker";
 	import { loadIconCache, watchAccountIcons } from "@lib/account-icons";
@@ -579,7 +580,7 @@
 			{#if loading}
 				<AccountListSkeleton />
 			{:else if failed}
-				<div class="load-status">Couldn't load account data.</div>
+				<div class="load-status">{t("Couldn't load account data.")}</div>
 			{:else}
 				<AccountList
 					{accounts}
@@ -616,7 +617,7 @@
 			{#if loading}
 				<AccountListSkeleton />
 			{:else if failed}
-				<div class="load-status">Couldn't load account data.</div>
+				<div class="load-status">{t("Couldn't load account data.")}</div>
 			{:else}
 				<AccountList
 					{accounts}
@@ -641,7 +642,7 @@
 			class:active={resizing}
 			role="separator"
 			aria-orientation="vertical"
-			aria-label="Resize sidebar (double-click to reset)"
+			aria-label={t("Resize sidebar (double-click to reset)")}
 			onpointerdown={startResize}
 			onpointermove={onResizeMove}
 			onpointerup={endResize}
@@ -666,7 +667,7 @@
 			}}
 		>
 			<Settings2 strokeWidth={1.5} />
-			<span>Customize sidebar…</span>
+			<span>{t("Customize sidebar…")}</span>
 		</button>
 	</div>
 {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { scrollLaidOutIntoView } from "@lib/dom/dom";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import { categoryIconUrl, useCategoryIcons } from "@lib/category-icons.svelte";
@@ -152,7 +153,8 @@
 	<TabSkeleton tab="overview" />
 {:else if !data}
 	<div class="abt-tab-empty">
-		<button type="button" class="abt-btn abt-btn--sm" onclick={triggerRefresh}>Load overview</button
+		<button type="button" class="abt-btn abt-btn--sm" onclick={triggerRefresh}
+			>{tr("Load overview")}</button
 		>
 	</div>
 {:else}
@@ -182,7 +184,7 @@
 	{@const runningOver = !!running && trendGap(running) < 0}
 
 	{#if data.overspentCategories.length > 0}
-		<Section title="Overspent" tone="error" count={data.overspentCategories.length}>
+		<Section title={tr("Overspent")} tone="error" count={data.overspentCategories.length}>
 			{#each allOverspent ? data.overspentCategories : data.overspentCategories.slice(0, OVERSPENT_SHOWN) as cat (cat.id)}
 				<Row
 					name={cat.name}
@@ -205,7 +207,7 @@
 	{/if}
 
 	{#snippet thisMonthCard()}
-		<Section title="This month">
+		<Section title={tr("This month")}>
 			{#snippet badges()}
 				{#if data.spendBudgeted > 0 && !isFutureMonth && !inRow.includes("spent")}
 					<Badge
@@ -215,7 +217,7 @@
 								? "warning"
 								: spentPct >= NEAR_LIMIT
 									? "neutral"
-									: "positive"}>{spentPct}% spent</Badge
+									: "positive"}>{tr("{spentPct}% spent", { spentPct })}</Badge
 					>
 				{/if}
 			{/snippet}
@@ -277,12 +279,16 @@
 				{#if showPace}
 					<p class="abt-tab-overview-pace-note" data-ahead={overPace}>
 						{#if overPace}
-							Spending <span class="abt-privacy-number">{fmtMoney(data.flexSpent - onPace)}</span> over
-							pace
+							{tr("Spending")}
+							<span class="abt-privacy-number">{fmtMoney(data.flexSpent - onPace)}</span>
+							{tr("over pace")}
 						{:else}
-							<span class="abt-privacy-number">{fmtMoney(onPace - data.flexSpent)}</span> under pace
+							<span class="abt-privacy-number">{fmtMoney(onPace - data.flexSpent)}</span>
+							{tr("under pace")}
 						{/if}
-						<span class="abt-tab-overview-pace-day">· day {dayOfMonth} of {daysInMonth}</span>
+						<span class="abt-tab-overview-pace-day"
+							>{tr("· day {dayOfMonth} of {daysInMonth}", { dayOfMonth, daysInMonth })}</span
+						>
 					</p>
 				{/if}
 				<div class="abt-tab-overview-parts">
@@ -339,7 +345,7 @@
 	{#snippet goalsCard()}
 		{#if data.underfundedGoals.length > 0}
 			<Section
-				title="Goals to fund"
+				title={tr("Goals to fund")}
 				count={`${data.fullyFundedGoalCount} of ${data.totalGoalCount} funded`}
 			>
 				{#each allTargets ? data.underfundedGoals : data.underfundedGoals.slice(0, TARGETS_SHOWN) as cat (cat.id)}
@@ -350,14 +356,17 @@
 						<div class="abt-goal__line">
 							{@render goalName(cat.id, cat.name)}
 							<span class="abt-goal__amount abt-privacy-number"
-								><span class="abt-goal__target">needs</span>&nbsp;{fmtMoney(target - funded)}</span
+								><span class="abt-goal__target">{tr("needs")}</span>&nbsp;{fmtMoney(
+									target - funded,
+								)}</span
 							>
 						</div>
 						<div class="abt-goal__track">
 							<div class="abt-goal__fill" style:width="{share}%"></div>
 						</div>
 						<div class="abt-goal__line abt-goal__foot">
-							<span class="abt-privacy-number">{fmtMoney(funded)} of {fmtMoney(target)} funded</span
+							<span class="abt-privacy-number"
+								>{tr("{n1} of {n2} funded", { n1: fmtMoney(funded), n2: fmtMoney(target) })}</span
 							>
 							<span>{Math.floor(share)}%</span>
 						</div>
@@ -379,7 +388,7 @@
 	{#snippet longGoalsCard()}
 		{@const reached = data.longGoals.filter((g) => g.balance >= g.goal).length}
 		<Section
-			title="Long-term goals"
+			title={tr("Long-term goals")}
 			count={reached > 0
 				? `${reached} of ${data.longGoals.length} reached`
 				: `${data.longGoals.length} ${data.longGoals.length === 1 ? "goal" : "goals"}`}
@@ -407,7 +416,7 @@
 							data-over={g.balance > g.goal || undefined}>{outlook.text}</span
 						>
 						{#if done}
-							<Badge tone="positive"><Check size={10} strokeWidth={3} />&nbsp;Reached</Badge>
+							<Badge tone="positive"><Check size={10} strokeWidth={3} />&{tr("Reached")}</Badge>
 						{:else}
 							<span>{Math.floor(share)}%</span>
 						{/if}
@@ -419,10 +428,10 @@
 
 	{#snippet trendCard()}
 		{#if data.trend.length > 0}
-			<Section title="Over / under budget">
+			<Section title={tr("Over / under budget")}>
 				<div class="abt-tab-overview-legend" aria-hidden="true">
-					<span><i data-tone="under"></i>Under</span>
-					<span><i style="background:var(--color-errorText)"></i>Over</span>
+					<span><i data-tone="under"></i>{tr("Under")}</span>
+					<span><i style="background:var(--color-errorText)"></i>{tr("Over")}</span>
 				</div>
 				<TrendChart trend={data.trend} currentMonthKey={data.monthKey} />
 				<p class="abt-tab-overview-note">
@@ -434,7 +443,7 @@
 								? `Over budget in ${overMonths} of the last ${finished.length} months.`
 								: `Under budget in each of the last ${finished.length} months.`}
 					{#if runningOver}
-						{monthName.format(new Date())} is over budget so far.
+						{tr("{n1} is over budget so far.", { n1: monthName.format(new Date()) })}
 					{/if}
 				</p>
 			</Section>
@@ -444,10 +453,12 @@
 	{#snippet incomeCard()}
 		{@const income = data.income}
 		{@const share = income.usual ? Math.round((income.received / income.usual) * 100) : null}
-		<Section title="Income">
+		<Section title={tr("Income")}>
 			{#snippet badges()}
 				{#if share !== null && income.received > 0 && !inRow.includes("income")}
-					<Badge tone={share >= 100 ? "positive" : "neutral"}>{share}% of usual</Badge>
+					<Badge tone={share >= 100 ? "positive" : "neutral"}
+						>{tr("{share}% of usual", { share })}</Badge
+					>
 				{/if}
 			{/snippet}
 			{#if inRow.includes("income")}
@@ -455,7 +466,7 @@
 				{#each income.categories as cat (cat.id)}
 					<Row name={cat.name} value={fmtMoney(cat.amount)} tone="muted" categoryId={cat.id} />
 				{:else}
-					<div class="abt-tab-overview-empty-row">Nothing received yet</div>
+					<div class="abt-tab-overview-empty-row">{tr("Nothing received yet")}</div>
 				{/each}
 			{:else}
 				<Row name="Received" value={fmtMoney(income.received)} strong />
@@ -471,18 +482,19 @@
 					<p class="abt-tab-overview-note">
 						{#if income.received >= income.usual}
 							<span class="abt-privacy-number">{fmtMoney(income.received - income.usual)}</span>
-							above {average}
+							{tr("above {average}", { average })}
 						{:else if isCurrentMonth || isFutureMonth}
 							<!-- A month still in progress isn't behind; say what usually comes in. -->
 							{income.received > 0 ? "" : "Nothing received yet · "}
 							{#if income.usualMonths === 1}
-								<span class="abt-privacy-number">{fmtMoney(income.usual)}</span> last month
+								<span class="abt-privacy-number">{fmtMoney(income.usual)}</span> {tr("last month")}
 							{:else}
-								Usually <span class="abt-privacy-number">{fmtMoney(income.usual)}</span> a month
+								{tr("Usually")} <span class="abt-privacy-number">{fmtMoney(income.usual)}</span>
+								{tr("a month")}
 							{/if}
 						{:else}
 							<span class="abt-privacy-number">{fmtMoney(income.usual - income.received)}</span>
-							below {average}
+							{tr("below {average}", { average })}
 						{/if}
 					</p>
 				{/if}
@@ -523,18 +535,21 @@
 		{@const refilled = nets
 			.filter((n) => n.id && n.topUps >= TOP_UP_FLAG)
 			.sort((a, b) => b.topUps - a.topUps)[0]}
-		<Section title="Reassigned">
+		<Section title={tr("Reassigned")}>
 			{#if moves.length}
 				{#if between.length}
 					<p class="abt-moves-head">
 						<strong class="abt-privacy-number">{fmtMoney(total)}</strong>
-						moved in {between.length}
-						{between.length === 1 ? "move" : "moves"}
+						{tr("moved in {length} {n1}", {
+							length: between.length,
+							n1: between.length === 1 ? "move" : "moves",
+						})}
 					</p>
 				{:else}
 					<p class="abt-moves-head abt-privacy-number">
-						{#if covered}<strong>{fmtMoney(covered)}</strong> covered from To Budget{/if}
-						{#if returned}{covered ? " · " : ""}<strong>{fmtMoney(returned)}</strong> returned to To Budget{/if}
+						{#if covered}<strong>{fmtMoney(covered)}</strong> {tr("covered from To Budget")}{/if}
+						{#if returned}{covered ? " · " : ""}<strong>{fmtMoney(returned)}</strong>
+							{tr("returned to To Budget")}{/if}
 					</p>
 					{#each allMoves ? funded : funded.slice(0, MOVES_SHOWN) as n (n.key)}
 						<Row name={n.name} categoryId={n.id} value={fmtMoney(n.net, { sign: returned > 0 })} />
@@ -557,7 +572,10 @@
 				</div>
 				{#if refilled}
 					<p class="abt-tab-overview-note">
-						{refilled.name} was topped up {refilled.topUps} times. Its budget may be too low.
+						{tr("{name} was topped up {topUps} times. Its budget may be too low.", {
+							name: refilled.name,
+							topUps: refilled.topUps,
+						})}
 					</p>
 				{/if}
 				{#if between.length && (covered || returned)}
@@ -575,9 +593,8 @@
 						{#each groupMoves(moves) as group (group.key)}
 							<div class="abt-tab-overview-move-group">
 								<div class="abt-tab-overview-day">
-									{shortDay(group.day)}{#if group.from}&nbsp;· from {@render mark(
-											group.fromId,
-										)}{group.from}{/if}
+									{shortDay(group.day)}{#if group.from}&{tr("· from")}
+										{@render mark(group.fromId)}{group.from}{/if}
 								</div>
 								{#each group.rows as row (row.key)}
 									<Row
@@ -611,7 +628,7 @@
 				{/if}
 			{:else}
 				<div class="abt-tab-overview-empty-row">
-					No money moved with Transfer or Cover this month
+					{tr("No money moved with Transfer or Cover this month")}
 				</div>
 			{/if}
 		</Section>
@@ -619,7 +636,7 @@
 
 	{#snippet comingUpCard()}
 		<Section
-			title="Coming up"
+			title={tr("Coming up")}
 			count={data.upcomingSchedules.length > 0
 				? `${data.upcomingSchedules.length} upcoming`
 				: undefined}
@@ -646,13 +663,19 @@
 				</div>
 				{#if due < 0 || incoming > 0}
 					<p class="abt-tab-overview-note abt-privacy-number">
-						{[due < 0 && `${fmtMoney(-due)} due`, incoming > 0 && `${fmtMoney(incoming)} coming in`]
-							.filter(Boolean)
-							.join(" · ")} through {formatDayMonth(upcoming[upcoming.length - 1].nextDate)}
+						{tr("{n1} through {n2}", {
+							n1: [
+								due < 0 && `${fmtMoney(-due)} due`,
+								incoming > 0 && `${fmtMoney(incoming)} coming in`,
+							]
+								.filter(Boolean)
+								.join(" · "),
+							n2: formatDayMonth(upcoming[upcoming.length - 1].nextDate),
+						})}
 					</p>
 				{/if}
 			{:else}
-				<div class="abt-tab-overview-empty-row">Nothing scheduled in the next 30 days</div>
+				<div class="abt-tab-overview-empty-row">{tr("Nothing scheduled in the next 30 days")}</div>
 			{/if}
 		</Section>
 	{/snippet}

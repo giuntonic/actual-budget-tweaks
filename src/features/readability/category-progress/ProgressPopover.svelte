@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import { fmtMoney } from "@lib/format/currency";
 
@@ -74,22 +75,22 @@
 
 	<div class="cp__rows">
 		<div class="cp__row">
-			<span class="cp__label">Budgeted</span>
+			<span class="cp__label">{t("Budgeted")}</span>
 			<span class="cp__value abt-privacy-number">{fmtMoney(budgeted)}</span>
 		</div>
 		<div class="cp__row">
-			<span class="cp__label">Spent</span>
+			<span class="cp__label">{t("Spent")}</span>
 			<span class="cp__value abt-privacy-number">{fmtMoney(spent)}</span>
 		</div>
 		<div class="cp__row">
-			<span class="cp__label">Balance</span>
+			<span class="cp__label">{t("Balance")}</span>
 			<span class="cp__value abt-privacy-number" class:cp__value--neg={balance < 0}
 				>{fmtMoney(balance)}</span
 			>
 		</div>
 		{#if avgSpent != null}
 			<div class="cp__row">
-				<span class="cp__label">Avg spent (3 mo)</span>
+				<span class="cp__label">{t("Avg spent (3 mo)")}</span>
 				<span class="cp__value abt-privacy-number">
 					{fmtMoney(avgSpent)}
 					{#if avgDelta != null && Math.abs(avgDelta) >= 100}
@@ -104,8 +105,10 @@
 		{/if}
 		{#if perDay != null}
 			<div class="cp__row">
-				<span class="cp__label">Left per day</span>
-				<span class="cp__value abt-privacy-number">{fmtMoney(perDay)} × {daysLeft}d</span>
+				<span class="cp__label">{t("Left per day")}</span>
+				<span class="cp__value abt-privacy-number"
+					>{t("{n1} × {daysLeft}d", { n1: fmtMoney(perDay), daysLeft })}</span
+				>
 			</div>
 		{/if}
 	</div>
@@ -113,7 +116,8 @@
 	<!-- Funding lives in the balance menu (Goal Funding); this only points there. -->
 	{#if goalShortfall > 0}
 		<div class="cp__goal-hint">
-			<span class="abt-privacy-number">{fmtMoney(goalShortfall)}</span> short of goal
+			<span class="abt-privacy-number">{fmtMoney(goalShortfall)}</span>
+			{t("short of goal")}
 		</div>
 	{/if}
 </div>

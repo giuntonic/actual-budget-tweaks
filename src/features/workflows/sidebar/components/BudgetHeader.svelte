@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { customizeSidebar } from "../lib/customize.svelte";
 	import type { IconPickerResult } from "@lib/components/IconPickerPopover.svelte";
 	import IconPickerPopover from "@lib/components/IconPickerPopover.svelte";
@@ -275,7 +276,7 @@
 		class:has-icon={!!icon}
 		class:has-image={!!icon && icon.type !== "emoji"}
 		bind:this={iconBtnEl}
-		aria-label="Change budget icon"
+		aria-label={t("Change budget icon")}
 		use:tooltip={"Change budget icon"}
 		onclick={(e) => {
 			e.stopPropagation();
@@ -396,11 +397,11 @@
 				}}
 			>
 				<Settings2 strokeWidth={1.5} />
-				<span>Customize sidebar…</span>
+				<span>{t("Customize sidebar…")}</span>
 			</button>
 			<button type="button" class="budget-exit" onclick={onCloseFile}>
 				<LogOut strokeWidth={1.5} />
-				<span>Close file</span>
+				<span>{t("Close file")}</span>
 			</button>
 		</div>
 	{/if}

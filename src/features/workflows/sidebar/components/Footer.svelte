@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import type { Account } from "@lib/types/actual-schema";
 	import { dispatch, query } from "@lib/actual/actual-api";
 	import { PanelLeftClose, Redo2, RefreshCw, Undo2 } from "@lucide/svelte";
@@ -89,10 +90,10 @@
 </script>
 
 <div class="footer" class:solo={!linked.length && !onCollapse}>
-	<div class="undo-group" role="group" aria-label="History">
+	<div class="undo-group" role="group" aria-label={tr("History")}>
 		<button
 			type="button"
-			aria-label="Undo"
+			aria-label={tr("Undo")}
 			aria-keyshortcuts="{isMac() ? 'Meta' : 'Control'}+Z"
 			use:tooltip={{ text: "Undo", keys: `${mod} Z`, placement: "top" }}
 			onclick={undo}
@@ -101,7 +102,7 @@
 		</button>
 		<button
 			type="button"
-			aria-label="Redo"
+			aria-label={tr("Redo")}
 			aria-keyshortcuts="{isMac() ? 'Meta' : 'Control'}+Shift+Z"
 			use:tooltip={{ text: "Redo", keys: `${mod} ⇧ Z`, placement: "top" }}
 			onclick={redo}
@@ -130,7 +131,7 @@
 			<button
 				type="button"
 				class="collapse"
-				aria-label="Collapse sidebar"
+				aria-label={tr("Collapse sidebar")}
 				use:tooltip={{ text: "Collapse sidebar", placement: "top" }}
 				onclick={onCollapse}
 			>

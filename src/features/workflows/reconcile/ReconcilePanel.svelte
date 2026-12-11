@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { TRANSACTION_TABLE } from "@lib/actual-dom";
 	import Icon from "@lib/components/Icon.svelte";
 	import Callout from "@lib/components/panel/Callout.svelte";
@@ -169,7 +170,8 @@
 			onclick={addAdjustment}
 		>
 			<Icon name="plus" size={13} />
-			<span class="abt-privacy-number">{fmtMoney(diff, { sign: true })}</span> adjustment
+			<span class="abt-privacy-number">{fmtMoney(diff, { sign: true })}</span>
+			{t("adjustment")}
 		</button>
 	</div>
 {/snippet}
@@ -177,7 +179,7 @@
 <div class="rp">
 	<div class="rp__scroll">
 		{#if finished}
-			<Section title="Done" collapsible={false}>
+			<Section title={t("Done")} collapsible={false}>
 				<div class="rp__hero is-balanced">
 					<div class="rp__ring rp__ring--done" aria-hidden="true">
 						<svg width="48" height="48" viewBox="0 0 48 48">
@@ -193,17 +195,19 @@
 						<span class="rp__ring-label"><Icon name="checkCircle" size={18} /></span>
 					</div>
 					<div class="rp__hero-info">
-						<span class="rp__hero-label">Reconciled</span>
-						<span class="rp__hero-amount rp__hero-amount--done">Balanced</span>
+						<span class="rp__hero-label">{t("Reconciled")}</span>
+						<span class="rp__hero-amount rp__hero-amount--done">{t("Balanced")}</span>
 					</div>
 				</div>
 				<Callout tone="positive">
-					Locked {finished.locked}
-					{finished.locked === 1 ? "transaction" : "transactions"}.
+					{t("Locked {locked} {n1}.", {
+						locked: finished.locked,
+						n1: finished.locked === 1 ? "transaction" : "transactions",
+					})}
 				</Callout>
 			</Section>
 		{:else if !started && upToDate}
-			<Section title="Up to date" collapsible={false}>
+			<Section title={t("Up to date")} collapsible={false}>
 				<div class="rp__uptodate">
 					<Icon name="checkCircle" size={18} />
 					<p>
@@ -213,17 +217,17 @@
 					</p>
 				</div>
 				<button type="button" class="rp__anyway" onclick={() => (anyway = true)}>
-					Reconcile anyway
+					{t("Reconcile anyway")}
 				</button>
 			</Section>
 		{:else if !started}
-			<Section title="Statement balance" collapsible={false}>
+			<Section title={t("Statement balance")} collapsible={false}>
 				<form class="rp__start" onsubmit={begin}>
 					<input
 						class="rp__big-input abt-input abt-privacy-number"
 						inputmode="decimal"
 						autocomplete="off"
-						aria-label="Statement balance"
+						aria-label={t("Statement balance")}
 						bind:value={text}
 						use:select
 						oninput={() => (chosen = true)}
@@ -236,18 +240,18 @@
 							onclick={() => (text = formatMoneyInput(flipped ?? 0))}
 						>
 							<Icon name="alert" size={13} />
-							<span>Did you mean</span>
+							<span>{t("Did you mean")}</span>
 							<span class="abt-privacy-number">{fmtMoney(flipped)}?</span>
 						</button>
 					{/if}
 					{#if matches}
 						<span class="rp__match">
 							<Icon name="checkCircle" size={14} />
-							Matches your cleared balance
+							{t("Matches your cleared balance")}
 						</span>
 					{:else}
 						<span class="rp__muted"
-							>The ending balance on your statement or in your bank's app.</span
+							>{t("The ending balance on your statement or in your bank's app.")}</span
 						>
 					{/if}
 					{#if reconcile.bankBalance != null}
@@ -260,12 +264,12 @@
 							}}
 						>
 							<Icon name="refreshCw" size={13} />
-							<span>Use bank's synced balance</span>
+							<span>{t("Use bank's synced balance")}</span>
 							<span class="abt-privacy-number">{fmtMoney(reconcile.bankBalance)}</span>
 						</button>
 						{#if reconcile.lastSync != null}
 							<span class="rp__synced" class:stale>
-								Synced {relativeTime(reconcile.lastSync)}
+								{t("Synced {n1}", { n1: relativeTime(reconcile.lastSync) })}
 								{#if stale}
 									·
 									<button type="button" class="rp__link" disabled={syncing} onclick={syncNow}>
@@ -276,30 +280,30 @@
 						{/if}
 					{/if}
 					<button type="submit" class="abt-btn abt-tone-accent" disabled={parsed == null}>
-						Start reconciling
+						{t("Start reconciling")}
 					</button>
 				</form>
 			</Section>
 
-			<Section title="Since last reconcile" collapsible={false}>
+			<Section title={t("Since last reconcile")} collapsible={false}>
 				<div class="rp__rows">
 					<div class="rp__line">
-						<span class="rp__line-label">Cleared balance</span>
+						<span class="rp__line-label">{t("Cleared balance")}</span>
 						<span class="rp__line-val abt-privacy-number">{fmtMoney(reconcile.cleared)}</span>
 					</div>
 					<div class="rp__line">
-						<span class="rp__line-label">Cleared transactions</span>
+						<span class="rp__line-label">{t("Cleared transactions")}</span>
 						<span class="rp__line-val">{reconcile.checked}</span>
 					</div>
 					<div class="rp__line">
-						<span class="rp__line-label">Not cleared</span>
+						<span class="rp__line-label">{t("Not cleared")}</span>
 						<span class="rp__line-val">{uncleared}</span>
 					</div>
 				</div>
 				<Callout>{lastReconciled}</Callout>
 			</Section>
 		{:else}
-			<Section title="Progress" collapsible={false}>
+			<Section title={t("Progress")} collapsible={false}>
 				<div class="rp__hero" class:is-balanced={balanced}>
 					<div class="rp__ring" aria-hidden="true">
 						<svg width="48" height="48" viewBox="0 0 48 48">
@@ -326,7 +330,10 @@
 						</svg>
 						<span
 							class="rp__ring-label"
-							title="{reconcile.checked} of {total} transactions cleared"
+							title={t("{checked} of {total} transactions cleared", {
+								checked: reconcile.checked,
+								total,
+							})}
 						>
 							{#if balanced}<Icon name="checkCircle" size={18} />{:else if uncleared === 0}<Icon
 									name="alert"
@@ -337,7 +344,7 @@
 					<div class="rp__hero-info">
 						<span class="rp__hero-label">{balanced ? "All matched" : "Left to match"}</span>
 						{#if balanced}
-							<span class="rp__hero-amount rp__hero-amount--done">Balanced</span>
+							<span class="rp__hero-amount rp__hero-amount--done">{t("Balanced")}</span>
 						{:else}
 							<RollingNumber
 								value={diff}
@@ -352,12 +359,12 @@
 				<div class="rp__rows">
 					<div class="rp__line">
 						<span class="rp__line-op">→</span>
-						<span class="rp__line-label">Statement balance</span>
+						<span class="rp__line-label">{t("Statement balance")}</span>
 						{#if editing}
 							<input
 								class="rp__edit abt-input abt-privacy-number"
 								inputmode="decimal"
-								aria-label="Statement balance"
+								aria-label={t("Statement balance")}
 								bind:value={text}
 								use:select
 								onblur={commitEdit}
@@ -374,7 +381,7 @@
 							<button
 								type="button"
 								class="rp__edit-btn"
-								aria-label="Edit statement balance"
+								aria-label={t("Edit statement balance")}
 								onclick={edit}
 							>
 								<Icon name="pencil" size={11} />
@@ -384,7 +391,7 @@
 					</div>
 					<div class="rp__line">
 						<span class="rp__line-op">−</span>
-						<span class="rp__line-label">Cleared balance</span>
+						<span class="rp__line-label">{t("Cleared balance")}</span>
 						<RollingNumber
 							value={reconcile.cleared}
 							resetKey={accountId}
@@ -393,7 +400,7 @@
 					</div>
 					<div class="rp__line rp__line--total">
 						<span class="rp__line-op">=</span>
-						<span class="rp__line-label">Difference</span>
+						<span class="rp__line-label">{t("Difference")}</span>
 						<RollingNumber
 							value={diff}
 							format={(v) => fmtMoney(v, { sign: true })}
@@ -405,20 +412,24 @@
 
 				{#if balanced}
 					<Callout tone="positive">
-						Matches your statement. Finishing locks {reconcile.checked}
-						{reconcile.checked === 1 ? "transaction" : "transactions"}.
+						{t("Matches your statement. Finishing locks {checked} {n1}.", {
+							checked: reconcile.checked,
+							n1: reconcile.checked === 1 ? "transaction" : "transactions",
+						})}
 					</Callout>
 				{:else if uncleared === 0}
 					<Callout tone="warning">
-						Everything's cleared but it's still off, so a transaction may be missing from Actual.
+						{t(
+							"Everything's cleared but it's still off, so a transaction may be missing from Actual.",
+						)}
 					</Callout>
 					{@render adjustRow("Or close the gap")}
 				{/if}
 			</Section>
 
-			<Section title="Not cleared" count={uncleared}>
+			<Section title={t("Not cleared")} count={uncleared}>
 				{#if uncleared === 0}
-					<p class="rp__muted">Nothing left to clear.</p>
+					<p class="rp__muted">{t("Nothing left to clear.")}</p>
 				{:else}
 					<ul class="rp__list">
 						{#each reconcile.unclearedRows.slice(0, SHOWN) as row (row.id)}
@@ -426,8 +437,8 @@
 								<button
 									type="button"
 									class="rp__check"
-									title="Mark cleared"
-									aria-label="Mark cleared"
+									title={t("Mark cleared")}
+									aria-label={t("Mark cleared")}
 									disabled={clearing.has(row.id)}
 									onclick={() => clear(row.id)}
 								>
@@ -444,7 +455,9 @@
 						{/each}
 					</ul>
 					{#if uncleared > SHOWN}
-						<p class="rp__muted rp__more">{uncleared - SHOWN} older ones are in the table.</p>
+						<p class="rp__muted rp__more">
+							{t("{n1} older ones are in the table.", { n1: uncleared - SHOWN })}
+						</p>
 					{/if}
 					{#if !balanced}
 						{@render adjustRow("Can't find the difference?")}
@@ -463,18 +476,20 @@
 				onclick={undoFinish}
 			>
 				<Icon name="rotateCcw" size={13} />
-				Undo
+				{t("Undo")}
 			</button>
-			<button type="button" class="abt-btn abt-btn--sm rp__cancel" onclick={stop}>Close</button>
+			<button type="button" class="abt-btn abt-btn--sm rp__cancel" onclick={stop}
+				>{t("Close")}</button
+			>
 		</footer>
 	{:else if started}
 		<footer class="rp__footer">
 			<button type="button" class="abt-btn abt-btn--sm abt-btn--ghost" onclick={goBack}>
 				<Icon name="pencil" size={13} />
-				Edit balance
+				{t("Edit balance")}
 			</button>
 			<button type="button" class="abt-btn abt-btn--sm abt-btn--ghost rp__cancel" onclick={stop}
-				>Cancel</button
+				>{t("Cancel")}</button
 			>
 			<button
 				type="button"
@@ -484,7 +499,7 @@
 				onclick={finish}
 			>
 				<Icon name="lock" size={13} />
-				Finish reconciling
+				{t("Finish reconciling")}
 			</button>
 		</footer>
 	{/if}

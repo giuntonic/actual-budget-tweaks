@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { inspector } from "./state.svelte";
 
@@ -9,12 +10,12 @@
 	type="button"
 	class="ib abt-btn abt-btn--sm abt-btn--ghost"
 	class:is-active={inspector.open}
-	title="Inspect a transaction"
+	title={t("Inspect a transaction")}
 	data-abt-tip-hint="Payee history, rules and schedule for the one you select"
 	{onclick}
 >
 	<Icon name="eye" size={15} />
-	<span>Inspect</span>
+	<span>{t("Inspect")}</span>
 </button>
 
 <style>

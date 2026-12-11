@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { styleSettings } from "@features/index";
 	import { untrack } from "svelte";
 	import Section from "@lib/components/panel/Section.svelte";
@@ -88,8 +89,8 @@
 </script>
 
 {#if inStudio}
-	<Section card={false} muted caps={false} title="Style for every theme" open={false}>
-		<p class="note">Applies under every theme, not just this one.</p>
+	<Section card={false} muted caps={false} title={t("Style for every theme")} open={false}>
+		<p class="note">{t("Applies under every theme, not just this one.")}</p>
 		<div class="rows">
 			{#each [...surfaces, ...details] as setting (setting.context.key)}
 				<SettingRow {setting} />
@@ -98,7 +99,7 @@
 	</Section>
 {:else}
 	<div class="style">
-		<Section card={false} muted title="Shape and background" collapsible={false}>
+		<Section card={false} muted title={t("Shape and background")} collapsible={false}>
 			<div class="rows">
 				{#each surfaces as setting (setting.context.key)}
 					<SettingRow {setting} />
@@ -106,21 +107,22 @@
 			</div>
 		</Section>
 		{#if studioTheme}
-			<Section card={false} muted title="Glow and grain" collapsible={false}>
+			<Section card={false} muted title={t("Glow and grain")} collapsible={false}>
 				<p class="note">
-					This theme's glow and grain are part of it.
+					{t("This theme's glow and grain are part of it.")}
 					<button
 						type="button"
 						class="link"
-						onclick={() => openThemeStudio(editorState.activeTheme)}>Edit in Theme Studio</button
+						onclick={() => openThemeStudio(editorState.activeTheme)}
+						>{t("Edit in Theme Studio")}</button
 					>
 				</p>
 			</Section>
 		{:else if editing}
-			<Section card={false} muted title="Glow" collapsible={false} privateTrailing={false}>
+			<Section card={false} muted title={t("Glow")} collapsible={false} privateTrailing={false}>
 				{#snippet trailing()}
 					<!-- A label, so a click anywhere on the switch reaches its checkbox. -->
-					<label class="switch" aria-label="Glow">
+					<label class="switch" aria-label={t("Glow")}>
 						<Switch checked={editing!.target.glow.on} onCheckedChange={setGlow} />
 					</label>
 				{/snippet}
@@ -128,13 +130,13 @@
 					<GlowMap g={onScreen} target={editing.target} />
 				</div>
 			</Section>
-			<Section card={false} muted title="Grain" collapsible={false}>
+			<Section card={false} muted title={t("Grain")} collapsible={false}>
 				<div class="rows">
 					<GrainControl g={onScreen} target={editing.target} />
 				</div>
 			</Section>
 		{/if}
-		<Section card={false} muted title="Details" collapsible={false}>
+		<Section card={false} muted title={t("Details")} collapsible={false}>
 			<div class="rows">
 				{#each details as setting (setting.context.key)}
 					<SettingRow {setting} />
