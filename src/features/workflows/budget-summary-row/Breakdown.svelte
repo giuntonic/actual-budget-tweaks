@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import { dateLocale } from "@lib/i18n";
 	export interface BreakdownTotals {
 		toBudget: number;
 		available: number;
@@ -54,7 +55,7 @@
 	const prevMonthName = $derived.by(() => {
 		const y = Number(sheet.slice(6, 10));
 		const m = Number(sheet.slice(10, 12));
-		return new Date(y, m - 2, 1).toLocaleString(undefined, { month: "short" });
+		return new Date(y, m - 2, 1).toLocaleString(dateLocale(), { month: "short" });
 	});
 </script>
 

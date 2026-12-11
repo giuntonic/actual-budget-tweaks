@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
 	import { t as tr } from "@lib/i18n";
 	import { scaleBand, scaleLinear } from "d3";
 	import { fmtMoney } from "@lib/format/currency";
@@ -57,12 +58,12 @@
 
 	function shortMonth(key: string): string {
 		const [y, m] = key.split("-").map(Number);
-		return new Date(y, m - 1, 1).toLocaleString(undefined, { month: "short" });
+		return new Date(y, m - 1, 1).toLocaleString(dateLocale(), { month: "short" });
 	}
 
 	function longMonth(key: string): string {
 		const [y, m] = key.split("-").map(Number);
-		return new Date(y, m - 1, 1).toLocaleString(undefined, { month: "long", year: "numeric" });
+		return new Date(y, m - 1, 1).toLocaleString(dateLocale(), { month: "long", year: "numeric" });
 	}
 </script>
 

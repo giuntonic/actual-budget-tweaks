@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
 	import { t as tr } from "@lib/i18n";
 	import CategoryPicker from "@lib/components/CategoryPicker.svelte";
 	import Row from "@lib/components/panel/Row.svelte";
@@ -104,14 +105,14 @@
 		const days = Math.round(
 			(new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86_400_000,
 		);
-		const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+		const time = d.toLocaleTimeString(dateLocale(), { hour: "numeric", minute: "2-digit" });
 		if (days === 0) {
 			return `Today, ${time}`;
 		}
 		if (days === 1) {
 			return `Yesterday, ${time}`;
 		}
-		return `${d.toLocaleDateString("en-US", { weekday: "short" })}, ${formatDayMonth(d)}`;
+		return `${d.toLocaleDateString(dateLocale(), { weekday: "short" })}, ${formatDayMonth(d)}`;
 	}
 
 	const shortDate = (iso: string) => formatDayMonth(iso);

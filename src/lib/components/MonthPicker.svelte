@@ -105,7 +105,7 @@
 
 <button
 	type="button"
-	class={variant === "field" ? t("field abt-input") : "title"}
+	class={variant === "field" ? "field abt-input" : "title"}
 	class:is-compact={variant === "compact"}
 	aria-haspopup="dialog"
 	aria-expanded={open}

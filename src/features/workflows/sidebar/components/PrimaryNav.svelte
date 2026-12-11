@@ -114,7 +114,7 @@
 		<span class="nav-label">{t(settingsItem.label)}</span>
 		<span class="nav-caret">
 			<ChevronDown
-				class={moreExpanded ? "caret" : t("caret collapsed")}
+				class={moreExpanded ? "caret" : "caret collapsed"}
 				color="var(--abt-ink-5)"
 				strokeWidth={3}
 			/>

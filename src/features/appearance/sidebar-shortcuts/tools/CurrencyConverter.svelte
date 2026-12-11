@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
 	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { onMount } from "svelte";
@@ -54,7 +55,7 @@
 				throw new Error("Failed to fetch");
 			}
 			rates = res.data.rates;
-			lastUpdated = new Date().toLocaleTimeString();
+			lastUpdated = new Date().toLocaleTimeString(dateLocale());
 			convert();
 		} catch {
 			error = "Failed to fetch rates";

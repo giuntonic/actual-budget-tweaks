@@ -501,7 +501,7 @@
 						onclick={() => toggle(section.label)}
 					>
 						<ChevronDown
-							class={collapsed[section.label] ? t("caret collapsed") : "caret"}
+							class={collapsed[section.label] ? "caret collapsed" : "caret"}
 							color="var(--abt-ink-5)"
 							strokeWidth={3}
 						/>

@@ -1,3 +1,4 @@
+import { dateLocale } from "@lib/i18n";
 import { t } from "@lib/i18n";
 import { query, send } from "@lib/actual/actual-api";
 import { fmtMoney } from "@lib/format/currency";
@@ -339,7 +340,7 @@ function formatRecurrence(r: Recurrence): string {
 		return `${every} on the ${ordinal(d)}`;
 	}
 	if (r.frequency === "weekly") {
-		return `${every} on ${start.toLocaleDateString(undefined, { weekday: "long" })}`;
+		return `${every} on ${start.toLocaleDateString(dateLocale(), { weekday: "long" })}`;
 	}
 	if (r.frequency === "yearly") {
 		return `${every} on ${formatDayMonth(r.start)}`;

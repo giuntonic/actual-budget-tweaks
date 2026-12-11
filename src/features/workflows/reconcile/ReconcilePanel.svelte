@@ -202,7 +202,7 @@
 				<Callout tone="positive">
 					{t("Locked {locked} {n1}.", {
 						locked: finished.locked,
-						n1: finished.locked === 1 ? "transaction" : "transactions",
+						n1: t(finished.locked === 1 ? "transaction" : "transactions"),
 					})}
 				</Callout>
 			</Section>
@@ -416,7 +416,7 @@
 					<Callout tone="positive">
 						{t("Matches your statement. Finishing locks {checked} {n1}.", {
 							checked: reconcile.checked,
-							n1: reconcile.checked === 1 ? "transaction" : "transactions",
+							n1: t(reconcile.checked === 1 ? "transaction" : "transactions"),
 						})}
 					</Callout>
 				{:else if uncleared === 0}

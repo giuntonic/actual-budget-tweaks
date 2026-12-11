@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
 	import { t as tr } from "@lib/i18n";
 	import { runway, usesGoalTemplates } from "@features/workflows/template-plan/overview";
 	import { templatePlanState } from "@features/workflows/template-plan/state.svelte";
@@ -183,7 +184,7 @@
 
 	const monthName = (key: string, year = false) => {
 		const [y, m] = key.split("-").map(Number);
-		return new Date(y, m - 1, 1).toLocaleDateString(undefined, {
+		return new Date(y, m - 1, 1).toLocaleDateString(dateLocale(), {
 			month: "short",
 			year: year ? "numeric" : undefined,
 		});
@@ -238,7 +239,7 @@
 							class="sr__chip sr__wide abt-num"
 							title={tr("{n1} {n2} than {when}", {
 								n1: fmtMoney(Math.abs(diff)),
-								n2: diff < 0 ? "less" : "more",
+								n2: tr(diff < 0 ? "less" : "more"),
 								when,
 							})}
 							>{diff < 0 ? "↓" : "↑"}

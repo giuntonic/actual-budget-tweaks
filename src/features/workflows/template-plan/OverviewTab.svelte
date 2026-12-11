@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
 	import { t as tr } from "@lib/i18n";
 	import { scrollLaidOutIntoView } from "@lib/dom/dom";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
@@ -83,8 +84,8 @@
 	}
 
 	/** Actual's notes write the day as "November 08"; anything else is shown as written. */
-	const monthName = new Intl.DateTimeFormat(undefined, { month: "long" });
-	const shortMonthName = new Intl.DateTimeFormat(undefined, { month: "short" });
+	const monthName = new Intl.DateTimeFormat(dateLocale(), { month: "long" });
+	const shortMonthName = new Intl.DateTimeFormat(dateLocale(), { month: "short" });
 	const prevMonth = $derived.by(() => {
 		if (!data) {
 			return "";
@@ -92,7 +93,7 @@
 		const { year, month } = parseMonth(data.monthKey);
 		return shortMonthName.format(new Date(year, month - 1));
 	});
-	const goalMonth = new Intl.DateTimeFormat(undefined, { month: "short", year: "numeric" });
+	const goalMonth = new Intl.DateTimeFormat(dateLocale(), { month: "short", year: "numeric" });
 
 	const monthLabel = (key: string) => {
 		const { year, month } = parseMonth(key);
@@ -573,7 +574,7 @@
 						<strong class="abt-privacy-number">{fmtMoney(total)}</strong>
 						{tr("moved in {length} {n1}", {
 							length: between.length,
-							n1: between.length === 1 ? "move" : "moves",
+							n1: tr(between.length === 1 ? "move" : "moves"),
 						})}
 					</p>
 				{:else}

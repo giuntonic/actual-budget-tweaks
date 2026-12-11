@@ -82,16 +82,18 @@
 			<Callout tone="positive">{tr("No categories have an automation.")}</Callout>
 		{:else if data.watermark == null}
 			<Callout tone="positive">
-				{tr("All {length} tier{n1} funded by the overwrite plan.", {
-					length: data.tiers.length,
-					n1: data.tiers.length === 1 ? "" : "s",
-				})}
+				{tr(
+					data.tiers.length === 1
+						? "All {length} tier funded by the overwrite plan."
+						: "All {length} tiers funded by the overwrite plan.",
+					{ length: data.tiers.length },
+				)}
 			</Callout>
 		{:else}
 			{@const watermarkTier = data.tiers.find((t) => t.priority === data.watermark)}
 			{@const fundedThrough =
 				data.highestFundedPriority != null
-					? `Funded through priority ${data.highestFundedPriority}. `
+					? tr("Funded through priority {priority}. ", { priority: data.highestFundedPriority })
 					: ""}
 			{#if watermarkTier?.status === "partial"}
 				<Callout tone="warning">
@@ -113,10 +115,12 @@
 		<Callout>
 			{#if data.usedDryRun}
 				{#if (data.fallbackCount ?? 0) > 0}
-					{tr("Assumes month-wide overwrite; {fallbackCount} categor{n1} goal-cell estimates.", {
-						fallbackCount: data.fallbackCount,
-						n1: data.fallbackCount === 1 ? "y uses" : "ies use",
-					})}
+					{tr(
+						data.fallbackCount === 1
+							? "Assumes month-wide overwrite; {fallbackCount} category uses goal-cell estimates."
+							: "Assumes month-wide overwrite; {fallbackCount} categories use goal-cell estimates.",
+						{ fallbackCount: data.fallbackCount },
+					)}
 				{:else}
 					{tr("Assumes month-wide overwrite with budget template.")}
 				{/if}
@@ -133,9 +137,8 @@
 				title={priorityLabel(tier.priority)}
 				open={!isTierCollapsed(tier)}
 				onToggle={(open) => setTierOpen(tier, open)}
-				count={tr("{length} cat{n1}", {
+				count={tr(tier.rows.length === 1 ? "{length} category" : "{length} categories", {
 					length: tier.rows.length,
-					n1: tier.rows.length === 1 ? "" : "s",
 				})}
 			>
 				{#snippet badges()}<Badge tone={badge.tone}>{tr(badge.label)}</Badge>{/snippet}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
 	import { t as tr } from "@lib/i18n";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import type { BudgetMove } from "@lib/actual/budget-moves";
@@ -51,7 +52,10 @@
 		if (!y || !m) {
 			return month;
 		}
-		return new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" });
+		return new Date(y, m - 1, 1).toLocaleDateString(dateLocale(), {
+			month: "short",
+			year: "numeric",
+		});
 	}
 
 	function percentCategoryLabel(category: string): string {
@@ -164,7 +168,7 @@
 									{tr("{n1} every {amount} {n2}", {
 										n1: fmtMoney(Math.round(d.amount * 100)),
 										amount: d.period.amount,
-										n2: pluralize(d.period.amount, d.period.period),
+										n2: tr(pluralize(d.period.amount, d.period.period)),
 									})}{#if d.limit}{tr(", up to {n1}", {
 											n1: fmtMoney(Math.round(d.limit * 100)),
 										})}{/if}
@@ -195,7 +199,7 @@
 							{:else if d.type === "copy"}
 								{tr("Same as {lookBack} {n1} ago", {
 									lookBack: d.lookBack,
-									n1: pluralize(d.lookBack, "month"),
+									n1: tr(pluralize(d.lookBack, "month")),
 								})}{#if d.limit}{tr(", up to")}
 									<span class="abt-privacy-number">{fmtMoney(Math.round(d.limit * 100))}</span>{/if}
 							{:else if d.type === "remainder"}

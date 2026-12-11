@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
 	import { t } from "@lib/i18n";
 	import Section from "@lib/components/panel/Section.svelte";
 	import Icon from "@lib/components/Icon.svelte";
@@ -32,7 +33,7 @@
 
 	const monthName = (key: string, style: "long" | "short", year = false) => {
 		const [y, m] = key.split("-").map(Number);
-		return new Date(y, m - 1, 1).toLocaleDateString(undefined, {
+		return new Date(y, m - 1, 1).toLocaleDateString(dateLocale(), {
 			month: style,
 			year: year ? "numeric" : undefined,
 		});

@@ -1,3 +1,4 @@
+import { dateLocale } from "@lib/i18n";
 import { onSyncedPref, query } from "@lib/actual/actual-api";
 import { createLogger } from "@lib/logger";
 
@@ -81,7 +82,7 @@ export function formatDate(value: Date | string): string {
 export function formatDayMonth(value: Date | string, month: "short" | "long" = "short"): string {
 	watchDatePrefs();
 	const d = toDate(value);
-	const name = d.toLocaleString("en-US", { month });
+	const name = d.toLocaleString(dateLocale(), { month });
 	return prefs.dateFormat.startsWith("dd") ? `${d.getDate()} ${name}` : `${name} ${d.getDate()}`;
 }
 
