@@ -5,6 +5,11 @@ export const ptBR: Record<string, string> = {
 	"Language of ABT's own panels and settings. Actual's own text doesn't change.":
 		"Idioma dos painéis e das configurações do ABT. O texto do próprio Actual não muda.",
 	Automatic: "Automático (idioma do navegador)",
+	// workflows/template-plan (rótulos dentro de templates)
+	Overview: "Visão geral",
+	Breakdown: "Detalhamento",
+	"Priority plan": "Plano de prioridade",
+	"Budgeted, not spent yet": "Orçado, ainda não gasto",
 	// entrypoints/popup
 	"Actual Budget Tweaks on": "Actual Budget Tweaks ativado",
 	"Actual URL": "URL do Actual",

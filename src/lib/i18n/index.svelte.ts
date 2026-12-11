@@ -21,6 +21,15 @@ function resolve(choice: LocaleChoice | undefined): Locale {
 }
 
 let locale = $state<Locale>(fromBrowser());
+
+// Development builds list each string that has no translation once, so gaps show up while testing.
+const reported = new Set<string>();
+function reportMissing(text: string): void {
+	if (!reported.has(text) && /[A-Za-z]{3}/.test(text) && !/^[\w.-]+$/.test(text)) {
+		reported.add(text);
+		console.debug("[abt-i18n] untranslated:", text);
+	}
+}
 let started = false;
 
 /** Follows the stored language choice from any tab or view. Safe to call more than once. */
@@ -57,6 +66,9 @@ type Vars = Record<string, string | number | null | undefined>;
 export function t(text: string, vars?: Vars): string {
 	startI18n();
 	const found = dictionaries[locale][text] ?? text;
+	if (import.meta.env.DEV && locale !== "en" && found === text) {
+		reportMissing(text);
+	}
 	if (!vars) {
 		return found;
 	}
