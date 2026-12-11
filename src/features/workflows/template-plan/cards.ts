@@ -8,6 +8,7 @@ export const OVERVIEW_CARDS = [
 	{ id: "spend-by-category", label: "Spending by category" },
 	{ id: "budget-vs-actual", label: "Budgeted vs. spent" },
 	{ id: "cash-flow", label: "Income and expenses" },
+	{ id: "net-worth", label: "Net worth" },
 	{ id: "trend", label: "Over / under budget" },
 	{ id: "moves", label: "Reassigned" },
 	{ id: "coming-up", label: "Coming up" },

@@ -1,3 +1,4 @@
+import { loadNetWorth } from "./net-worth";
 import { isPanelPersistedOpen, sidepanel, wasPanelPersistedOpen } from "@features/core/side-panel";
 import { defineSetting } from "@features/types";
 import { BUDGET_LINK, BUDGET_TABLE } from "@lib/actual-dom";
@@ -593,6 +594,7 @@ async function loadOverview(sheet: string): Promise<{
 		hasTemplates: cats.some((c) => templates.has(c.id)),
 		income: summarizeIncome(cats, cells, trend),
 		categorySpend: categorySpending(cats, cells),
+		netWorth: await loadNetWorth(months).catch(() => []),
 		moves,
 		aheadTemplateNeeds: null,
 	};

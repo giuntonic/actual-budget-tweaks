@@ -13,6 +13,7 @@
 		ChartPie,
 		ChartBarBig,
 		ChartSpline,
+		ChartArea,
 		Clock,
 		GripVertical,
 		ListChecks,
@@ -40,6 +41,7 @@
 		"spend-by-category": ChartPie,
 		"budget-vs-actual": ChartBarBig,
 		"cash-flow": ChartSpline,
+		"net-worth": ChartArea,
 		"coming-up": Clock,
 	};
 

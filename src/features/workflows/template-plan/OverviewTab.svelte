@@ -34,6 +34,7 @@
 	import DonutChart from "./DonutChart.svelte";
 	import BudgetVsActual from "./BudgetVsActual.svelte";
 	import CashFlowChart from "./CashFlowChart.svelte";
+	import NetWorthChart from "./NetWorthChart.svelte";
 
 	const data = $derived(templatePlanState.overviewData);
 	const useGoalTemplates = $derived(!!data && usesGoalTemplates(data));
@@ -466,6 +467,12 @@
 		</Section>
 	{/snippet}
 
+	{#snippet netWorthCard()}
+		<Section title={tr("Net worth")}>
+			<NetWorthChart points={data.netWorth} />
+		</Section>
+	{/snippet}
+
 	{#snippet trendCard()}
 		{#if data.trend.length > 0}
 			<Section title={tr("Over / under budget")}>
@@ -740,6 +747,7 @@
 		(id !== "trend" || data.trend.length > 0) &&
 		(id !== "spend-by-category" || data.categorySpend.some((r) => r.spent > 0)) &&
 		(id !== "budget-vs-actual" || data.categorySpend.length > 0) &&
+		(id !== "net-worth" || data.netWorth.length > 1) &&
 		(id !== "cash-flow" || data.trend.some((m) => m.income > 0 || m.spent > 0))}
 	<!-- While the card menu is open, cards with nothing to show stand in, so moving them shows. -->
 	{@const availableCards =
@@ -753,7 +761,7 @@
 			<div class="abt-tab-overview-empty-row">
 				{id === "next-month"
 					? tr("Months ahead is in the summary row above the budget")
-					: id === "trend" || id === "cash-flow"
+					: id === "trend" || id === "cash-flow" || id === "net-worth"
 						? tr("Shows once there's a month of history")
 						: id === "spend-by-category" || id === "budget-vs-actual"
 							? tr("Shows once something is budgeted or spent")
@@ -791,6 +799,8 @@
 				{@render budgetVsActualCard()}
 			{:else if id === "cash-flow"}
 				{@render cashFlowCard()}
+			{:else if id === "net-worth"}
+				{@render netWorthCard()}
 			{:else if id === "trend"}
 				{@render trendCard()}
 			{:else if id === "coming-up"}

@@ -7,6 +7,8 @@ export const ptBR: Record<string, string> = {
 	Automatic: "Automático (idioma do navegador)",
 	// workflows/template-plan (gráficos)
 	"Spending by category": "Gastos por categoria",
+	"Net worth": "Patrimônio",
+	"Change over the period": "Variação no período",
 	"Budgeted vs. spent": "Orçado × gasto",
 	"Income and expenses": "Receitas e despesas",
 	"Income and expenses per month": "Receitas e despesas por mês",
