@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Switch from "@lib/components/Switch.svelte";
 
 	let {
@@ -23,19 +24,19 @@
 	const pick = (b: Base, f: boolean) => onPick(VALUES[b][f ? 1 : 0]);
 </script>
 
-<div class="abt-seg abt-seg--sm" role="group" aria-label="Privacy style">
+<div class="abt-seg abt-seg--sm" role="group" aria-label={t("Privacy style")}>
 	<button type="button" aria-pressed={base === "script"} onclick={() => pick("script", isFixed)}>
-		Scribbled
+		{t("Scribbled")}
 	</button>
 	<button type="button" aria-pressed={base === "dots"} onclick={() => pick("dots", isFixed)}>
-		Dots
+		{t("Dots")}
 	</button>
 </div>
 
 <label class="abt-setting pp-fixed">
 	<span class="abt-setting__text">
-		<span class="abt-setting__label">Same length for every amount</span>
-		<span class="abt-setting__desc">Hides how big each amount is.</span>
+		<span class="abt-setting__label">{t("Same length for every amount")}</span>
+		<span class="abt-setting__desc">{t("Hides how big each amount is.")}</span>
 	</span>
 	<Switch checked={isFixed} onCheckedChange={(f) => pick(base, f)} />
 </label>

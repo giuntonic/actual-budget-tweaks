@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { customizeSidebar, customizeState, finishCustomizing } from "../lib/customize.svelte";
 
@@ -10,9 +11,9 @@
 	<span class="abt-setting__head">
 		<span class="abt-setting__icon"><Icon name="sliders" size={15} /></span>
 		<span class="abt-setting__text">
-			<span class="abt-setting__label">Customize sidebar</span>
+			<span class="abt-setting__label">{t("Customize sidebar")}</span>
 			<span class="abt-setting__desc"
-				>Opens the sidebar's layout, density, search and shortcut settings.</span
+				>{t("Opens the sidebar's layout, density, search and shortcut settings.")}</span
 			>
 		</span>
 	</span>
@@ -24,7 +25,7 @@
 		aria-expanded={customizeState.editing}
 		onclick={() => (customizeState.editing ? finishCustomizing() : customizeSidebar())}
 	>
-		Customize
+		{t("Customize")}
 	</button>
 </div>
 

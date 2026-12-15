@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { CircleCheck, Lock } from "@lucide/svelte";
 	import { fmtNumber } from "@lib/format/currency";
 
@@ -30,7 +31,7 @@
 			class:uncat={highlight && !row.category}
 		>
 			<span class="mt__payee">{row.payee}</span>
-			<span class="mt__cat" class:empty={!row.category}>{row.category || "Categorize"}</span>
+			<span class="mt__cat" class:empty={!row.category}>{row.category || t("Categorize")}</span>
 			<span
 				class="mt__amt"
 				class:pos={colors && row.amount > 0}

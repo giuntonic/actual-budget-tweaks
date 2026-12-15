@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Section from "@lib/components/panel/Section.svelte";
 	import { SvelteMap } from "svelte/reactivity";
 
@@ -42,11 +43,11 @@
 
 <div>
 	<p class="sp__note">{note}</p>
-	<Section title="Groups" count={groups.length}>
+	<Section title={t("Groups")} count={groups.length}>
 		{#each groups as group (group[0])}
 			{@const target = keep.get(group[0]) ?? group[0]}
 			<div class="sp__group">
-				<div class="sp__names" role="radiogroup" aria-label="Name to keep">
+				<div class="sp__names" role="radiogroup" aria-label={t("Name to keep")}>
 					{#each group as id (id)}
 						<button
 							type="button"
@@ -67,7 +68,7 @@
 						class="abt-btn abt-btn--sm abt-btn--ghost"
 						onclick={() => onPick(group)}
 					>
-						Show
+						{t("Show")}
 					</button>
 					<button
 						type="button"
@@ -75,12 +76,12 @@
 						disabled={busy !== null}
 						onclick={() => merge(group)}
 					>
-						{busy === group[0] ? "Merging…" : `Merge into ${nameOf(target)}`}
+						{busy === group[0] ? t("Merging…") : t("Merge into {n1}", { n1: nameOf(target) })}
 					</button>
 				</div>
 			</div>
 		{:else}
-			<p class="sp__empty">No payees look alike.</p>
+			<p class="sp__empty">{t("No payees look alike.")}</p>
 		{/each}
 	</Section>
 </div>

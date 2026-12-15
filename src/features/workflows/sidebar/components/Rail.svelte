@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { sidebarClosedAccounts } from "@features/appearance/sidebar-closed-accounts";
 	import { isOverlayOpen, leaveOverlay } from "@features/core/overlay-page";
 	import { graphView, openGraphView } from "@features/workflows/graph-view";
@@ -340,7 +341,7 @@
 	type="button"
 	class="rail-icon"
 	onclick={onSearch}
-	aria-label="Search"
+	aria-label={t("Search")}
 	use:tooltip={{ text: "Search", keys: isMac() ? "⌘ K" : "Ctrl K" }}
 >
 	<Search strokeWidth={1.5} />
@@ -352,7 +353,7 @@
 			class="rail-icon"
 			class:active={isActive(item.page)}
 			onclick={() => go(item.page)}
-			aria-label={item.label}
+			aria-label={t(item.label)}
 			use:tooltip={item.label}
 		>
 			<item.icon strokeWidth={1.5} />
@@ -364,7 +365,7 @@
 			class="rail-icon"
 			class:active={isActive(Page.Calendar)}
 			onclick={() => openCalendar()}
-			aria-label="Calendar"
+			aria-label={t("Calendar")}
 			use:tooltip={"Calendar"}
 		>
 			<CalendarDays strokeWidth={1.5} />
@@ -376,7 +377,7 @@
 			class="rail-icon"
 			class:active={isActive(Page.Graph)}
 			onclick={openGraphView}
-			aria-label="Graph"
+			aria-label={t("Graph")}
 			use:tooltip={"Graph"}
 		>
 			<Network strokeWidth={1.5} />
@@ -387,7 +388,7 @@
 			type="button"
 			class="rail-icon"
 			class:active={moreActive || moreOpen}
-			aria-label={settingsItem.label}
+			aria-label={t(settingsItem.label)}
 			aria-expanded={moreOpen}
 			onclick={toggleMore}
 			use:tooltip={settingsItem.label}
@@ -405,7 +406,7 @@
 				class="rail-icon"
 				class:active={isActive(item.page)}
 				onclick={() => go(item.page)}
-				aria-label={item.label}
+				aria-label={t(item.label)}
 				use:tooltip={item.label}
 			>
 				<item.icon strokeWidth={1.5} />
@@ -427,7 +428,7 @@
 				}}
 			>
 				<item.icon strokeWidth={1.5} />
-				<span>{item.label}</span>
+				<span>{t(item.label)}</span>
 			</button>
 		{/each}
 		<button
@@ -440,7 +441,7 @@
 			}}
 		>
 			<tweaksItem.icon strokeWidth={1.5} />
-			<span>{tweaksItem.label}</span>
+			<span>{t(tweaksItem.label)}</span>
 		</button>
 	</div>
 {/if}
@@ -467,7 +468,10 @@
 							type="button"
 							class="rfolder-wrap"
 							class:selected={items.some((a) => isAccountSelected(a.id))}
-							aria-label="{group.label}, {items.length} accounts"
+							aria-label={t("{label}, {length} accounts", {
+								label: group.label,
+								length: items.length,
+							})}
 							aria-expanded="false"
 							use:tooltip={group.label.toUpperCase()}
 							onclick={() => toggleGroup(group.id)}
@@ -483,7 +487,7 @@
 							<button
 								type="button"
 								class="rfolder-head"
-								aria-label="Collapse {group.label}"
+								aria-label={t("Collapse {label}", { label: group.label })}
 								aria-expanded="true"
 								use:tooltip={group.label.toUpperCase()}
 								onclick={() => toggleGroup(group.id)}
@@ -508,7 +512,7 @@
 			type="button"
 			class="rail-icon"
 			onclick={onTogglePanel}
-			aria-label={panelCollapsed ? "Show accounts panel" : "Hide accounts panel"}
+			aria-label={panelCollapsed ? t("Show accounts panel") : t("Hide accounts panel")}
 			use:tooltip={panelCollapsed ? "Show accounts panel" : "Hide accounts panel"}
 		>
 			{#if panelCollapsed}
@@ -522,7 +526,7 @@
 			type="button"
 			class="rail-icon"
 			onclick={addAccount}
-			aria-label="Add account"
+			aria-label={t("Add account")}
 			use:tooltip={"Add account"}
 		>
 			<Plus strokeWidth={2.2} />
@@ -531,7 +535,7 @@
 			type="button"
 			class="rail-icon"
 			onclick={onExpand}
-			aria-label="Expand sidebar"
+			aria-label={t("Expand sidebar")}
 			use:tooltip={"Expand sidebar"}
 		>
 			<PanelLeftOpen strokeWidth={1.5} />

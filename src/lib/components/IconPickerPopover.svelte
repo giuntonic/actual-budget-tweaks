@@ -8,6 +8,7 @@
 </script>
 
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { onOutsideClick } from "@lib/dom/popover";
 	import { getFaviconUrl } from "@lib/dom/favicon";
 	import {
@@ -250,14 +251,20 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<div class="pop abt-popover" {style} bind:this={popoverEl} role="dialog" aria-label="Icon picker">
+<div
+	class="pop abt-popover"
+	{style}
+	bind:this={popoverEl}
+	role="dialog"
+	aria-label={tr("Icon picker")}
+>
 	<Tabs tabs={TABS} bind:value={activeTab} --abt-tabs-bg="none" --abt-tabs-pad="var(--abt-space-3)">
 		{#snippet trailing()}
 			<button
 				type="button"
 				class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 				onclick={onClose}
-				aria-label="Close"
+				aria-label={tr("Close")}
 			>
 				<X size={14} />
 			</button>
@@ -272,7 +279,7 @@
 				<input
 					class="search__input"
 					type="text"
-					placeholder="Search emoji…"
+					placeholder={tr("Search emoji…")}
 					bind:value={emojiSearch}
 				/>
 			</label>
@@ -304,7 +311,7 @@
 							>
 						{/each}
 					</div>
-					{#if filteredEmoji.length === 0}<p class="hint hint--empty">No results</p>{/if}
+					{#if filteredEmoji.length === 0}<p class="hint hint--empty">{tr("No results")}</p>{/if}
 				{:else}
 					{#each groups as g (g.name)}
 						<div data-group={g.name}>
@@ -334,7 +341,7 @@
 				<input
 					class="search__input"
 					type="text"
-					placeholder="Search icons…"
+					placeholder={tr("Search icons…")}
 					bind:value={glyphSearch}
 				/>
 			</label>
@@ -351,7 +358,7 @@
 						</button>
 					{/each}
 				</div>
-				{#if shownGlyphs.length === 0}<p class="hint hint--empty">No results</p>{/if}
+				{#if shownGlyphs.length === 0}<p class="hint hint--empty">{tr("No results")}</p>{/if}
 			</div>
 		</div>
 
@@ -378,11 +385,11 @@
 					onclick={() => logoLoaded && onSelect({ type: "url", value: logoUrl! })}
 				>
 					{#if logoError}
-						<span class="logo-preview__err">No logo found</span>
+						<span class="logo-preview__err">{tr("No logo found")}</span>
 					{:else}
 						<img
 							src={logoUrl}
-							alt="logo"
+							alt={tr("logo")}
 							onload={() => {
 								logoLoaded = true;
 								logoError = false;
@@ -392,11 +399,11 @@
 								logoError = true;
 							}}
 						/>
-						{#if logoLoaded}<span class="logo-preview__hint">Click to use</span>{/if}
+						{#if logoLoaded}<span class="logo-preview__hint">{tr("Click to use")}</span>{/if}
 					{/if}
 				</button>
 			{:else}
-				<p class="hint">Type a domain name to fetch its logo</p>
+				<p class="hint">{tr("Type a domain name to fetch its logo")}</p>
 			{/if}
 		</div>
 
@@ -430,11 +437,11 @@
 				ondrop={handleDrop}
 			>
 				{#if uploadedDataUrl}
-					<img src={uploadedDataUrl} alt="preview" class="dropzone__img" />
-					<span class="dropzone__hint">Click to replace</span>
+					<img src={uploadedDataUrl} alt={tr("preview")} class="dropzone__img" />
+					<span class="dropzone__hint">{tr("Click to replace")}</span>
 				{:else}
 					<Upload size={20} class="dropzone__icon" />
-					<span class="dropzone__label">Drop image or click to browse</span>
+					<span class="dropzone__label">{tr("Drop image or click to browse")}</span>
 				{/if}
 			</div>
 			{#if uploadedDataUrl}
@@ -442,7 +449,7 @@
 					type="button"
 					class="abt-btn abt-tone-accent wide"
 					onclick={() => onSelect({ type: "dataUrl", value: uploadedDataUrl! })}
-					>Use this image</button
+					>{tr("Use this image")}</button
 				>
 			{/if}
 		</div>
@@ -454,7 +461,7 @@
 			<button
 				type="button"
 				class="abt-btn abt-btn--sm abt-btn--ghost abt-tone-danger wide"
-				onclick={onRemove}>Remove icon</button
+				onclick={onRemove}>{tr("Remove icon")}</button
 			>
 		</div>
 	{/if}

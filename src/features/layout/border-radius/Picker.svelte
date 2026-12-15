@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	let {
 		options,
 		selected,
@@ -25,7 +26,7 @@
 			<div class="rp-preview">
 				<div class="rp-box" style="border-top-right-radius: {opt.value}"></div>
 			</div>
-			<span class="rp-label">{opt.label}</span>
+			<span class="rp-label">{t(opt.label)}</span>
 		</button>
 	{/each}
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import PreviewPair from "./PreviewPair.svelte";
 
 	const TAGS = [
@@ -10,7 +11,7 @@
 <PreviewPair>
 	{#snippet sample(on)}
 		<div class="notes">
-			<span class="notes__text">Dinner with Sam</span>
+			<span class="notes__text">{t("Dinner with Sam")}</span>
 			{#each TAGS as tag (tag.name)}
 				<span class="tag" class:styled={on} style:--tag={tag.color}>
 					{#if on}<span class="tag__hash">#</span>{tag.name}{:else}#{tag.name}{/if}

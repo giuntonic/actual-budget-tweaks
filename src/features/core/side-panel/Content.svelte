@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { clamp } from "@lib/math";
 	import { X } from "@lucide/svelte";
 	import { panelState } from "./panel-state.svelte";
@@ -126,7 +127,7 @@
 	class:is-dragging={dragging}
 	role="separator"
 	aria-orientation="vertical"
-	aria-label="Resize panel (double-click to reset)"
+	aria-label={t("Resize panel (double-click to reset)")}
 	use:resizeHandle
 	ondblclick={resetWidth}
 >
@@ -153,13 +154,13 @@
 				onpointerenter={(e) =>
 					(titleClipped = e.currentTarget.scrollWidth > e.currentTarget.clientWidth)}
 			>
-				{panelState.title}
+				{t(panelState.title)}
 			</h2>
 		{/if}
 		<button
 			class="abt-side-drawer-close-button abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 			type="button"
-			aria-label="Close"
+			aria-label={t("Close")}
 			onclick={onClose}
 		>
 			<X size={16} aria-hidden="true" />

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { calculate, send } from "@lib/actual/actual-api";
 	import { openPanel } from "./panel";
@@ -91,9 +92,9 @@
 >
 	<Icon name="listChecks" size={15} />
 	{#if active}
-		<span>Reconciling…</span>
+		<span>{t("Reconciling…")}</span>
 	{:else}
-		<span>Reconcile</span>
+		<span>{t("Reconcile")}</span>
 		{#if loaded && !upToDate}<span class="rb__age">{age}</span>{/if}
 	{/if}
 </button>

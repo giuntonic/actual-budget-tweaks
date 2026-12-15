@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
+	import { t as tr } from "@lib/i18n";
 	import { runway, usesGoalTemplates } from "@features/workflows/template-plan/overview";
 	import { templatePlanState } from "@features/workflows/template-plan/state.svelte";
 	import RollingNumber from "@lib/components/RollingNumber.svelte";
@@ -182,7 +184,7 @@
 
 	const monthName = (key: string, year = false) => {
 		const [y, m] = key.split("-").map(Number);
-		return new Date(y, m - 1, 1).toLocaleDateString(undefined, {
+		return new Date(y, m - 1, 1).toLocaleDateString(dateLocale(), {
 			month: "short",
 			year: year ? "numeric" : undefined,
 		});
@@ -235,23 +237,36 @@
 							: compare.month}
 						<span
 							class="sr__chip sr__wide abt-num"
-							title="{fmtMoney(Math.abs(diff))} {diff < 0 ? 'less' : 'more'} than {when}"
+							title={tr("{n1} {n2} than {when}", {
+								n1: fmtMoney(Math.abs(diff)),
+								n2: tr(diff < 0 ? "less" : "more"),
+								when,
+							})}
 							>{diff < 0 ? "↓" : "↑"}
-							<span class="abt-privacy-number">{fmtMoney(Math.abs(diff))}</span> vs {compare.month}</span
+							<span class="abt-privacy-number">{fmtMoney(Math.abs(diff))}</span>
+							{tr("vs {month}", { month: compare.month })}</span
 						>
 					{/if}
 				</span>
 				<span class="sr__sub">
 					{#if spentBudgeted > 0}
-						of <RollingNumber value={spentBudgeted} resetKey={sheet} class="abt-privacy-number" /> budgeted
+						{tr("of")}
+						<RollingNumber value={spentBudgeted} resetKey={sheet} class="abt-privacy-number" />
+						{tr("budgeted")}
 					{:else}
-						Nothing budgeted yet
+						{tr("Nothing budgeted yet")}
 					{/if}
 				</span>
 			{:else if id === "targets"}
 				{#if totals.goals}
 					{@const needs = totals.short.reduce((t, c) => t + c.shortfall, 0)}
-					<span class="sr__row" title="{totals.funded} of {totals.goals} goals funded">
+					<span
+						class="sr__row"
+						title={tr("{funded} of {goals} goals funded", {
+							funded: totals.funded,
+							goals: totals.goals,
+						})}
+					>
 						<span class="sr__bar"><i style:width="{pct(totals.funded, totals.goals)}%"></i></span>
 						<span class="sr__count abt-num"
 							><RollingNumber
@@ -263,31 +278,33 @@
 					</span>
 					<span class="sr__sub">
 						{#if totals.short.length}
-							Needs <RollingNumber value={needs} resetKey={sheet} class="abt-privacy-number" />
+							{tr("Needs")}
+							<RollingNumber value={needs} resetKey={sheet} class="abt-privacy-number" />
 							{#if totals.fromMoves >= needs}
-								· from moving money
+								{tr("· from moving money")}
 							{:else if totals.fromMoves > 0}
-								· <span class="abt-privacy-number">{fmtMoney(totals.fromMoves)}</span> from moving money
+								· <span class="abt-privacy-number">{fmtMoney(totals.fromMoves)}</span>
+								{tr("from moving money")}
 							{/if}
 						{:else}
-							All goals met
+							{tr("All goals met")}
 							{#if totals.settled}
-								· <span class="abt-privacy-number">{fmtMoney(totals.fromMoves)}</span> moved to other
-								categories
+								· <span class="abt-privacy-number">{fmtMoney(totals.fromMoves)}</span>
+								{tr("moved to other categories")}
 							{/if}
 						{/if}
 					</span>
 				{:else}
-					<span class="sr__value abt-num sr__none">None</span>
-					<span class="sr__sub">No goals due this month</span>
+					<span class="sr__value abt-num sr__none">{tr("None")}</span>
+					<span class="sr__sub">{tr("No goals due this month")}</span>
 				{/if}
 			{:else if id === "runway"}
 				{#if tracking}
-					<span class="sr__value abt-num sr__none">Off</span>
-					<span class="sr__sub">Unavailable in tracking budgets</span>
+					<span class="sr__value abt-num sr__none">{tr("Off")}</span>
+					<span class="sr__sub">{tr("Unavailable in tracking budgets")}</span>
 				{:else if !templatePlanState.enabled}
-					<span class="sr__value abt-num sr__none">Off</span>
-					<span class="sr__sub">Turn on Insights to see this</span>
+					<span class="sr__value abt-num sr__none">{tr("Off")}</span>
+					<span class="sr__sub">{tr("Turn on Insights to see this")}</span>
 				{:else if aheadLoading}
 					<!-- Before the answer: until the months ahead are in, it would stop at next month. -->
 					<span class="sr__value abt-skeleton sr__ghost"></span>
@@ -308,17 +325,17 @@
 					</span>
 					<span class="sr__sub">
 						{#if covered}
-							<span class="abt-privacy-number">{fmtMoney(plan!.held)}</span> held
+							<span class="abt-privacy-number">{fmtMoney(plan!.held)}</span> {tr("held")}
 						{:else}
 							<span class="abt-privacy-number"
 								>{fmtMoney(plan!.need! - Math.max(0, plan!.held))}</span
 							>
-							short for {monthName(ahead.months[0].key)}
+							{tr("short for {n1}", { n1: monthName(ahead.months[0].key) })}
 						{/if}
 					</span>
 				{:else}
 					<span class="sr__value abt-num sr__none">—</span>
-					<span class="sr__sub">Not enough to work out next month</span>
+					<span class="sr__sub">{tr("Not enough to work out next month")}</span>
 				{/if}
 			{:else if id === "pinned"}
 				{#if pinned}
@@ -335,18 +352,18 @@
 								><i style:width="{pct(pinned.spent, pinned.budgeted)}%"></i>{#if elapsed !== null}<b
 										class="sr__today"
 										style:left="{elapsed * 100}%"
-										title="Today"
+										title={tr("Today")}
 									></b>{/if}</span
 							>
 						{/if}
 					</span>
 					<span class="sr__sub">
 						<!-- Narrow, "left" moves here from the value, so the figure still says what it is. -->
-						{#if pinned.balance >= 0}<span class="sr__narrow-inline">left ·</span>{/if}
-						<span class="sr__wide">Spent</span>
+						{#if pinned.balance >= 0}<span class="sr__narrow-inline">{tr("left ·")}</span>{/if}
+						<span class="sr__wide">{tr("Spent")}</span>
 						<span class="abt-privacy-number">{fmtMoney(pinned.spent)}</span>
 						{#if pinned.budgeted > 0}
-							of <span class="abt-privacy-number">{fmtMoney(pinned.budgeted)}</span>
+							{tr("of")} <span class="abt-privacy-number">{fmtMoney(pinned.budgeted)}</span>
 						{/if}
 					</span>
 				{:else}
@@ -358,9 +375,9 @@
 							menuOpen = true;
 						}}
 					>
-						Choose what to pin
+						{tr("Choose what to pin")}
 					</button>
-					<span class="sr__sub">Its balance shows here</span>
+					<span class="sr__sub">{tr("Its balance shows here")}</span>
 				{/if}
 			{:else if id === "income"}
 				{#if income}
@@ -378,10 +395,12 @@
 					</span>
 					<span class="sr__sub">
 						{#if income.usual}
-							{Math.round((income.received / income.usual) * 100)}% of your {USUAL_MONTHS}-month
-							usual
+							{tr("{n1}% of your {USUAL_MONTHS}-month usual", {
+								n1: Math.round((income.received / income.usual) * 100),
+								USUAL_MONTHS,
+							})}
 						{:else}
-							Nothing earlier to compare
+							{tr("Nothing earlier to compare")}
 						{/if}
 					</span>
 				{:else}
@@ -394,7 +413,7 @@
 					<span class="sr__value abt-num" class:is-over={held < 0}
 						><RollingNumber value={held} resetKey={sheet} class="abt-privacy-number" /></span
 					>
-					<span class="sr__sub">Left across your categories</span>
+					<span class="sr__sub">{tr("Left across your categories")}</span>
 				{:else}
 					<span class="sr__value abt-skeleton sr__ghost"></span>
 					<span class="sr__sub abt-skeleton sr__ghost"></span>
@@ -405,10 +424,10 @@
 						<span class="sr__change-name">{change.name}</span>
 						+{Math.round(change.rise * 100)}%
 					</span>
-					<span class="sr__sub">vs your {USUAL_MONTHS}-month usual</span>
+					<span class="sr__sub">{tr("vs your {USUAL_MONTHS}-month usual", { USUAL_MONTHS })}</span>
 				{:else if change === null}
-					<span class="sr__value abt-num sr__none">None</span>
-					<span class="sr__sub">No category above its usual</span>
+					<span class="sr__value abt-num sr__none">{tr("None")}</span>
+					<span class="sr__sub">{tr("No category above its usual")}</span>
 				{:else}
 					<span class="sr__value abt-skeleton sr__ghost"></span>
 					<span class="sr__sub abt-skeleton sr__ghost"></span>
@@ -421,7 +440,7 @@
 		type="button"
 		class="sr__swap abt-btn abt-btn--sm abt-btn--icon"
 		class:is-open={menuOpen}
-		aria-label="Change this card"
+		aria-label={tr("Change this card")}
 		aria-haspopup="menu"
 		aria-expanded={menuOpen}
 		onclick={() => {

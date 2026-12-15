@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { arrowStep, dragArea } from "./drag";
 	import {
 		accentLightness,
@@ -234,9 +235,9 @@
 				class="ref"
 				style:left="{at[0]}px"
 				style:top="{at[1]}px"
-				title={ref.title}
+				title={t(ref.title)}
 				data-abt-tip-hint="A faint wash of its hue, turning with it"
-				aria-label="Background: {ref.title.toLowerCase()}"
+				aria-label={t("Background: {n1}", { n1: ref.title.toLowerCase() })}
 				onpointerdown={(e) => e.stopPropagation()}
 				onclick={() => setBackground(ref.hue, DOT_TINT, ref.link)}
 			></button>
@@ -248,10 +249,10 @@
 			style:background={oklchToHex(...backdrop(r.mode, r.baseHue, r.tint))}
 			role="slider"
 			tabindex="0"
-			aria-label="Background color"
+			aria-label={t("Background color")}
 			aria-valuenow={Math.round(r.tint * 100)}
 			aria-valuetext="Background {backgroundWords}"
-			title="Background"
+			title={t("Background")}
 			data-abt-tip-hint="Drag around for hue, outward for more color"
 			onkeydown={onDiscKey}
 		></div>
@@ -262,16 +263,16 @@
 			style:background={g.colors.mauve}
 			role="slider"
 			tabindex="0"
-			aria-label="Accent hue"
+			aria-label={t("Accent hue")}
 			aria-valuenow={Math.round(r.accentHue)}
-			title="Accent: drag around the ring"
+			title={t("Accent: drag around the ring")}
 			onkeydown={onRingKey}
 		></div>
 	</div>
 </div>
 
 <Rail
-	label="Vibrance"
+	label={t("Vibrance")}
 	track={vibranceTrack}
 	min={0}
 	max={1}
@@ -281,8 +282,8 @@
 		(studio.recipe.accentChroma = Math.max(0.02, v * rimChroma(r.mode, r.accentHue)))}
 />
 <Rail
-	label="Shade"
-	ariaLabel="Background shade"
+	label={t("Shade")}
+	ariaLabel={t("Background shade")}
 	track={depthTrack}
 	min={depthRange[0]}
 	max={depthRange[1]}

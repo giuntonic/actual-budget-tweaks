@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import Badge from "@lib/components/panel/Badge.svelte";
 	import Callout from "@lib/components/panel/Callout.svelte";
 	import Row from "@lib/components/panel/Row.svelte";
@@ -57,45 +58,56 @@
 {#if !data}
 	<TabSkeleton tab="priority" />
 {:else if !data.ok}
-	<div class="abt-tab-empty">{data.reason || "Unavailable"}</div>
+	<div class="abt-tab-empty">{data.reason || tr("Unavailable")}</div>
 {:else}
-	<Section title="Plan summary">
-		<Row name="Automation demand" value={fmtMoney(data.totalRequestedCents ?? 0)} />
+	<Section title={tr("Plan summary")}>
+		<Row name={tr("Automation demand")} value={fmtMoney(data.totalRequestedCents ?? 0)} />
 		<Row
-			name="Will allocate"
+			name={tr("Will allocate")}
 			value={fmtMoney(data.totalAllocatedCents ?? 0)}
 			tone={(data.totalAllocatedCents ?? 0) > 0 ? "positive" : "warning"}
 		/>
 		<Row
-			name="Gap remaining"
+			name={tr("Gap remaining")}
 			value={fmtMoney(data.gapCents ?? 0)}
 			tone={(data.gapCents ?? 0) > 0 ? "warning" : "positive"}
 		/>
 		<Row
-			name="Budgetable funds"
+			name={tr("Budgetable funds")}
 			value={fmtMoney(data.budgetableCents ?? 0)}
 			tone={(data.budgetableCents ?? 0) < 0 ? "warning" : "positive"}
 		/>
 
 		{#if !data.tiers || data.tiers.length === 0}
-			<Callout tone="positive">No categories have an automation.</Callout>
+			<Callout tone="positive">{tr("No categories have an automation.")}</Callout>
 		{:else if data.watermark == null}
 			<Callout tone="positive">
-				All {data.tiers.length} tier{data.tiers.length === 1 ? "" : "s"} funded by the overwrite plan.
+				{tr(
+					data.tiers.length === 1
+						? "All {length} tier funded by the overwrite plan."
+						: "All {length} tiers funded by the overwrite plan.",
+					{ length: data.tiers.length },
+				)}
 			</Callout>
 		{:else}
 			{@const watermarkTier = data.tiers.find((t) => t.priority === data.watermark)}
 			{@const fundedThrough =
 				data.highestFundedPriority != null
-					? `Funded through priority ${data.highestFundedPriority}. `
+					? tr("Funded through priority {priority}. ", { priority: data.highestFundedPriority })
 					: ""}
 			{#if watermarkTier?.status === "partial"}
 				<Callout tone="warning">
-					{fundedThrough}{priorityLabel(data.watermark)} partially allocated.
+					{tr("{fundedThrough}{n1} partially allocated.", {
+						fundedThrough,
+						n1: priorityLabel(data.watermark),
+					})}
 				</Callout>
 			{:else}
 				<Callout tone="negative">
-					{fundedThrough}{priorityLabel(data.watermark)}+ unfunded.
+					{tr("{fundedThrough}{n1}+ unfunded.", {
+						fundedThrough,
+						n1: priorityLabel(data.watermark),
+					})}
 				</Callout>
 			{/if}
 		{/if}
@@ -103,15 +115,17 @@
 		<Callout>
 			{#if data.usedDryRun}
 				{#if (data.fallbackCount ?? 0) > 0}
-					Assumes month-wide overwrite; {data.fallbackCount} categor{data.fallbackCount === 1
-						? "y uses"
-						: "ies use"}
-					goal-cell estimates.
+					{tr(
+						data.fallbackCount === 1
+							? "Assumes month-wide overwrite; {fallbackCount} category uses goal-cell estimates."
+							: "Assumes month-wide overwrite; {fallbackCount} categories use goal-cell estimates.",
+						{ fallbackCount: data.fallbackCount },
+					)}
 				{:else}
-					Assumes month-wide overwrite with budget template.
+					{tr("Assumes month-wide overwrite with budget template.")}
 				{/if}
 			{:else}
-				Estimate uses goal cells because dry-run data was unavailable.
+				{tr("Estimate uses goal cells because dry-run data was unavailable.")}
 			{/if}
 		</Callout>
 	</Section>
@@ -123,9 +137,11 @@
 				title={priorityLabel(tier.priority)}
 				open={!isTierCollapsed(tier)}
 				onToggle={(open) => setTierOpen(tier, open)}
-				count={`${tier.rows.length} cat${tier.rows.length === 1 ? "" : "s"}`}
+				count={tr(tier.rows.length === 1 ? "{length} category" : "{length} categories", {
+					length: tier.rows.length,
+				})}
 			>
-				{#snippet badges()}<Badge tone={badge.tone}>{badge.label}</Badge>{/snippet}
+				{#snippet badges()}<Badge tone={badge.tone}>{tr(badge.label)}</Badge>{/snippet}
 				{#snippet trailing()}{allocatedVsRequested(
 						tier.allocatedCents,
 						tier.requestedCents,

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { fmtMoney } from "@lib/format/currency";
 	import { addMonths } from "@lib/format/months";
 	import type { BalancePoint } from "./amortize";
@@ -73,14 +74,14 @@
 		class="pc"
 		class:has-alt={series.length > 1}
 		aria-label={now
-			? "What was owed in the past months, and from now until it's paid off"
-			: "What's owed from now until it's paid off"}
+			? t("What was owed in the past months, and from now until it's paid off")
+			: t("What's owed from now until it's paid off")}
 	>
 		<figcaption class="pc__legend">
 			{#each series as s, i (s.label)}
 				<span class="pc__key">
 					<span class="pc__swatch" class:is-alt={i > 0} aria-hidden="true"></span>
-					<span>{s.label}</span>
+					<span>{t(s.label)}</span>
 					{#if at != null && lines[i][at] != null}
 						<span class="pc__value abt-privacy-number">{fmtMoney(lines[i][at] ?? 0)}</span>
 					{/if}
@@ -108,7 +109,7 @@
 				<path class="pc__line" class:is-ahead={now > 0} d={path(lines[0], now)} />
 			</svg>
 			{#if now}
-				<span class="pc__today" style:left="{x(now)}%"><span>Today</span></span>
+				<span class="pc__today" style:left="{x(now)}%"><span>{t("Today")}</span></span>
 			{/if}
 			{#if at != null}
 				<span class="pc__cross" style:left="{x(at)}%"></span>

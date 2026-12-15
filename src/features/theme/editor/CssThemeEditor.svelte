@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	let {
 		initialCss,
 		placeholder = `:root {\n  --color-pageBackground: #1e1e2e;\n  --color-pageText: #cdd6f4;\n  /* ... all color tokens */\n}`,
@@ -16,7 +17,8 @@
 			spellcheck="false"
 			bind:value={cssInput}
 			rows="16"></textarea>
-		<button class="creator__css-apply" onclick={() => onCssApply(cssInput.trim())}>Apply CSS</button
+		<button class="creator__css-apply" onclick={() => onCssApply(cssInput.trim())}
+			>{t("Apply CSS")}</button
 		>
 	</div>
 </div>

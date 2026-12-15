@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import { t } from "@lib/i18n";
 	export interface PickerGroup {
 		id: string;
 		name: string;
@@ -46,7 +47,7 @@
 	{attention}
 	{clearLabel}
 	{onPick}
-	searchLabel="Search categories"
+	searchLabel={t("Search categories")}
 	noun="categories"
 >
 	{#snippet icon(id)}

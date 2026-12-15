@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { type Effects, type Generated, grainImage, type GrainSize } from "./generator";
 	import { studio } from "./state.svelte";
 
@@ -22,24 +23,24 @@
 		min="0"
 		max="100"
 		value={grain.amount}
-		aria-label="Grain amount"
-		aria-valuetext={grain.amount ? `${grain.amount}%` : "Off"}
+		aria-label={t("Grain amount")}
+		aria-valuetext={grain.amount ? `${grain.amount}%` : t("Off")}
 		oninput={(e) => (grain.amount = Number(e.currentTarget.value))}
 	/>
-	<span class="value">{grain.amount ? grain.amount : "Off"}</span>
+	<span class="value">{grain.amount ? grain.amount : t("Off")}</span>
 </div>
 <div
 	class="abt-seg abt-seg--sm sizes"
 	class:off={!grain.amount}
 	role="group"
-	aria-label="Grain size"
+	aria-label={t("Grain size")}
 >
 	{#each SIZES as [value, label] (value)}
 		<button
 			type="button"
 			aria-pressed={grain.size === value}
 			disabled={!grain.amount}
-			title={grain.amount ? undefined : "Add some grain first"}
+			title={grain.amount ? undefined : t("Add some grain first")}
 			onclick={() => (grain.size = value)}>{label}</button
 		>
 	{/each}

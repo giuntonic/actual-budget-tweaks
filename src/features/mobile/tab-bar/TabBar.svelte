@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { MOBILE_NAV } from "@lib/actual-dom";
 	import { navigate } from "@lib/actual/actual-api";
 	import { watchDom, watchElement } from "@lib/dom/dom-watcher";
@@ -72,12 +73,12 @@
 		onclick={(e) => go(e, link.path)}
 	>
 		<span class="tabbar__icon"><link.icon size={22} strokeWidth={1.75} /></span>
-		<span>{link.label}</span>
+		<span>{t(link.label)}</span>
 	</a>
 {/snippet}
 
 {#if native}
-	<nav class="tabbar" class:is-hidden={hidden && !moreOpen} aria-label="Pages">
+	<nav class="tabbar" class:is-hidden={hidden && !moreOpen} aria-label={t("Pages")}>
 		{#each primary.slice(0, 2) as link (link.path)}
 			{@render tab(link)}
 		{/each}
@@ -85,7 +86,7 @@
 			<a
 				class="tabbar__add"
 				href={add.path}
-				aria-label={add.label}
+				aria-label={t(add.label)}
 				onclick={(e) => go(e, add.path)}
 			>
 				<span class="tabbar__add-tile"><Plus size={22} strokeWidth={2.25} /></span>
@@ -102,7 +103,7 @@
 			onclick={() => (moreOpen = !moreOpen)}
 		>
 			<span class="tabbar__icon"><Ellipsis size={22} strokeWidth={1.75} /></span>
-			<span>More</span>
+			<span>{t("More")}</span>
 		</button>
 	</nav>
 	{#if moreOpen}

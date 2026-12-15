@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	// Its own header, so features that retitle the panel (the month's name) leave this one alone.
 	import { saveStudioTheme } from "./save";
 	import { studio } from "./state.svelte";
@@ -16,23 +17,23 @@
 </script>
 
 <div class="head">
-	<h2 class="title">Theme Studio</h2>
+	<h2 class="title">{t("Theme Studio")}</h2>
 	{#if studio.editing}
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--ghost"
 			disabled={saving}
-			title="Save as a new theme"
+			title={t("Save as a new theme")}
 			data-abt-tip-hint="The original stays as it is"
-			onclick={() => save(true)}>Save as new</button
+			onclick={() => save(true)}>{t("Save as new")}</button
 		>
 	{/if}
 	<button
 		type="button"
 		class="abt-btn abt-btn--sm abt-tone-accent"
 		disabled={saving}
-		title={studio.editing ? "Update this theme and use it" : "Save this theme and use it"}
-		onclick={() => save(false)}>Save</button
+		title={studio.editing ? t("Update this theme and use it") : t("Save this theme and use it")}
+		onclick={() => save(false)}>{t("Save")}</button
 	>
 </div>
 

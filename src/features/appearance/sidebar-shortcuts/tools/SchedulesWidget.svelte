@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { Calendar } from "@lucide/svelte";
 	import { scheduleAmountText } from "@lib/actual/schedules";
 	import { onMount } from "svelte";
@@ -106,15 +107,15 @@
 >
 	<div class="sched__hd">
 		<Calendar size={10} />
-		<span>Upcoming</span>
+		<span>{t("Upcoming")}</span>
 	</div>
 
 	{#if loading}
-		<div class="sched__empty">Loading…</div>
+		<div class="sched__empty">{t("Loading…")}</div>
 	{:else if error}
-		<div class="sched__empty">Failed to load</div>
+		<div class="sched__empty">{t("Failed to load")}</div>
 	{:else if items.length === 0}
-		<div class="sched__empty">No upcoming bills</div>
+		<div class="sched__empty">{t("No upcoming bills")}</div>
 	{:else}
 		<div class="sched__list">
 			{#each items as item (item.id)}

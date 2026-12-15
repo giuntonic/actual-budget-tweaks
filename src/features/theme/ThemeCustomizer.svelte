@@ -3,6 +3,7 @@
 </script>
 
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import SearchField from "@lib/components/SearchField.svelte";
 	import { FEATURED_THEMES, themes } from "@lib/design";
 	import { getValue, setValue, watchValue } from "@lib/store";
@@ -532,12 +533,17 @@
 <div class="picker">
 	{#if !galleryOnly}
 		{#snippet modeSwitch()}
-			<div class="abt-seg abt-seg--sm" role="group" aria-label="Theme mode" {@attach inHeader}>
+			<div
+				class="abt-seg abt-seg--sm"
+				role="group"
+				aria-label={tr("Theme mode")}
+				{@attach inHeader}
+			>
 				<button type="button" aria-pressed={!autoSwitch} onclick={() => setMatchSystem(false)}>
-					One theme
+					{tr("One theme")}
 				</button>
 				<button type="button" aria-pressed={autoSwitch} onclick={() => setMatchSystem(true)}>
-					Match system
+					{tr("Match system")}
 				</button>
 			</div>
 		{/snippet}
@@ -550,20 +556,23 @@
 				<span class="now-text">
 					<span class="now-label">
 						{#if mode}
-							{mode === "dark" ? "Dark" : "Light"}
-							{#if (mode === "dark") === systemIsDark}<span class="now-badge">Now</span>{/if}
+							{mode === "dark" ? tr("Dark") : tr("Light")}
+							{#if (mode === "dark") === systemIsDark}<span class="now-badge">{tr("Now")}</span
+								>{/if}
 						{:else}
-							{modeOf(key) === "dark" ? "Dark theme" : "Light theme"}
+							{modeOf(key) === "dark" ? tr("Dark theme") : tr("Light theme")}
 						{/if}
 					</span>
 					<span class="now-name">{getThemeName(key)}</span>
 				</span>
 				<span class="now-actions">
 					<button type="button" class="abt-btn abt-btn--sm" onclick={() => customize(key)}>
-						<Paintbrush size={14} /> Customize
+						<Paintbrush size={14} />
+						{tr("Customize")}
 					</button>
 					<button type="button" class="abt-btn abt-btn--sm" onclick={() => openGallery(mode)}>
-						<LayoutGrid size={14} /> Change theme
+						<LayoutGrid size={14} />
+						{tr("Change theme")}
 					</button>
 				</span>
 			</div>
@@ -578,13 +587,14 @@
 
 		<div class="style-row">
 			<span class="now-text">
-				<span class="now-name">Style</span>
+				<span class="now-name">{tr("Style")}</span>
 				<span class="now-label"
-					>Corners, background, glow and grain, and other details for every theme</span
+					>{tr("Corners, background, glow and grain, and other details for every theme")}</span
 				>
 			</span>
 			<button type="button" class="abt-btn abt-btn--sm" onclick={openStylePanel}>
-				<Shapes size={14} /> Edit style
+				<Shapes size={14} />
+				{tr("Edit style")}
 			</button>
 		</div>
 	{/if}
@@ -592,7 +602,7 @@
 	{#snippet showAll(id: string, total: number, limit: number)}
 		{#if !q && !expanded[id] && total > limit}
 			<button type="button" class="show-all" onclick={() => (expanded[id] = true)}>
-				Show all {total}
+				{tr("Show all {total}", { total })}
 			</button>
 		{/if}
 	{/snippet}
@@ -601,7 +611,7 @@
 	{#if galleryOpen}
 		<div class="gallery" {@attach inPanel}>
 			{#if autoSwitch}
-				<div class="abt-seg abt-seg--sm slots" role="group" aria-label="Theme to choose">
+				<div class="abt-seg abt-seg--sm slots" role="group" aria-label={tr("Theme to choose")}>
 					{#each [["light", "Light theme"], ["dark", "Dark theme"]] as const as [mode, label] (mode)}
 						<button type="button" aria-pressed={slot === mode} onclick={() => pickSlot(mode)}
 							>{label}</button
@@ -612,12 +622,12 @@
 			<div class="controls">
 				<span class="search">
 					<SearchField
-						label="Search themes and makers"
-						placeholder="Search themes and makers…"
+						label={tr("Search themes and makers")}
+						placeholder={tr("Search themes and makers…")}
 						bind:value={searchQuery}
 					/>
 				</span>
-				<div class="abt-seg abt-seg--sm" role="group" aria-label="Light or dark themes">
+				<div class="abt-seg abt-seg--sm" role="group" aria-label={tr("Light or dark themes")}>
 					{#each [["all", "All"], ["dark", "Dark"], ["light", "Light"]] as [value, label] (value)}
 						<button
 							type="button"
@@ -629,17 +639,17 @@
 			</div>
 
 			{#if isEmpty}
-				<p class="status">No themes match your search.</p>
+				<p class="status">{tr("No themes match your search.")}</p>
 			{/if}
 
 			{#if !q || filteredUser.length}
 				<section class="group">
-					<span class="section-label">My themes</span>
+					<span class="section-label">{tr("My themes")}</span>
 					<div class="grid">
 						{#if !q}
 							<button type="button" class="create" onclick={() => openThemeStudio()}>
 								<span class="create-frame"><Plus size={18} /></span>
-								<span class="create-label">Create in Studio</span>
+								<span class="create-label">{tr("Create in Studio")}</span>
 							</button>
 						{/if}
 						{#each visible("user", filteredUser, (t) => t.id, PREVIEW - 1) as theme (theme.id)}
@@ -660,12 +670,12 @@
 
 			{#if builtinKeys.length}
 				<section class="group">
-					<span class="section-label">Built-in</span>
+					<span class="section-label">{tr("Built-in")}</span>
 					<div class="grid">
 						{#each visible("builtin", builtinKeys, (k) => k) as key (key)}
 							{#if key === NATIVE_THEME_KEY}
 								<ThemeCard
-									name="Actual default"
+									name={tr("Actual default")}
 									thumb={thumbFor(NATIVE_THEME_KEY)}
 									active={selectedKey === NATIVE_THEME_KEY}
 									edited={!!editorState.cssOverrides[NATIVE_THEME_KEY]}
@@ -703,15 +713,15 @@
 						onclick={toggleCommunity}
 					>
 						<span class="chevron" class:open={communityShown}><ChevronRight size={14} /></span>
-						<span class="section-label">Community</span>
+						<span class="section-label">{tr("Community")}</span>
 						{#if !loadingRemote && !remoteError}<span class="count">{filteredCommunity.length}</span
 							>{/if}
 					</button>
 					{#if communityShown}
 						{#if loadingRemote}
-							<p class="status">Loading community themes…</p>
+							<p class="status">{tr("Loading community themes…")}</p>
 						{:else if remoteError}
-							<p class="status error">Couldn't load community themes.</p>
+							<p class="status error">{tr("Couldn't load community themes.")}</p>
 						{:else}
 							<div class="grid">
 								{#each visible("community", filteredCommunity, (t) => t.repo) as theme (theme.repo)}

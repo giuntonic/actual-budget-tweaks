@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { onOutsideClick, positionPopover } from "@lib/dom/popover";
 	import { portal } from "@lib/dom/svelte";
 	import { Ellipsis, Moon, Sun } from "@lucide/svelte";
@@ -68,7 +69,7 @@
 	>
 		<ThemeThumb {thumb} />
 		{#if loading}
-			<span class="spinner" aria-label="Loading"></span>
+			<span class="spinner" aria-label={t("Loading")}></span>
 		{:else if active}
 			<span class="check" aria-hidden="true">✓</span>
 		{/if}
@@ -78,7 +79,11 @@
 		<button type="button" class="label" {disabled} tabindex="-1" onclick={onselect}>
 			<span class="name">{name}</span>
 			{#if mode}
-				<span class="mode" role="img" aria-label={mode === "dark" ? "Dark theme" : "Light theme"}>
+				<span
+					class="mode"
+					role="img"
+					aria-label={mode === "dark" ? t("Dark theme") : t("Light theme")}
+				>
 					{#if mode === "dark"}<Moon size={11} />{:else}<Sun size={11} />{/if}
 				</span>
 			{/if}
@@ -88,7 +93,7 @@
 				type="button"
 				class="more abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
 				bind:this={more}
-				aria-label="More for {name}"
+				aria-label={t("More for {name}", { name })}
 				aria-expanded={menuOpen}
 				onclick={() => (menuOpen = !menuOpen)}
 				onkeydown={(e) => e.key === "Escape" && (menuOpen = false)}
@@ -101,7 +106,9 @@
 		<span class="meta">
 			{#if creator}{creator}{/if}
 			{#if edited}
-				<span class="edited" title="Has a CSS override">{creator ? " · " : ""}Edited</span>
+				<span class="edited" title={t("Has a CSS override")}
+					>{t("{n1}Edited", { n1: creator ? " · " : "" })}</span
+				>
 			{/if}
 		</span>
 	{/if}
@@ -116,7 +123,7 @@
 						href={action.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						onclick={() => (menuOpen = false)}>{action.label} ↗</a
+						onclick={() => (menuOpen = false)}>{t(action.label)} ↗</a
 					>
 				{:else}
 					<button
@@ -127,7 +134,7 @@
 						onclick={() => {
 							menuOpen = false;
 							action.onselect?.();
-						}}>{action.label}</button
+						}}>{t(action.label)}</button
 					>
 				{/if}
 			{/each}

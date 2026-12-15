@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { onMount } from "svelte";
 	import Calculator from "../tools/Calculator.svelte";
@@ -100,7 +101,7 @@
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
-			aria-label="Close {title}"
+			aria-label={t("Close {title}", { title })}
 			onclick={onClose}
 		>
 			<Icon name="close" size={13} />

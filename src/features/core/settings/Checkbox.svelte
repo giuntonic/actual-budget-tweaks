@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import type { CheckboxSetting } from "@features/types";
 	import { applySettingChange } from "@features/runtime";
 	import { isTrackingBudget, onBudgetType } from "@lib/actual/budget-type";
@@ -41,11 +42,11 @@
 				/>{/if}</span
 		>
 		{#if setting.description}
-			<span class="abt-setting__desc">{setting.description}</span>
+			<span class="abt-setting__desc">{t(setting.description)}</span>
 		{/if}
 		{#if standsDown}
 			<span class="abt-setting__desc"
-				>Envelope budgets only: off while this budget uses tracking.</span
+				>{t("Envelope budgets only: off while this budget uses tracking.")}</span
 			>
 		{/if}
 	</span>
@@ -55,7 +56,7 @@
 			href={`${SITE_URL}${setting.guide}`}
 			target="_blank"
 			rel="noreferrer"
-			onclick={(e) => e.stopPropagation()}>Guide</a
+			onclick={(e) => e.stopPropagation()}>{t("Guide")}</a
 		>
 	{/if}
 	{#if setting.preview}

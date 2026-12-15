@@ -11,6 +11,7 @@ import { sidebarGroupTotals } from "./appearance/sidebar-group-totals";
 import { sidebarSyncStatus } from "./appearance/sidebar-sync-status";
 import { sidebarSearch } from "./appearance/sidebar-search";
 import { sidebarShortcuts, sidebarShortcutsAddTile } from "./appearance/sidebar-shortcuts";
+import { language } from "./appearance/language";
 import { modernTitlebar } from "./appearance/titlebar";
 import { modernToasts } from "./appearance/toasts";
 import { nativeHooks } from "./core/native-hooks";
@@ -130,6 +131,7 @@ export const scriptSections: SettingsSection[] = [
 			},
 			{ label: "Amounts", items: [colorAmounts, privacyStyle] },
 			{ label: "Keyboard", items: [keyboardShortcuts] },
+			{ label: "Language", items: [language] },
 		],
 	},
 	{

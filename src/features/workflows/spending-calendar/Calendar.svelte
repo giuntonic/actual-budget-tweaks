@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { sidepanel } from "@features/core/side-panel";
 	import { SIDEBAR_ATTR } from "@features/core/side-panel/api";
 	import { SCHEDULE_EDITOR } from "@lib/actual-dom";
@@ -411,7 +412,7 @@
 	</div>
 
 	{#if loading && !hasLoadedOnce}
-		<div class="cal-grid" aria-busy="true" aria-label="Loading calendar">
+		<div class="cal-grid" aria-busy="true" aria-label={tr("Loading calendar")}>
 			<CalendarSkeleton />
 		</div>
 	{:else}

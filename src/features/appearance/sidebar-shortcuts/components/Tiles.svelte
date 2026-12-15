@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { getFaviconUrl } from "@lib/dom/favicon";
 	import { icon } from "@lib/icons";
 	import { Link, X } from "@lucide/svelte";
@@ -452,7 +453,7 @@
 {#snippet content(shortcut: Shortcut)}
 	{#if shortcut.type === "widget"}
 		{#if shortcut.url !== "upcoming-schedules" && !shortcut.config?.symbol}
-			<span class="placeholder">Symbol</span>
+			<span class="placeholder">{tr("Symbol")}</span>
 		{:else}
 			{#key JSON.stringify(shortcut.config ?? {})}
 				<InlineWidget widgetId={shortcut.url as WidgetId} config={shortcut.config} />
@@ -490,7 +491,7 @@
 	class:is-sorting={dragId}
 	style:padding
 	role={mode === "edit" ? "listbox" : "group"}
-	aria-label="Shortcuts"
+	aria-label={tr("Shortcuts")}
 	bind:this={barEl}
 	ondragstart={(e) => e.preventDefault()}
 >
@@ -514,7 +515,7 @@
 				mode === 'edit' || !isWidget || isData,
 			)}; {placement(shortcut.id)}"
 			aria-label={mode === "edit"
-				? `${shortcut.label}. Delete to remove, Alt+arrows to move`
+				? tr("{label}. Delete to remove, Alt+arrows to move", { label: shortcut.label })
 				: shortcut.label}
 			tabindex={mode === "edit" ? 0 : undefined}
 			onpointerdown={(e: PointerEvent) => onTilePress(e, shortcut.id)}
@@ -533,7 +534,7 @@
 					type="button"
 					class="item__remove"
 					tabindex="-1"
-					aria-label="Remove {shortcut.label}"
+					aria-label={tr("Remove {label}", { label: shortcut.label })}
 					onclick={() => onRemove?.(shortcut.id)}
 				>
 					<X size={11} strokeWidth={2.5} />

@@ -3,6 +3,7 @@
 </script>
 
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { ChevronDown, ChevronLeft, ChevronRight } from "@lucide/svelte";
 	import { onOutsideClick, positionPopover } from "@lib/dom/popover";
 
@@ -129,14 +130,14 @@
 		class="picker abt-popover"
 		class:is-compact={variant === "compact"}
 		role="dialog"
-		aria-label="Jump to month"
+		aria-label={t("Jump to month")}
 		bind:this={menu}
 	>
 		<div class="picker__head">
 			<button
 				type="button"
 				class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
-				aria-label="Previous year"
+				aria-label={t("Previous year")}
 				disabled={minYear !== undefined && pickerYear <= minYear}
 				onclick={() => pickerYear--}
 			>
@@ -146,7 +147,7 @@
 			<button
 				type="button"
 				class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
-				aria-label="Next year"
+				aria-label={t("Next year")}
 				disabled={maxYear !== undefined && pickerYear >= maxYear}
 				onclick={() => pickerYear++}
 			>
@@ -174,7 +175,7 @@
 					{name.slice(0, 3)}
 					<!-- On track is the norm, so only a month that needs a look is marked. -->
 					{#if mark === "warn"}
-						<span class="picker__dot" title="Needs attention"></span>
+						<span class="picker__dot" title={t("Needs attention")}></span>
 					{/if}
 				</button>
 			{/each}

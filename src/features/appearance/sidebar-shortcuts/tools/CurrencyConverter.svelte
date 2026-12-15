@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { dateLocale } from "@lib/i18n";
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 	import { onMount } from "svelte";
 
@@ -53,7 +55,7 @@
 				throw new Error("Failed to fetch");
 			}
 			rates = res.data.rates;
-			lastUpdated = new Date().toLocaleTimeString();
+			lastUpdated = new Date().toLocaleTimeString(dateLocale());
 			convert();
 		} catch {
 			error = "Failed to fetch rates";
@@ -123,7 +125,7 @@
 	</div>
 
 	<div class="conv__swap">
-		<button class="conv__swap-btn" onclick={swap} title="Swap">
+		<button class="conv__swap-btn" onclick={swap} title={t("Swap")}>
 			<Icon name="currencyConvert" size={14} strokeWidth={2} />
 		</button>
 	</div>
@@ -153,7 +155,7 @@
 			{#if rates[toCurrency]}
 				<span>1 {fromCurrency} = {rates[toCurrency].toFixed(4)} {toCurrency}</span>
 			{/if}
-			<span class="conv__time">Updated {lastUpdated}</span>
+			<span class="conv__time">{t("Updated {lastUpdated}", { lastUpdated })}</span>
 		</div>
 	{/if}
 </div>

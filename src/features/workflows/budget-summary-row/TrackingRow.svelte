@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import RollingNumber from "@lib/components/RollingNumber.svelte";
 	import { currentMonth } from "@lib/format/months";
 	import ActionCard from "./ActionCard.svelte";
@@ -61,17 +62,11 @@
 			/>
 			<span class="tr__sub abt-cluster abt-gap-2">
 				{#if projected}
-					Saved so far <RollingNumber
-						value={totals.saved}
-						resetKey={sheet}
-						class="abt-privacy-number"
-					/>
+					{tr("Saved so far")}
+					<RollingNumber value={totals.saved} resetKey={sheet} class="abt-privacy-number" />
 				{:else}
-					Planned <RollingNumber
-						value={totals.projected}
-						resetKey={sheet}
-						class="abt-privacy-number"
-					/>
+					{tr("Planned")}
+					<RollingNumber value={totals.projected} resetKey={sheet} class="abt-privacy-number" />
 				{/if}
 			</span>
 		</div>

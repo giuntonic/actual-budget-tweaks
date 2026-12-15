@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { portal } from "@lib/dom/svelte";
 	import { X } from "@lucide/svelte";
 	import type { Snippet } from "svelte";
@@ -62,7 +63,7 @@
 				<button
 					type="button"
 					class="abt-btn abt-btn--icon abt-btn--ghost"
-					aria-label="Close"
+					aria-label={t("Close")}
 					onclick={onClose}
 				>
 					<X size={16} strokeWidth={1.75} />

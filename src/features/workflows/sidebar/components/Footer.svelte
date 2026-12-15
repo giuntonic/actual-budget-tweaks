@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import type { Account } from "@lib/types/actual-schema";
 	import { dispatch, query } from "@lib/actual/actual-api";
 	import { PanelLeftClose, Redo2, RefreshCw, Undo2 } from "@lucide/svelte";
@@ -89,11 +90,11 @@
 </script>
 
 <div class="footer" class:solo={!linked.length && !onCollapse}>
-	<div class="undo-group" role="group" aria-label="History">
+	<div class="undo-group" role="group" aria-label={tr("History")}>
 		<button
 			type="button"
-			aria-label="Undo"
-			aria-keyshortcuts="{isMac() ? 'Meta' : 'Control'}+Z"
+			aria-label={tr("Undo")}
+			aria-keyshortcuts="{isMac() ? tr('Meta') : tr('Control')}+Z"
 			use:tooltip={{ text: "Undo", keys: `${mod} Z`, placement: "top" }}
 			onclick={undo}
 		>
@@ -101,8 +102,8 @@
 		</button>
 		<button
 			type="button"
-			aria-label="Redo"
-			aria-keyshortcuts="{isMac() ? 'Meta' : 'Control'}+Shift+Z"
+			aria-label={tr("Redo")}
+			aria-keyshortcuts="{isMac() ? tr('Meta') : tr('Control')}+Shift+Z"
 			use:tooltip={{ text: "Redo", keys: `${mod} ⇧ Z`, placement: "top" }}
 			onclick={redo}
 		>
@@ -123,14 +124,14 @@
 				onclick={sync}
 			>
 				<RefreshCw strokeWidth={1.8} />
-				<span>{syncing ? "Syncing" : "Sync"}</span>
+				<span>{syncing ? tr("Syncing") : tr("Sync")}</span>
 			</button>
 		{/if}
 		{#if onCollapse}
 			<button
 				type="button"
 				class="collapse"
-				aria-label="Collapse sidebar"
+				aria-label={tr("Collapse sidebar")}
 				use:tooltip={{ text: "Collapse sidebar", placement: "top" }}
 				onclick={onCollapse}
 			>

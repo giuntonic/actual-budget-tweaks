@@ -1,3 +1,4 @@
+import { dateLocale } from "@lib/i18n";
 import { formatDayMonth } from "@lib/format/date-format.svelte";
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -11,7 +12,7 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 
 export function relativeTime(ms: number): string {
 	const diff = ms - Date.now();
-	const format = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+	const format = new Intl.RelativeTimeFormat(dateLocale(), { numeric: "auto" });
 	for (const [unit, size] of UNITS) {
 		if (Math.abs(diff) >= size) {
 			return format.format(Math.round(diff / size), unit);

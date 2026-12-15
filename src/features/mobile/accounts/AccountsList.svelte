@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { type AccountIconData, loadIconCache, watchAccountIcons } from "@lib/account-icons";
 	import StatusIcon from "@features/workflows/sidebar/components/StatusIcon.svelte";
 	import { type SidebarAccount, loadSidebarAccounts } from "@features/workflows/sidebar/lib/data";
@@ -181,7 +182,7 @@
 					aria-expanded={showClosed}
 					onclick={() => (showClosed = !showClosed)}
 				>
-					<span class="acct-heading__label">Closed</span>
+					<span class="acct-heading__label">{t("Closed")}</span>
 					<ChevronDown size={16} class="acct-chevron {showClosed ? 'is-open' : ''}" />
 					{@render amount(total(closed), true)}
 				</button>

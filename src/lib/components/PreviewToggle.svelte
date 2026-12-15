@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { Eye } from "@lucide/svelte";
 	import { previewState } from "./preview.svelte";
 
@@ -11,9 +12,9 @@
 	type="button"
 	class="abt-btn abt-btn--icon abt-btn--sm abt-btn--ghost preview-toggle"
 	class:open
-	aria-label="Preview"
+	aria-label={t("Preview")}
 	aria-expanded={open}
-	title="Preview"
+	title={t("Preview")}
 	onclick={(e) => {
 		e.preventDefault();
 		e.stopPropagation();

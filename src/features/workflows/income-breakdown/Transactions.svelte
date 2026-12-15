@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import CategoryIcon from "@lib/components/CategoryIcon.svelte";
 	import { fmtMoney } from "@lib/format/currency";
 	import { onOutsideClick } from "@lib/dom/popover";
@@ -75,12 +76,12 @@
 			{transactions.length === 1 ? "transaction" : "transactions"}
 		</span>
 		<button type="button" class="abt-btn abt-btn--sm abt-tone-accent" onclick={onview}>
-			View in Accounts
+			{tr("View in Accounts")}
 		</button>
 		<button
 			type="button"
 			class="abt-btn abt-btn--sm abt-btn--icon abt-btn--ghost"
-			aria-label="Close"
+			aria-label={tr("Close")}
 			onclick={onclose}
 		>
 			<X size={14} />
@@ -90,13 +91,13 @@
 		<table>
 			<thead>
 				<tr>
-					<th class="tx__date">Date</th>
-					<th>Account</th>
-					<th>Payee</th>
-					<th>Category</th>
-					<th class="tx__notes">Notes</th>
-					<th class="tx__amount">Amount</th>
-					<th class="tx__status" aria-label="Status"></th>
+					<th class="tx__date">{tr("Date")}</th>
+					<th>{tr("Account")}</th>
+					<th>{tr("Payee")}</th>
+					<th>{tr("Category")}</th>
+					<th class="tx__notes">{tr("Notes")}</th>
+					<th class="tx__amount">{tr("Amount")}</th>
+					<th class="tx__status" aria-label={tr("Status")}></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -116,9 +117,9 @@
 						>
 						<td class="tx__status">
 							{#if tx.reconciled}
-								<Lock size={12} aria-label="Reconciled" />
+								<Lock size={12} aria-label={tr("Reconciled")} />
 							{:else if tx.cleared}
-								<Check size={12} aria-label="Cleared" class="is-cleared" />
+								<Check size={12} aria-label={tr("Cleared")} class="is-cleared" />
 							{/if}
 						</td>
 					</tr>

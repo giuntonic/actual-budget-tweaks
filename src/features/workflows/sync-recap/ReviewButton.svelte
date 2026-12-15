@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { pendingIds } from "./queue";
 	import { reviewState } from "./queue-state.svelte";
 
@@ -9,8 +10,8 @@
 </script>
 
 {#if count}
-	<button type="button" class="review" onclick={onOpen} title="Review imported transactions">
-		{count} to review
+	<button type="button" class="review" onclick={onOpen} title={t("Review imported transactions")}>
+		{t("{count} to review", { count })}
 	</button>
 {/if}
 

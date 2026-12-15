@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t as tr } from "@lib/i18n";
 	import { portal } from "@lib/dom/svelte";
 	import { loadCategories } from "@lib/actual/templates/actual-data";
 	import type { Category } from "@lib/actual/templates/priority-plan";
@@ -222,8 +223,8 @@
 				out:fly={{ x: -28 * dir, duration: motion, easing: cubicOut }}
 			>
 				<div class="sm__head">
-					<div class="sm__title">Replace {slotLabel(current)}</div>
-					<div class="sm__hint">Card {slot + 1} of 2 you can choose</div>
+					<div class="sm__title">{tr("Replace {n1}", { n1: slotLabel(current) })}</div>
+					<div class="sm__hint">{tr("Card {n1} of 2 you can choose", { n1: slot + 1 })}</div>
 				</div>
 				{#each SLOT_CARDS as card (card.id)}
 					{@const Icon = ICONS[card.id]}
@@ -240,11 +241,12 @@
 							><Icon size={15} /></span
 						>
 						<span class="sm__label">
-							{card.label}
+							{tr(card.label)}
 							{#if off}
-								<span class="sm__hint">{tracking ? "Envelope only" : "Needs Insights"}</span>
+								<span class="sm__hint">{tracking ? tr("Envelope only") : tr("Needs Insights")}</span
+								>
 							{:else if card.id === other}
-								<span class="sm__hint">In card {2 - slot} · swaps places</span>
+								<span class="sm__hint">{tr("In card {n1} · swaps places", { n1: 2 - slot })}</span>
 							{:else if HINTS[card.id]}
 								<span class="sm__hint">{HINTS[card.id]}</span>
 							{/if}
@@ -269,11 +271,11 @@
 			>
 				<button type="button" class="sm__back" onclick={() => go("cards")}>
 					<ChevronLeft size={16} />
-					<span class="sm__title">Pin a category or group</span>
+					<span class="sm__title">{tr("Pin a category or group")}</span>
 				</button>
 				<span class="sm__search">
 					<SearchField
-						label="Search categories and groups"
+						label={tr("Search categories and groups")}
 						bind:value={query}
 						bind:input={search}
 						onkeydown={(e) => {
@@ -330,7 +332,7 @@
 							</button>
 						{/each}
 					{:else}
-						<div class="sm__empty">No category matches</div>
+						<div class="sm__empty">{tr("No category matches")}</div>
 					{/each}
 				</div>
 			</div>

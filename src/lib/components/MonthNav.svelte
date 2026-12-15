@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import Icon from "@lib/components/Icon.svelte";
 
 	const {
@@ -22,11 +23,11 @@
 <button
 	type="button"
 	class="month-nav__today abt-btn"
-	title="Today"
-	aria-label="Today"
+	title={t("Today")}
+	aria-label={t("Today")}
 	disabled={atToday}
 	onclick={onToday}
-	><span class="month-nav__text">Today</span><span class="month-nav__icon"
+	><span class="month-nav__text">{t("Today")}</span><span class="month-nav__icon"
 		><Icon name="calendar" size={16} /></span
 	></button
 >
@@ -35,7 +36,7 @@
 	<button
 		type="button"
 		class="abt-btn abt-btn--icon"
-		aria-label="Previous month"
+		aria-label={t("Previous month")}
 		disabled={prevDisabled}
 		onclick={onPrev}
 	>
@@ -44,7 +45,7 @@
 	<button
 		type="button"
 		class="abt-btn abt-btn--icon"
-		aria-label="Next month"
+		aria-label={t("Next month")}
 		disabled={nextDisabled}
 		onclick={onNext}
 	>

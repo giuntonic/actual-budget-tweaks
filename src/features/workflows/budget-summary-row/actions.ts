@@ -1,3 +1,4 @@
+import { t } from "@lib/i18n";
 import { send } from "@lib/actual/actual-api";
 import { readCell } from "@lib/actual/budget-cells";
 import { getCurrencyCode } from "@lib/format/currency";
@@ -23,7 +24,7 @@ export interface Shortfall {
 
 const monthOf = (sheet: string) => `${sheet.slice(6, 10)}-${sheet.slice(10, 12)}`;
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const plural = (n: number, one: string, many: string) => `${n} ${t(n === 1 ? one : many)}`;
 
 /** Runs `step` per category while To Budget has money; Actual caps each step at what's left. */
 async function whileFunds(sheet: string, ids: string[], step: (id: string) => Promise<unknown>) {
@@ -50,7 +51,9 @@ export async function coverOverspending(
 	);
 	return steps
 		? {
-				message: `Covered overspending in ${plural(steps, "category", "categories")}`,
+				message: t("Covered overspending in {what}", {
+					what: plural(steps, "category", "categories"),
+				}),
 				undoSteps: steps,
 			}
 		: null;
@@ -157,10 +160,11 @@ export async function fundTargets(
 	const total = plural(short.length, "goal", "goals");
 	const message =
 		full === short.length
-			? `Funded ${total}`
+			? t("Funded {total}", { total })
 			: full
-				? `Funded ${full} of ${total}${partial ? `, and part of ${partial} more` : ""}`
-				: `Funded part of ${plural(partial, "goal", "goals")}`;
+				? t("Funded {full} of {total}", { full, total }) +
+					(partial ? t(", and part of {partial} more", { partial }) : "")
+				: t("Funded part of {what}", { what: plural(partial, "goal", "goals") });
 	return { message, undoSteps: adds.size };
 }
 
@@ -231,7 +235,9 @@ const TEMPLATE_MESSAGES: Record<string, (n: TemplateNotification) => string> = {
 	"templates-up-to-date": () => "Everything is up to date",
 	"template-errors": () => "Some templates couldn't be read",
 	"templates-applied": (n) =>
-		`Applied templates to ${plural(n.count ?? 0, "category", "categories")}`,
+		t("Applied templates to {what}", {
+			what: plural(n.count ?? 0, "category", "categories"),
+		}),
 	"templates-check-passed": () => "All templates passed",
 	"cleanup-no-funds": () => "Not enough funds for cleanup",
 	"cleanup-up-to-date": () => "All categories were up to date",

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { fmtMoney } from "@lib/format/currency";
 	import type { Payoff } from "./amortize";
 	import { monthName, span } from "./format";
@@ -10,14 +11,15 @@
 <button
 	type="button"
 	class="ls"
-	title="On the saved rate and payment. Open the payoff plan."
+	title={t("On the saved rate and payment. Open the payoff plan.")}
 	onclick={() => openPanel(accountId)}
 >
-	<span class="ls__label">Paid off by</span>
+	<span class="ls__label">{t("Paid off by")}</span>
 	<span class="ls__value">{monthName(payoff.month)}</span>
 	<span class="ls__meta">
-		· {span(payoff.payments)} from now ·
-		<span class="abt-privacy-number">{fmtMoney(payoff.interest)}</span> interest
+		{t("· {n1} from now ·", { n1: span(payoff.payments) })}
+		<span class="abt-privacy-number">{fmtMoney(payoff.interest)}</span>
+		{t("interest")}
 	</span>
 </button>
 

@@ -1,3 +1,4 @@
+import { t } from "@lib/i18n";
 import { sidepanel } from "@features/core/side-panel";
 import { defineSetting } from "@features/types";
 import { HELP_BUTTON } from "@lib/actual-dom";
@@ -21,7 +22,7 @@ let recap: Mounted | null = null;
 let lastToast: string | null = null;
 
 function plural(n: number, word: string): string {
-	return `${n} ${word}${n === 1 ? "" : "s"}`;
+	return `${n} ${t(n === 1 ? word : `${word}s`)}`;
 }
 
 /** Opens the recap, on one account's transactions when given one. */
@@ -60,11 +61,11 @@ async function onSync(result: ImportResult): Promise<void> {
 	}
 	lastToast = await notify(
 		{
-			title: `Imported ${plural(transactions.length, "transaction")}`,
+			title: t("Imported {what}", { what: plural(transactions.length, "transaction") }),
 			message:
-				`Across ${plural(accounts, "account")}.` +
+				t("Across {what}.", { what: plural(accounts, "account") }) +
 				(uncategorized
-					? ` ${uncategorized} need${uncategorized === 1 ? "s" : ""} a category.`
+					? ` ${t(uncategorized === 1 ? "{n} needs a category." : "{n} need a category.", { n: uncategorized })}`
 					: ""),
 			sticky: true,
 		},

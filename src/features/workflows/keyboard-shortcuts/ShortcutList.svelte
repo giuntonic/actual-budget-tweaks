@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { ACTIONS } from "./actions";
 	import { BINDINGS, type ShortcutId, keyLabels } from "./bindings.svelte";
 
@@ -11,7 +12,7 @@
 			<span class="keys">
 				{#each keyLabels(id) as key (key)}<kbd class="abt-kbd">{key}</kbd>{/each}
 			</span>
-			<span>{ACTIONS[id].label}</span>
+			<span>{t(ACTIONS[id].label)}</span>
 		</li>
 	{/each}
 </ul>

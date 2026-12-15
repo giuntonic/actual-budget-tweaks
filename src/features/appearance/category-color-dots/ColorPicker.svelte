@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "@lib/i18n";
 	import { PRESET_COLORS } from "@lib/category-colors.svelte";
 
 	const {
@@ -23,14 +24,14 @@
 				class="cp__swatch"
 				class:is-active={currentColor === color}
 				style="background: {color}"
-				aria-label="Select color {color}"
+				aria-label={t("Select color {color}", { color })}
 				onclick={() => onSelect(color)}
 			></button>
 		{/each}
 	</div>
 	<div class="cp__custom">
 		<input class="cp__input" type="color" bind:value={custom} onchange={() => onSelect(custom)} />
-		<span class="cp__label">Custom</span>
+		<span class="cp__label">{t("Custom")}</span>
 	</div>
 </div>
 
